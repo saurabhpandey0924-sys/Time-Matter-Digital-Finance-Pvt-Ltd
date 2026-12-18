@@ -7,7 +7,6 @@ import {
   Noto_Sans_Telugu,
   Open_Sans,
 } from "next/font/google";
-import { AccessibilityMenu } from "@/components/AccessibilityMenu";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
 import { LanguageProvider } from "@/lib/i18n";
@@ -73,7 +72,6 @@ export default function RootLayout({
             <Navbar />
             <main className="flex-1">{children}</main>
             <Footer />
-            <AccessibilityMenu />
           </PortalProvider>
         </LanguageProvider>
       </body>

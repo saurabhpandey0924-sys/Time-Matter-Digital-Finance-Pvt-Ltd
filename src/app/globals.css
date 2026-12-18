@@ -20,23 +20,6 @@
     font-family: var(--font-open-sans), var(--font-noto-sans), var(--font-noto-gujarati), var(--font-noto-tamil), var(--font-noto-telugu), var(--font-noto-meetei), sans-serif;
   }
 
-  html[data-text-scale="large"] {
-    font-size: 112.5%;
-  }
-
-  html[data-text-scale="xlarge"] {
-    font-size: 125%;
-  }
-
-  html[data-readable-spacing="true"] body {
-    letter-spacing: 0.02em;
-    line-height: 1.85;
-  }
-
-  html[data-high-contrast="true"] {
-    filter: contrast(1.12);
-  }
-
   body {
     background-color: #ffffff;
     color: #0f2942;
