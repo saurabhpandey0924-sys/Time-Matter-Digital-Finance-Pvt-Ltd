@@ -11,6 +11,7 @@ import {
   RefreshCw,
   Sparkles,
 } from "lucide-react";
+import { assetPath } from "@/lib/assets";
 import { useLanguage } from "@/lib/i18n";
 import { usePortalStore } from "@/lib/store";
 import type { SocialPlatform } from "@/lib/types";
@@ -86,7 +87,7 @@ export function SocialFeedSection() {
               {post.imageUrl ? (
                 <div className="relative h-56 w-full overflow-hidden bg-[#F0F7FF]">
                   <Image
-                    src={post.imageUrl}
+                    src={assetPath(post.imageUrl)}
                     alt={post.title}
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"

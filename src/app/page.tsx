@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import { SmartEmiCalculator } from "@/components/SmartEmiCalculator";
 import { SocialFeedSection } from "@/components/SocialFeedSection";
+import { assetPath } from "@/lib/assets";
 import { formatINR } from "@/lib/finance";
 import { useLanguage } from "@/lib/i18n";
 import { COMPANY_INFO } from "@/lib/seed-data";
@@ -140,7 +141,7 @@ export default function HomePage() {
             <div className="overflow-hidden rounded-3xl border border-[#BAE6FD] bg-white shadow-xl shadow-[#0284C7]/10">
               <div className="relative h-64 w-full sm:h-72">
                 <Image
-                  src="/images/hero-finance.jpg"
+                  src={assetPath("/images/hero-finance.jpg")}
                   alt="Time Matter Digital Finance Financial Advisor & Borrowers"
                   fill
                   priority
@@ -292,7 +293,7 @@ export default function HomePage() {
                   {/* Bespoke Loan Photo */}
                   <div className="relative h-48 w-full overflow-hidden bg-[#E0F2FE]">
                     <Image
-                      src={LOAN_IMAGES[product.slug]}
+                      src={assetPath(LOAN_IMAGES[product.slug])}
                       alt={t.loanNames[product.slug]}
                       fill
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
@@ -413,7 +414,7 @@ export default function HomePage() {
               <div className="overflow-hidden rounded-3xl border border-[#BAE6FD] bg-white p-2.5 shadow-lg shadow-[#0284C7]/10">
                 <div className="relative h-72 w-full overflow-hidden rounded-2xl sm:h-88">
                   <Image
-                    src="/images/about-office.jpg"
+                    src={assetPath("/images/about-office.jpg")}
                     alt="Time Matter Digital Finance Mumbai Corporate Office"
                     fill
                     sizes="(max-width: 1024px) 100vw, 50vw"
