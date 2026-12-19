@@ -20,6 +20,8 @@ import {
   Users,
   Wallet,
 } from "lucide-react";
+import { FaqSection } from "@/components/FaqSection";
+import { QuickCallbackWidget } from "@/components/QuickCallbackWidget";
 import { SmartEmiCalculator } from "@/components/SmartEmiCalculator";
 import { SocialFeedSection } from "@/components/SocialFeedSection";
 import { assetPath } from "@/lib/assets";
@@ -497,7 +499,10 @@ export default function HomePage() {
       {/* LIVE INSTAGRAM & FACEBOOK AUTO-SYNC FEED */}
       <SocialFeedSection />
 
-      {/* CONTACT & CAREERS */}
+      {/* BORROWER FAQ SECTION */}
+      <FaqSection />
+
+      {/* CONTACT, QUICK CALLBACK & CAREERS */}
       <section
         id="contact"
         className="border-t border-[#111827]/[0.08] bg-[#F7F8FA] py-20 sm:py-24"
@@ -515,7 +520,9 @@ export default function HomePage() {
                 {t.contactSection.subtitle}
               </p>
 
-              <div className="grid grid-cols-1 gap-4 pt-2 sm:grid-cols-2">
+              <QuickCallbackWidget />
+
+              <div className="grid grid-cols-1 gap-4 pt-1 sm:grid-cols-2">
                 <a
                   href={`tel:${COMPANY_INFO.phoneRaw}`}
                   className="flex items-center gap-3 rounded-xl border border-[#111827]/[0.08] bg-[#F8F9FB] p-4 transition-colors duration-150 hover:border-[#24427A]/40"

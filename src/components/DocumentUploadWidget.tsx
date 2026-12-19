@@ -9,6 +9,7 @@ import {
   UploadCloud,
 } from "lucide-react";
 import { formatINR } from "@/lib/finance";
+import { useLanguage } from "@/lib/i18n";
 import { usePortalStore } from "@/lib/store";
 import type {
   CustomerDocument,
@@ -36,14 +37,6 @@ interface DocumentUploadWidgetProps {
   onRemovePendingDoc: (tempId: string) => void;
   onSetReusedVaultDocs: (docs: CustomerDocument[]) => void;
 }
-
-const DOC_TYPE_LABELS: Record<DocumentType, string> = {
-  pan_card: "PAN Card Copy",
-  aadhaar_front: "Aadhaar Card (Front)",
-  aadhaar_back: "Aadhaar Card (Back)",
-  salary_receipt: "Salary Receipt / Payslip",
-  bank_statement: "Bank Statement (6 Months)",
-};
 
 function parseSalaryFromUpload(
   fileName: string,
@@ -75,6 +68,7 @@ export function DocumentUploadWidget({
   onSetReusedVaultDocs,
 }: DocumentUploadWidgetProps) {
   const { fetchCustomerVaultDocs } = usePortalStore();
+  const { ext } = useLanguage();
   const [selectedDocType, setSelectedDocType] =
     useState<DocumentType>("salary_receipt");
   const [vaultMessage, setVaultMessage] = useState<string>("");
@@ -82,23 +76,18 @@ export function DocumentUploadWidget({
   const handleAutoFetchVault = () => {
     const query = customerPhone.trim() || customerPan.trim();
     if (!query) {
-      setVaultMessage(
-        "Enter Mobile Number or PAN first to fetch saved salary receipts"
-      );
+      setVaultMessage(ext.vault.enterQueryFirst);
       return;
     }
     const matches = fetchCustomerVaultDocs(query);
     if (matches.length === 0) {
-      setVaultMessage(
-        "No previous documents found in vault for this Mobile or PAN. Upload files below."
-      );
+      setVaultMessage(ext.vault.noneFound);
       onSetReusedVaultDocs([]);
       return;
     }
     onSetReusedVaultDocs(matches);
-    const salaryCount = matches.filter((m) => m.docType === "salary_receipt").length;
     setVaultMessage(
-      `Fetched ${matches.length} document(s) from customer vault (${salaryCount} salary receipt(s))`
+      `${ext.vault.fetchedPrefix} ${matches.length} ${ext.vault.fetchedSuffix}`
     );
   };
 
@@ -137,10 +126,10 @@ export function DocumentUploadWidget({
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
           <h4 className="text-[14px] font-medium text-[#111827]">
-            KYC & Salary Receipt Vault
+            {ext.vault.title}
           </h4>
           <p className="mt-0.5 text-[12px] text-[#64748B]">
-            Upload PAN, Aadhaar, or salary slips, or fetch saved customer files
+            {ext.vault.subtitle}
           </p>
         </div>
         <button
@@ -149,7 +138,7 @@ export function DocumentUploadWidget({
           className="inline-flex h-9 shrink-0 items-center gap-2 rounded-lg border border-[#111827]/[0.12] bg-white px-3.5 text-[12px] font-medium text-[#111827] transition-colors duration-150 hover:bg-[#F7F8FA]"
         >
           <FolderSync className="h-4 w-4 text-[#24427A]" strokeWidth={1.5} />
-          <span>Auto-fetch vault</span>
+          <span>{ext.vault.autoFetchBtn}</span>
         </button>
       </div>
 
@@ -162,7 +151,7 @@ export function DocumentUploadWidget({
       {reusedVaultDocs.length > 0 && (
         <div className="space-y-2.5 rounded-lg border border-[#24427A]/20 bg-[#EEF2F7]/60 p-4">
           <p className="text-[12px] font-medium text-[#1B325E]">
-            Auto-fetched customer documents ({reusedVaultDocs.length})
+            {ext.vault.autoFetchedHeading} ({reusedVaultDocs.length})
           </p>
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
             {reusedVaultDocs.map((doc) => (
@@ -173,9 +162,9 @@ export function DocumentUploadWidget({
                 <div className="min-w-0">
                   <p className="truncate font-medium text-[#111827]">{doc.fileName}</p>
                   <p className="text-[11px] text-[#64748B] tabular-nums">
-                    {DOC_TYPE_LABELS[doc.docType]}
+                    {ext.docTypes[doc.docType]}
                     {doc.salaryMeta
-                      ? ` • Net ${formatINR(doc.salaryMeta.netSalary)} (${doc.salaryMeta.payMonth})`
+                      ? ` • ${formatINR(doc.salaryMeta.netSalary)} (${doc.salaryMeta.payMonth})`
                       : ""}
                   </p>
                 </div>
@@ -193,16 +182,16 @@ export function DocumentUploadWidget({
           onChange={(e) => setSelectedDocType(e.target.value as DocumentType)}
           className="h-10 rounded-lg border border-[#111827]/[0.12] bg-white px-3 text-[13px] font-medium text-[#111827]"
         >
-          {Object.entries(DOC_TYPE_LABELS).map(([val, label]) => (
+          {(Object.keys(ext.docTypes) as DocumentType[]).map((val) => (
             <option key={val} value={val}>
-              {label}
+              {ext.docTypes[val]}
             </option>
           ))}
         </select>
 
         <label className="flex h-10 cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed border-[#111827]/20 bg-white px-4 text-[13px] font-medium text-[#1B325E] transition-colors duration-150 hover:border-[#24427A] hover:bg-[#F7F8FA] sm:col-span-2">
           <UploadCloud className="h-4 w-4 text-[#24427A]" strokeWidth={1.5} />
-          <span>Choose file (.pdf, .jpg, .png)</span>
+          <span>{ext.vault.chooseFile}</span>
           <input
             type="file"
             accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/*"
@@ -215,7 +204,7 @@ export function DocumentUploadWidget({
       {pendingDocs.length > 0 && (
         <div className="space-y-2">
           <p className="text-[12px] font-medium text-[#111827]">
-            Ready to submit ({pendingDocs.length})
+            {ext.vault.readyToSubmit} ({pendingDocs.length})
           </p>
           {pendingDocs.map((doc) => (
             <div
@@ -227,10 +216,10 @@ export function DocumentUploadWidget({
                 <div className="min-w-0">
                   <p className="truncate font-medium text-[#111827]">{doc.fileName}</p>
                   <p className="text-[11px] text-[#64748B] tabular-nums">
-                    {DOC_TYPE_LABELS[doc.docType]} •{" "}
+                    {ext.docTypes[doc.docType]} •{" "}
                     {Math.max(1, Math.round(doc.fileSizeBytes / 1024))} KB
                     {doc.salaryMeta
-                      ? ` • Net salary ${formatINR(doc.salaryMeta.netSalary)}`
+                      ? ` • ${ext.vault.netSalary}: ${formatINR(doc.salaryMeta.netSalary)}`
                       : ""}
                   </p>
                 </div>

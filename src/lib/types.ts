@@ -128,6 +128,18 @@ export interface JoinRequest {
   submittedAt: string;
 }
 
+export type CallbackStatus = "new" | "contacted" | "converted";
+
+export interface CallbackRequest {
+  id: string;
+  fullName: string;
+  mobile: string;
+  loanCategory: LoanCategorySlug;
+  preferredLanguage: string;
+  status: CallbackStatus;
+  submittedAt: string;
+}
+
 export interface AuditLogEntry {
   id: string;
   actorName: string;

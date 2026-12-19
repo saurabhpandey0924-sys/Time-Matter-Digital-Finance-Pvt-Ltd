@@ -37,7 +37,7 @@ export default function AdminConsolePage() {
     auditLogs,
     resetDemoState,
   } = usePortalStore();
-  const { t } = useLanguage();
+  const { t, ext } = useLanguage();
 
   const [platform, setPlatform] = useState<SocialPlatform>("instagram");
   const [postTitle, setPostTitle] = useState("");
@@ -128,7 +128,7 @@ export default function AdminConsolePage() {
 
   return (
     <PortalShell
-      roleLabel="Admin Control Plane"
+      roleLabel={ext.portalUi.adminBadge}
       userName={currentUser.name}
       userMeta={currentUser.email}
       pageTitle={t.portals.adminTitle}
@@ -136,7 +136,7 @@ export default function AdminConsolePage() {
       primaryNav={[
         {
           id: "meta-sync",
-          label: "Social feed sync",
+          label: ext.portalUi.socialSyncNav,
           href: "#meta-sync",
           icon: <RefreshCw className="h-4 w-4" strokeWidth={1.5} />,
           active: true,
@@ -144,21 +144,21 @@ export default function AdminConsolePage() {
         },
         {
           id: "rates",
-          label: "Rate & FOIR rules",
+          label: ext.portalUi.rateRulesNav,
           href: "#rate-rules",
           icon: <Settings className="h-4 w-4" strokeWidth={1.5} />,
           count: loanProducts.length,
         },
         {
           id: "onboarding",
-          label: "Onboarding queue",
+          label: ext.portalUi.onboardingNav,
           href: "#onboarding-queue",
           icon: <Users className="h-4 w-4" strokeWidth={1.5} />,
           count: joinRequests.length,
         },
         {
           id: "audit",
-          label: "System audit trail",
+          label: ext.portalUi.auditNav,
           href: "#audit-trail",
           icon: <Activity className="h-4 w-4" strokeWidth={1.5} />,
           count: auditLogs.length,
@@ -170,7 +170,7 @@ export default function AdminConsolePage() {
             href="/agent"
             className="inline-flex h-9 items-center rounded-lg border border-[#111827]/[0.12] bg-white px-3.5 text-[13px] font-medium text-[#111827] transition-colors duration-150 hover:bg-[#F7F8FA]"
           >
-            Open Agent CRM
+            {ext.portalUi.openAgentCrmBtn}
           </Link>
           <button
             type="button"
@@ -178,7 +178,7 @@ export default function AdminConsolePage() {
             className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50/70 px-3.5 text-[13px] font-medium text-rose-700 transition-colors duration-150 hover:bg-rose-100"
           >
             <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.5} />
-            <span>Restore default data</span>
+            <span>{ext.portalUi.restoreDemoBtn}</span>
           </button>
         </>
       }

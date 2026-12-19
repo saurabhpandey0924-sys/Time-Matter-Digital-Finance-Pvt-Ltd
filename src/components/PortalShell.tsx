@@ -12,6 +12,7 @@ import {
   ShieldCheck,
   UserCircle2,
 } from "lucide-react";
+import { useLanguage } from "@/lib/i18n";
 import type { UserRole } from "@/lib/types";
 
 export interface PortalNavItem {
@@ -47,20 +48,21 @@ export function PortalShell({
   children,
 }: PortalShellProps) {
   const pathname = usePathname();
+  const { t, ext } = useLanguage();
 
   const workspaceSwitchers = [
     {
-      label: "Customer Portal",
+      label: t.nav.customerPortal,
       href: "/customer",
       icon: <UserCircle2 className="h-4 w-4" strokeWidth={1.5} />,
     },
     {
-      label: "Agent Desk",
+      label: t.nav.agentDashboard,
       href: "/agent",
       icon: <Briefcase className="h-4 w-4" strokeWidth={1.5} />,
     },
     {
-      label: "Admin Console",
+      label: t.nav.adminConsole,
       href: "/admin",
       icon: <ShieldCheck className="h-4 w-4" strokeWidth={1.5} />,
     },
@@ -68,17 +70,17 @@ export function PortalShell({
 
   const shortcutLinks = [
     {
-      label: "Apply Online",
+      label: t.nav.applyOnline,
       href: "/apply",
       icon: <PlusCircle className="h-4 w-4" strokeWidth={1.5} />,
     },
     {
-      label: "Smart EMI & KYC",
+      label: t.nav.calculator,
       href: "/#calculator",
       icon: <Calculator className="h-4 w-4" strokeWidth={1.5} />,
     },
     {
-      label: "Public Website",
+      label: ext.portalUi.publicWebsite,
       href: "/",
       icon: <Home className="h-4 w-4" strokeWidth={1.5} />,
     },
@@ -93,7 +95,7 @@ export function PortalShell({
             <div className="rounded-xl border border-[#111827]/[0.08] bg-white p-3.5 shadow-[0_1px_2px_rgba(17,24,39,0.04)]">
               <div className="flex items-center gap-2 text-[12px] font-medium text-[#24427A]">
                 <LayoutDashboard className="h-3.5 w-3.5 shrink-0" strokeWidth={1.5} />
-                <span>{roleLabel}</span>
+                <span className="truncate">{roleLabel}</span>
               </div>
               <p className="mt-1 truncate text-[14px] font-medium text-[#111827]">
                 {userName}
@@ -102,7 +104,7 @@ export function PortalShell({
             </div>
 
             <p className="mb-2 mt-6 px-2 text-[12px] font-medium text-[#64748B]">
-              Workspace
+              {ext.portalUi.workspaceLabel}
             </p>
             <nav className="space-y-1" aria-label="Workspace views">
               {primaryNav.map((item) => {
@@ -154,7 +156,7 @@ export function PortalShell({
             </nav>
 
             <p className="mb-2 mt-6 px-2 text-[12px] font-medium text-[#64748B]">
-              Portals
+              {ext.portalUi.portalsLabel}
             </p>
             <nav className="space-y-1" aria-label="Portal switchers">
               {workspaceSwitchers.map((item) => {
@@ -183,7 +185,7 @@ export function PortalShell({
             </nav>
 
             <p className="mb-2 mt-6 px-2 text-[12px] font-medium text-[#64748B]">
-              Quick tools
+              {ext.portalUi.quickToolsLabel}
             </p>
             <nav className="space-y-1" aria-label="Quick tools">
               {shortcutLinks.map((item) => (
@@ -203,14 +205,13 @@ export function PortalShell({
 
           <div className="mt-8 border-t border-[#111827]/[0.08] pt-4">
             <p className="px-2 text-[12px] leading-relaxed text-[#64748B]">
-              PAN & masked Aadhaar validation enabled across all desks.
+              {ext.portalUi.sidebarNote}
             </p>
           </div>
         </aside>
 
         {/* Main Workspace Area */}
         <div className="min-w-0 flex-1 px-5 py-6 sm:px-8 sm:py-8">
-          {/* Mobile Workspace Tabs */}
           <div className="mb-6 flex flex-wrap items-center gap-2 border-b border-[#111827]/[0.08] pb-4 lg:hidden">
             {primaryNav.map((item) =>
               item.href ? (

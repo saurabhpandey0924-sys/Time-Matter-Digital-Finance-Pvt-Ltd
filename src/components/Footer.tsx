@@ -184,8 +184,17 @@ export function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-[#111827]/[0.08] pt-6 text-[12px] text-[#64748B] sm:flex-row sm:items-center">
-          <p>{t.footer.copyright}</p>
-          <p>Digital Credit Origination & KYC Platform</p>
+          <div>
+            <p>{t.footer.copyright}</p>
+            <p className="mt-1 text-[11px] text-[#64748B]">
+              Corporate Identity: {COMPANY_INFO.brandName} • Mumbai Credit Origination & KYC Platform • Pre-Sanction KFS & DPDP Compliant
+            </p>
+          </div>
+          <p className="shrink-0">
+            <Link href="/grievance" className="font-medium text-[#24427A] hover:underline">
+              {t.footer.grievance}
+            </Link>
+          </p>
         </div>
       </div>
     </footer>

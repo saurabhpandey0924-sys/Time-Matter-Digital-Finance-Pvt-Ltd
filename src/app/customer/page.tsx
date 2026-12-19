@@ -18,7 +18,7 @@ import { downloadCustomerDocument } from "@/lib/downloads";
 import { formatINR } from "@/lib/finance";
 import { useLanguage } from "@/lib/i18n";
 import { usePortalStore } from "@/lib/store";
-import type { ApplicationStatus, DocumentType } from "@/lib/types";
+import type { ApplicationStatus } from "@/lib/types";
 
 const PIPELINE_STEPS: ApplicationStatus[] = [
   "submitted",
@@ -27,14 +27,6 @@ const PIPELINE_STEPS: ApplicationStatus[] = [
   "sanctioned",
   "disbursed",
 ];
-
-const DOC_TYPE_LABELS: Record<DocumentType, string> = {
-  pan_card: "PAN Card Copy",
-  aadhaar_front: "Aadhaar Front",
-  aadhaar_back: "Aadhaar Back",
-  salary_receipt: "Salary Receipt",
-  bank_statement: "Bank Statement",
-};
 
 export default function CustomerPortalPage() {
   const {
@@ -45,7 +37,7 @@ export default function CustomerPortalPage() {
     attachDocumentToApplication,
     recordAuditEvent,
   } = usePortalStore();
-  const { t } = useLanguage();
+  const { t, ext } = useLanguage();
 
   const customerApps = useMemo(() => {
     if (!currentUser) return [];
@@ -78,8 +70,7 @@ export default function CustomerPortalPage() {
             {t.nav.customerPortal}
           </h1>
           <p className="mt-2 text-[14px] leading-relaxed text-[#64748B]">
-            Sign in to view active loan applications, KYC verification progress,
-            and your saved salary receipt vault.
+            {ext.portalUi.customerSignedOutDesc}
           </p>
           <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:justify-center">
             <button
@@ -87,7 +78,7 @@ export default function CustomerPortalPage() {
               onClick={() => loginAsRole("customer")}
               className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-[#24427A] px-5 text-[14px] font-medium text-white transition-[background-color,transform] duration-150 hover:bg-[#1B325E] active:scale-[0.98]"
             >
-              <span>Open Customer Portal</span>
+              <span>{ext.portalUi.openCustomerBtn}</span>
               <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
             </button>
             <Link
@@ -145,15 +136,15 @@ export default function CustomerPortalPage() {
 
   return (
     <PortalShell
-      roleLabel="Customer Account"
+      roleLabel={ext.portalUi.customerAccountBadge}
       userName={currentUser.name}
       userMeta={`${currentUser.phone} • ${currentUser.email}`}
       pageTitle={`${t.portals.customerWelcome} — ${currentUser.name}`}
-      pageSubtitle={`Active loan files, KYC readiness scores, and auto-fetchable salary receipts for ${currentUser.phone}`}
+      pageSubtitle={`${currentUser.phone} • ${ext.portalUi.savedVaultSub}`}
       primaryNav={[
         {
           id: "apps",
-          label: "Loan applications",
+          label: ext.portalUi.loanAppsHeading,
           href: "#applications",
           icon: <FileText className="h-4 w-4" strokeWidth={1.5} />,
           active: true,
@@ -161,7 +152,7 @@ export default function CustomerPortalPage() {
         },
         {
           id: "vault",
-          label: "Salary & KYC vault",
+          label: ext.vault.title,
           href: "#vault",
           icon: <FolderOpen className="h-4 w-4" strokeWidth={1.5} />,
           count: customerDocs.length,
@@ -177,47 +168,39 @@ export default function CustomerPortalPage() {
         </Link>
       }
     >
-      {/* Compact Equal-Height Stat Row */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <div className="rounded-xl border border-[#111827]/[0.08] bg-white p-5 shadow-[0_1px_2px_rgba(17,24,39,0.04)]">
-          <p className="text-[13px] text-[#64748B]">Active applications</p>
+          <p className="text-[13px] text-[#64748B]">{ext.portalUi.activeAppsStat}</p>
           <p className="mt-2 text-[28px] font-semibold leading-none text-[#111827] tabular-nums">
             {customerApps.length}
           </p>
-          <p className="mt-2 text-[12px] text-[#64748B]">
-            Synced with credit advisory desk
-          </p>
         </div>
 
         <div className="rounded-xl border border-[#111827]/[0.08] bg-white p-5 shadow-[0_1px_2px_rgba(17,24,39,0.04)]">
-          <p className="text-[13px] text-[#64748B]">Highest KYC eligible limit</p>
+          <p className="text-[13px] text-[#64748B]">{ext.portalUi.highestCapStat}</p>
           <p className="mt-2 text-[28px] font-semibold leading-none text-[#24427A] tabular-nums">
             {formatINR(maxEligibleCap)}
           </p>
-          <p className="mt-2 text-[12px] text-[#64748B]">
-            Based on verified FOIR capacity
-          </p>
         </div>
 
         <div className="rounded-xl border border-[#111827]/[0.08] bg-white p-5 shadow-[0_1px_2px_rgba(17,24,39,0.04)]">
-          <p className="text-[13px] text-[#64748B]">Vault salary & KYC files</p>
+          <p className="text-[13px] text-[#64748B]">{ext.portalUi.vaultFilesStat}</p>
           <p className="mt-2 text-[28px] font-semibold leading-none text-[#111827] tabular-nums">
             {customerDocs.length}
           </p>
-          <p className="mt-2 text-[12px] text-[#64748B] tabular-nums">
-            {salarySlipCount} salary receipt(s) ready for auto-fetch
+          <p className="mt-1.5 text-[12px] text-[#64748B] tabular-nums">
+            {salarySlipCount} {ext.docTypes.salary_receipt}
           </p>
         </div>
       </div>
 
-      {/* Applications List */}
       <section id="applications" className="space-y-4">
         <div className="flex items-center justify-between">
           <h2 className="text-[17px] font-semibold text-[#111827]">
-            Loan applications
+            {ext.portalUi.loanAppsHeading}
           </h2>
           <span className="font-mono text-[12px] text-[#64748B] tabular-nums">
-            {customerApps.length} record(s)
+            {customerApps.length}
           </span>
         </div>
 
@@ -242,12 +225,13 @@ export default function CustomerPortalPage() {
                   </p>
                 </div>
                 <div className="sm:text-right">
-                  <p className="text-[12px] text-[#64748B]">Smart EMI estimate</p>
+                  <p className="text-[12px] text-[#64748B]">{ext.form.smartEmiLabel}</p>
                   <p className="mt-0.5 text-[22px] font-semibold text-[#111827] tabular-nums">
-                    {formatINR(app.estimatedEmi)}/mo
+                    {formatINR(app.estimatedEmi)}
+                    {ext.form.perMonth}
                   </p>
                   <p className="font-mono text-[12px] text-[#24427A] tabular-nums">
-                    {app.interestRate}% p.a. • {app.tenureMonths} mos
+                    {app.interestRate}% p.a. • {app.tenureMonths} {t.loansSection.months}
                   </p>
                 </div>
               </div>
@@ -258,7 +242,7 @@ export default function CustomerPortalPage() {
                   return (
                     <div
                       key={step}
-                      className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-[12px] font-medium capitalize ${
+                      className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-[12px] font-medium ${
                         completed
                           ? "border-[#24427A]/25 bg-[#EEF2F7] text-[#1B325E]"
                           : "border-[#111827]/[0.08] bg-[#F8F9FB] text-[#64748B]"
@@ -270,7 +254,7 @@ export default function CustomerPortalPage() {
                         }`}
                         strokeWidth={1.5}
                       />
-                      <span>{step.replace("_", " ")}</span>
+                      <span className="truncate">{ext.statuses[step]}</span>
                     </div>
                   );
                 })}
@@ -278,25 +262,33 @@ export default function CustomerPortalPage() {
 
               <div className="mt-5 grid grid-cols-2 divide-y divide-[#111827]/[0.08] rounded-xl border border-[#111827]/[0.08] bg-[#F8F9FB] text-[13px] sm:grid-cols-4 sm:divide-x sm:divide-y-0">
                 <div className="p-3.5">
-                  <span className="text-[12px] text-[#64748B]">PAN (masked)</span>
+                  <span className="text-[12px] text-[#64748B]">
+                    {ext.portalUi.panMaskedLabel}
+                  </span>
                   <p className="mt-0.5 font-mono font-medium text-[#111827]">
                     {app.panMasked}
                   </p>
                 </div>
                 <div className="p-3.5">
-                  <span className="text-[12px] text-[#64748B]">Aadhaar (masked)</span>
+                  <span className="text-[12px] text-[#64748B]">
+                    {ext.portalUi.aadhaarMaskedLabel}
+                  </span>
                   <p className="mt-0.5 font-mono font-medium text-[#111827]">
                     {app.aadhaarMasked}
                   </p>
                 </div>
                 <div className="p-3.5">
-                  <span className="text-[12px] text-[#64748B]">Max applicable</span>
+                  <span className="text-[12px] text-[#64748B]">
+                    {ext.portalUi.maxApplicableLabel}
+                  </span>
                   <p className="mt-0.5 font-semibold text-[#24427A] tabular-nums">
                     {formatINR(app.eligibleAmount)}
                   </p>
                 </div>
                 <div className="p-3.5">
-                  <span className="text-[12px] text-[#64748B]">Assigned agent</span>
+                  <span className="text-[12px] text-[#64748B]">
+                    {ext.portalUi.assignedAgentLabel}
+                  </span>
                   <p className="mt-0.5 font-medium text-[#111827]">
                     {app.assignedAgentName}
                   </p>
@@ -307,7 +299,6 @@ export default function CustomerPortalPage() {
         })}
       </section>
 
-      {/* Saved Salary & KYC Vault */}
       <section
         id="vault"
         className="rounded-xl border border-[#111827]/[0.08] bg-white p-6 shadow-[0_1px_2px_rgba(17,24,39,0.04)]"
@@ -315,17 +306,17 @@ export default function CustomerPortalPage() {
         <div className="flex flex-col justify-between gap-4 border-b border-[#111827]/[0.08] pb-5 sm:flex-row sm:items-center">
           <div>
             <h2 className="text-[17px] font-semibold text-[#111827]">
-              Saved salary receipts & KYC vault ({customerDocs.length})
+              {ext.portalUi.savedVaultHeading} ({customerDocs.length})
             </h2>
             <p className="mt-1 text-[13px] text-[#64748B]">
-              Saved payslips are auto-fetched on future applications and visible to your credit advisor
+              {ext.portalUi.savedVaultSub}
             </p>
           </div>
 
           {primaryApp && (
             <label className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-lg border border-[#111827]/[0.12] bg-[#F8F9FB] px-3.5 text-[13px] font-medium text-[#111827] transition-colors duration-150 hover:bg-[#EBEEF2]">
               <UploadCloud className="h-4 w-4 text-[#24427A]" strokeWidth={1.5} />
-              <span>Upload salary receipt</span>
+              <span>{ext.portalUi.uploadSalaryBtn}</span>
               <input
                 type="file"
                 accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/*"
@@ -349,13 +340,11 @@ export default function CustomerPortalPage() {
                     {doc.fileName}
                   </p>
                   <p className="text-[12px] text-[#64748B]">
-                    {DOC_TYPE_LABELS[doc.docType]} •{" "}
-                    {doc.verified ? "Verified" : "Uploaded"}
+                    {ext.docTypes[doc.docType]}
                   </p>
                   {doc.salaryMeta && (
                     <p className="mt-1 text-[12px] font-medium text-[#1B325E] tabular-nums">
-                      {doc.salaryMeta.payMonth} • Net{" "}
-                      {formatINR(doc.salaryMeta.netSalary)}
+                      {doc.salaryMeta.payMonth} • {formatINR(doc.salaryMeta.netSalary)}
                     </p>
                   )}
                 </div>
@@ -373,7 +362,7 @@ export default function CustomerPortalPage() {
                 className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-[#111827]/[0.12] bg-white px-3 text-[12px] font-medium text-[#111827] transition-colors duration-150 hover:bg-[#F7F8FA]"
               >
                 <Download className="h-3.5 w-3.5 text-[#64748B]" strokeWidth={1.5} />
-                <span>Download</span>
+                <span>{ext.portalUi.downloadBtn}</span>
               </button>
             </div>
           ))}

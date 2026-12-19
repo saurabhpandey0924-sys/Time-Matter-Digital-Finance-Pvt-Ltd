@@ -25,7 +25,7 @@ function LoginFormContent() {
 
   const router = useRouter();
   const { loginAsRole } = usePortalStore();
-  const { t } = useLanguage();
+  const { t, ext } = useLanguage();
 
   const [role, setRole] = useState<UserRole>(initialRole);
   const [identifier, setIdentifier] = useState(DEMO_USERS[initialRole].email);
@@ -51,9 +51,9 @@ function LoginFormContent() {
   };
 
   const roleLabels: Record<UserRole, string> = {
-    customer: "Customer",
-    agent: "Agent Desk",
-    admin: "Admin",
+    customer: ext.portalUi.roleCustomer,
+    agent: ext.portalUi.roleAgent,
+    admin: ext.portalUi.roleAdmin,
   };
 
   return (
@@ -75,9 +75,9 @@ function LoginFormContent() {
       <div className="mt-6 grid grid-cols-3 gap-1 rounded-xl border border-[#111827]/[0.08] bg-[#F4F5F7] p-1">
         {(
           [
-            { id: "customer", label: "Customer", icon: UserCircle2 },
-            { id: "agent", label: "Agent Desk", icon: Briefcase },
-            { id: "admin", label: "Admin", icon: ShieldCheck },
+            { id: "customer", label: ext.portalUi.roleCustomer, icon: UserCircle2 },
+            { id: "agent", label: ext.portalUi.roleAgent, icon: Briefcase },
+            { id: "admin", label: ext.portalUi.roleAdmin, icon: ShieldCheck },
           ] as const
         ).map((item) => {
           const Icon = item.icon;
@@ -106,7 +106,7 @@ function LoginFormContent() {
       <form onSubmit={handleSubmit} className="mt-6 space-y-4">
         <div>
           <label htmlFor="login-id" className="block text-[13px] font-medium text-[#111827]">
-            Email or registered mobile
+            {ext.portalUi.emailOrMobileLabel}
           </label>
           <input
             id="login-id"
@@ -121,7 +121,7 @@ function LoginFormContent() {
 
         <div>
           <label htmlFor="login-pw" className="block text-[13px] font-medium text-[#111827]">
-            Password
+            {ext.portalUi.passwordLabel}
           </label>
           <input
             id="login-pw"
@@ -138,7 +138,9 @@ function LoginFormContent() {
           type="submit"
           className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#24427A] px-5 text-[14px] font-medium text-white transition-[background-color,transform] duration-150 hover:bg-[#1B325E] active:scale-[0.98]"
         >
-          <span>Sign in to {roleLabels[role]} Portal</span>
+          <span>
+            {ext.portalUi.signInBtnPrefix} {roleLabels[role]} {ext.portalUi.portalSuffix}
+          </span>
           <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
         </button>
       </form>

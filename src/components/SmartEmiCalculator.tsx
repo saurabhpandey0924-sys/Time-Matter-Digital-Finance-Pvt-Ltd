@@ -47,7 +47,7 @@ export function SmartEmiCalculator({
   onSelectForApplication,
 }: SmartEmiCalculatorProps) {
   const { loanProducts } = usePortalStore();
-  const { t } = useLanguage();
+  const { t, ext } = useLanguage();
 
   const [category, setCategory] = useState<LoanCategorySlug>(initialCategory);
   const [employmentType, setEmploymentType] = useState<EmploymentType>("salaried");
@@ -305,9 +305,9 @@ export function SmartEmiCalculator({
               onChange={(e) => setEmploymentType(e.target.value as EmploymentType)}
               className="h-9 rounded-lg border border-[#111827]/[0.12] bg-white px-3 text-[13px] font-medium text-[#111827]"
             >
-              <option value="salaried">Salaried Employee</option>
-              <option value="self_employed">Self-Employed Professional</option>
-              <option value="business_owner">Business Owner</option>
+              <option value="salaried">{ext.form.salariedOption}</option>
+              <option value="self_employed">{ext.form.selfEmployedOption}</option>
+              <option value="business_owner">{ext.form.businessOwnerOption}</option>
             </select>
           </div>
 
@@ -328,7 +328,7 @@ export function SmartEmiCalculator({
               {panResult.valid ? (
                 <p className="mt-1.5 flex items-center gap-1.5 text-[12px] font-medium text-[#1B325E]">
                   <CheckCircle2 className="h-3.5 w-3.5 text-[#24427A]" strokeWidth={1.5} />
-                  <span>Valid PAN ({panResult.holderType}) • +40 KYC</span>
+                  <span>{ext.form.validPanPrefix} ({panResult.holderType}) • +40 KYC</span>
                 </p>
               ) : (
                 <p className="mt-1.5 flex items-center gap-1.5 text-[12px] text-amber-700">
@@ -356,7 +356,7 @@ export function SmartEmiCalculator({
                 aadhaarResult.valid ? (
                   <p className="mt-1.5 flex items-center gap-1.5 text-[12px] font-medium text-[#1B325E]">
                     <CheckCircle2 className="h-3.5 w-3.5 text-[#24427A]" strokeWidth={1.5} />
-                    <span>UIDAI checksum valid ({aadhaarResult.masked})</span>
+                    <span>{ext.form.uidaiVerifiedPrefix} ({aadhaarResult.masked})</span>
                   </p>
                 ) : (
                   <p className="mt-1.5 flex items-center gap-1.5 text-[12px] text-rose-700">

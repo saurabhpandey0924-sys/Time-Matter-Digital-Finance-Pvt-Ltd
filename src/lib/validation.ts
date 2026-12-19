@@ -62,3 +62,9 @@ export const socialPostSchema = z.object({
   tag: z.string().trim().min(2, "Tag is required"),
   permalink: z.string().trim().url("Enter a valid URL").or(z.literal("")),
 });
+
+export const callbackRequestSchema = z.object({
+  fullName: z.string().trim().min(2, "Enter your full name"),
+  mobile: indianPhoneSchema,
+  loanCategory: z.enum(["personal", "business", "home", "mortgage", "car"]),
+});

@@ -1,6 +1,10 @@
 "use client";
 
 import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
+import {
+  EXTENDED_TRANSLATIONS,
+  type ExtendedTranslation,
+} from "./i18n-extended";
 import type { LoanCategorySlug } from "./types";
 
 export type SupportedLang = "en" | "hi" | "mr" | "gu" | "ta" | "te";
@@ -1178,6 +1182,7 @@ interface LanguageContextValue {
   lang: SupportedLang;
   setLang: (lang: SupportedLang) => void;
   t: TranslationDictionary;
+  ext: ExtendedTranslation;
 }
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
@@ -1214,6 +1219,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
         lang,
         setLang,
         t: TRANSLATIONS[lang],
+        ext: EXTENDED_TRANSLATIONS[lang],
       }}
     >
       {children}

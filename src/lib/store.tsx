@@ -5,6 +5,7 @@ import {
   DEMO_USERS,
   INITIAL_APPLICATIONS,
   INITIAL_AUDIT_LOGS,
+  INITIAL_CALLBACK_REQUESTS,
   INITIAL_DOCUMENTS,
   INITIAL_JOIN_REQUESTS,
   INITIAL_LOAN_PRODUCTS,
@@ -21,6 +22,8 @@ import type {
   ApplicationSource,
   ApplicationStatus,
   AuditLogEntry,
+  CallbackRequest,
+  CallbackStatus,
   CustomerDocument,
   DocumentType,
   EmploymentType,
@@ -43,6 +46,7 @@ interface PersistedState {
   documents: CustomerDocument[];
   socialPosts: SocialPost[];
   joinRequests: JoinRequest[];
+  callbackRequests: CallbackRequest[];
   auditLogs: AuditLogEntry[];
   currentUser: SessionUser | null;
 }
@@ -112,6 +116,13 @@ interface PortalContextValue extends PersistedState {
     id: string,
     status: JoinRequest["status"]
   ) => void;
+  submitCallbackRequest: (input: {
+    fullName: string;
+    mobile: string;
+    loanCategory: LoanCategorySlug;
+    preferredLanguage: string;
+  }) => CallbackRequest;
+  updateCallbackStatus: (id: string, status: CallbackStatus) => void;
   resetDemoState: () => void;
 }
 
@@ -121,6 +132,7 @@ const DEFAULT_STATE: PersistedState = {
   documents: INITIAL_DOCUMENTS,
   socialPosts: INITIAL_SOCIAL_POSTS,
   joinRequests: INITIAL_JOIN_REQUESTS,
+  callbackRequests: INITIAL_CALLBACK_REQUESTS,
   auditLogs: INITIAL_AUDIT_LOGS,
   currentUser: null,
 };
@@ -163,6 +175,7 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
           documents: parsed.documents ?? INITIAL_DOCUMENTS,
           socialPosts: parsed.socialPosts ?? INITIAL_SOCIAL_POSTS,
           joinRequests: parsed.joinRequests ?? INITIAL_JOIN_REQUESTS,
+          callbackRequests: parsed.callbackRequests ?? INITIAL_CALLBACK_REQUESTS,
           auditLogs: parsed.auditLogs ?? INITIAL_AUDIT_LOGS,
           currentUser: parsed.currentUser ?? null,
         });
@@ -560,6 +573,40 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
     [commitState]
   );
 
+  const submitCallbackRequest = useCallback(
+    (input: {
+      fullName: string;
+      mobile: string;
+      loanCategory: LoanCategorySlug;
+      preferredLanguage: string;
+    }): CallbackRequest => {
+      const cb: CallbackRequest = {
+        ...input,
+        id: makeId("cb"),
+        status: "new",
+        submittedAt: new Date().toISOString(),
+      };
+      commitState((prev) => ({
+        ...prev,
+        callbackRequests: [cb, ...(prev.callbackRequests ?? [])],
+      }));
+      return cb;
+    },
+    [commitState]
+  );
+
+  const updateCallbackStatus = useCallback(
+    (id: string, status: CallbackStatus) => {
+      commitState((prev) => ({
+        ...prev,
+        callbackRequests: (prev.callbackRequests ?? []).map((item) =>
+          item.id === id ? { ...item, status } : item
+        ),
+      }));
+    },
+    [commitState]
+  );
+
   const resetDemoState = useCallback(() => {
     localStorage.removeItem(STORAGE_KEY);
     setState(DEFAULT_STATE);
@@ -582,6 +629,8 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
         toggleSocialPostVisibility,
         submitJoinRequest,
         updateJoinRequestStatus,
+        submitCallbackRequest,
+        updateCallbackStatus,
         resetDemoState,
       }}
     >

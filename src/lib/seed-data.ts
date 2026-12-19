@@ -1,5 +1,6 @@
 import type {
   AuditLogEntry,
+  CallbackRequest,
   CustomerDocument,
   JoinRequest,
   LoanApplication,
@@ -13,11 +14,14 @@ export const COMPANY_INFO = {
   shortName: "Time Matter",
   phoneDisplay: "+91 88985 76593",
   phoneRaw: "+918898576593",
+  whatsappUrl:
+    "https://wa.me/918898576593?text=Hello%20Time%20Matter%20Digital%20Finance%2C%20I%20would%20like%20loan%20eligibility%20guidance.",
   email: "support@timematterdigitalfinance.com",
   address:
     "Office 212, 2nd Floor, E Wing, Kailash Industrial Complex, Parkside, Vikhroli West, Mumbai 400079",
   instagramHandle: "@timematterdigitalfinance",
   facebookPage: "Time Matter Digital Finance Pvt Ltd",
+  workingHours: "Monday – Saturday, 10:00 AM – 6:30 PM IST",
 };
 
 export const INITIAL_LOAN_PRODUCTS: LoanProductConfig[] = [
@@ -481,5 +485,26 @@ export const INITIAL_AUDIT_LOGS: AuditLogEntry[] = [
     targetRef: "ig_17984512031",
     details: "Auto-synced Instagram post 'Home Loan Rates Starting at 8.40% p.a.'",
     timestamp: "2026-12-17T10:30:05.000Z",
+  },
+];
+
+export const INITIAL_CALLBACK_REQUESTS: CallbackRequest[] = [
+  {
+    id: "cb-01",
+    fullName: "Karanveer Singh",
+    mobile: "9821044556",
+    loanCategory: "home",
+    preferredLanguage: "hi",
+    status: "new",
+    submittedAt: "2026-12-18T11:20:00.000Z",
+  },
+  {
+    id: "cb-02",
+    fullName: "Ananya Desai",
+    mobile: "9769123400",
+    loanCategory: "business",
+    preferredLanguage: "en",
+    status: "contacted",
+    submittedAt: "2026-12-17T15:45:00.000Z",
   },
 ];
