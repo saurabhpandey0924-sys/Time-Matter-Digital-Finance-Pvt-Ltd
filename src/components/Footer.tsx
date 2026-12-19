@@ -1,7 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
+import { assetPath } from "@/lib/assets";
 import { useLanguage } from "@/lib/i18n";
 import { COMPANY_INFO } from "@/lib/seed-data";
 
@@ -14,10 +16,16 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-5">
             <div>
-              <p className="text-[16px] font-semibold tracking-[-0.01em] text-[#0F2942]">
-                {COMPANY_INFO.brandName}
-              </p>
-              <p className="mt-2.5 text-[14px] leading-relaxed text-[#5C738A]">
+              <Link href="/" className="inline-block focus-visible:outline-none">
+                <Image
+                  src={assetPath("/images/logo.png")}
+                  alt={COMPANY_INFO.brandName}
+                  width={323}
+                  height={86}
+                  className="h-10 w-auto object-contain"
+                />
+              </Link>
+              <p className="mt-3 text-[14px] leading-relaxed text-[#5C738A]">
                 {t.footer.tagline}
               </p>
             </div>

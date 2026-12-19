@@ -1,16 +1,17 @@
 "use client";
 
 import React, { Suspense, useState } from "react";
+import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
   ArrowRight,
   Briefcase,
-  Lock,
   ShieldCheck,
   UserCircle2,
 } from "lucide-react";
+import { assetPath } from "@/lib/assets";
 import { useLanguage } from "@/lib/i18n";
-import { DEMO_USERS } from "@/lib/seed-data";
+import { COMPANY_INFO, DEMO_USERS } from "@/lib/seed-data";
 import { usePortalStore } from "@/lib/store";
 import type { UserRole } from "@/lib/types";
 
@@ -58,9 +59,13 @@ function LoginFormContent() {
   return (
     <div className="mx-auto max-w-md rounded-2xl border border-[#0F2942]/[0.08] bg-white p-7 shadow-[0_8px_24px_rgba(15,41,66,0.06)] sm:p-9">
       <div className="text-center">
-        <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-[#EEF6FC] text-[#0284C7]">
-          <Lock className="h-5 w-5" strokeWidth={1.5} />
-        </div>
+        <Image
+          src={assetPath("/images/logo.png")}
+          alt={COMPANY_INFO.brandName}
+          width={323}
+          height={86}
+          className="mx-auto h-10 w-auto object-contain"
+        />
         <h1 className="mt-4 text-[22px] font-semibold tracking-[-0.015em] text-[#0F2942]">
           {t.portals.loginTitle}
         </h1>

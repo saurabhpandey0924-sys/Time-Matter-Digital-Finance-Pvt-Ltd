@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -11,6 +12,7 @@ import {
   ShieldCheck,
   X,
 } from "lucide-react";
+import { assetPath } from "@/lib/assets";
 import {
   SUPPORTED_LANGUAGES,
   useLanguage,
@@ -73,40 +75,17 @@ export function Navbar() {
       <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-6 px-5 sm:px-8">
         <Link
           href="/"
-          className="flex min-w-0 items-center gap-3 text-[#0F2942] focus-visible:outline-none"
+          className="flex shrink-0 items-center focus-visible:outline-none"
+          aria-label={COMPANY_INFO.brandName}
         >
-          {/* Flat architectural timepiece mark in single solid brand ink */}
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#0284C7] text-white">
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              className="h-5 w-5"
-              aria-hidden="true"
-            >
-              <circle
-                cx="12"
-                cy="12"
-                r="8.5"
-                stroke="#FFFFFF"
-                strokeWidth="1.6"
-              />
-              <path
-                d="M12 7.5V12l3.5 2"
-                stroke="#FFFFFF"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </div>
-          <div className="truncate">
-            <span className="block truncate text-[16px] font-semibold leading-tight tracking-[-0.01em] text-[#0F2942]">
-              {COMPANY_INFO.shortName}
-            </span>
-            <span className="hidden text-[12px] font-normal leading-tight text-[#5C738A] sm:block">
-              Digital Finance Pvt. Ltd.
-            </span>
-          </div>
+          <Image
+            src={assetPath("/images/logo.png")}
+            alt={COMPANY_INFO.brandName}
+            width={323}
+            height={86}
+            priority
+            className="h-9 w-auto object-contain sm:h-10"
+          />
         </Link>
 
         <nav className="hidden items-center gap-6 xl:flex" aria-label="Primary">
