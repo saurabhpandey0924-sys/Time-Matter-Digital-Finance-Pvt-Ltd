@@ -204,31 +204,31 @@ export function LoanApplicationForm({
   };
 
   const inputCls =
-    "mt-1.5 h-10 w-full rounded-lg border border-[#0F2942]/[0.12] bg-[#FAFBFD] px-3.5 text-[14px] text-[#0F2942] transition-colors duration-150 focus:border-[#0284C7] focus:bg-white focus:outline-none";
+    "mt-1.5 h-10 w-full rounded-lg border border-[#111827]/[0.12] bg-[#F8F9FB] px-3.5 text-[14px] text-[#111827] transition-colors duration-150 focus:border-[#24427A] focus:bg-white focus:outline-none";
 
   if (submittedApp) {
     return (
-      <div className="rounded-2xl border border-[#0F2942]/[0.08] bg-white p-7 shadow-[0_1px_2px_rgba(15,41,66,0.04)] sm:p-8">
+      <div className="rounded-2xl border border-[#111827]/[0.08] bg-white p-7 shadow-[0_1px_2px_rgba(17,24,39,0.04)] sm:p-8">
         <div className="flex items-start gap-4">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#EEF6FC] text-[#0284C7]">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#EEF2F7] text-[#24427A]">
             <BadgeCheck className="h-5 w-5" strokeWidth={1.5} />
           </div>
           <div>
-            <p className="text-[12px] font-medium text-[#0284C7]">
+            <p className="text-[12px] font-medium text-[#24427A]">
               {mode === "agent_entry"
                 ? "Agent entry saved to CRM"
                 : "Application submitted to credit desk"}
             </p>
-            <h3 className="mt-1 text-[22px] font-semibold tracking-[-0.015em] text-[#0F2942]">
+            <h3 className="mt-1 text-[22px] font-semibold tracking-[-0.015em] text-[#111827]">
               Reference ID:{" "}
-              <span className="font-mono text-[#0284C7]">
+              <span className="font-mono text-[#24427A]">
                 {submittedApp.applicationNo}
               </span>
             </h3>
-            <p className="mt-1.5 text-[14px] text-[#334E68] tabular-nums">
-              Applicant <strong className="font-medium text-[#0F2942]">{submittedApp.customerName}</strong> (
+            <p className="mt-1.5 text-[14px] text-[#374151] tabular-nums">
+              Applicant <strong className="font-medium text-[#111827]">{submittedApp.customerName}</strong> (
               {submittedApp.panMasked}) • Estimated EMI{" "}
-              <strong className="font-medium text-[#0F2942]">
+              <strong className="font-medium text-[#111827]">
                 {formatINR(submittedApp.estimatedEmi)}/mo
               </strong>{" "}
               at {submittedApp.interestRate}% p.a.
@@ -236,28 +236,28 @@ export function LoanApplicationForm({
           </div>
         </div>
 
-        <div className="mt-6 grid grid-cols-2 divide-y divide-[#0F2942]/[0.08] rounded-xl border border-[#0F2942]/[0.08] bg-[#FAFBFD] text-[13px] sm:grid-cols-4 sm:divide-x sm:divide-y-0">
+        <div className="mt-6 grid grid-cols-2 divide-y divide-[#111827]/[0.08] rounded-xl border border-[#111827]/[0.08] bg-[#F8F9FB] text-[13px] sm:grid-cols-4 sm:divide-x sm:divide-y-0">
           <div className="p-4">
-            <span className="text-[12px] text-[#5C738A]">Requested amount</span>
-            <p className="mt-1 font-semibold text-[#0F2942] tabular-nums">
+            <span className="text-[12px] text-[#64748B]">Requested amount</span>
+            <p className="mt-1 font-semibold text-[#111827] tabular-nums">
               {formatINR(submittedApp.requestedAmount)}
             </p>
           </div>
           <div className="p-4">
-            <span className="text-[12px] text-[#5C738A]">Max KYC eligible</span>
-            <p className="mt-1 font-semibold text-[#0284C7] tabular-nums">
+            <span className="text-[12px] text-[#64748B]">Max KYC eligible</span>
+            <p className="mt-1 font-semibold text-[#24427A] tabular-nums">
               {formatINR(submittedApp.eligibleAmount)}
             </p>
           </div>
           <div className="p-4">
-            <span className="text-[12px] text-[#5C738A]">KYC readiness</span>
-            <p className="mt-1 font-semibold text-[#0F2942] tabular-nums">
+            <span className="text-[12px] text-[#64748B]">KYC readiness</span>
+            <p className="mt-1 font-semibold text-[#111827] tabular-nums">
               {submittedApp.kycVerifiedScore}%
             </p>
           </div>
           <div className="p-4">
-            <span className="text-[12px] text-[#5C738A]">Documents attached</span>
-            <p className="mt-1 font-semibold text-[#0F2942] tabular-nums">
+            <span className="text-[12px] text-[#64748B]">Documents attached</span>
+            <p className="mt-1 font-semibold text-[#111827] tabular-nums">
               {submittedApp.documentIds.length} File(s)
             </p>
           </div>
@@ -266,7 +266,7 @@ export function LoanApplicationForm({
         <div className="mt-6 flex flex-wrap gap-3">
           <Link
             href={mode === "agent_entry" ? "/agent" : "/customer"}
-            className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#0284C7] px-5 text-[14px] font-medium text-white transition-[background-color,transform] duration-150 hover:bg-[#0369A1] active:scale-[0.98]"
+            className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#24427A] px-5 text-[14px] font-medium text-white transition-[background-color,transform] duration-150 hover:bg-[#1B325E] active:scale-[0.98]"
           >
             <span>
               {mode === "agent_entry"
@@ -282,7 +282,7 @@ export function LoanApplicationForm({
               setPendingDocs([]);
               setReusedVaultDocs([]);
             }}
-            className="inline-flex h-10 items-center rounded-lg border border-[#0F2942]/[0.12] px-4 text-[14px] font-medium text-[#334E68] transition-colors duration-150 hover:bg-[#F5F8FC]"
+            className="inline-flex h-10 items-center rounded-lg border border-[#111827]/[0.12] px-4 text-[14px] font-medium text-[#374151] transition-colors duration-150 hover:bg-[#F7F8FA]"
           >
             Submit another application
           </button>
@@ -297,14 +297,14 @@ export function LoanApplicationForm({
       noValidate
       className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8"
     >
-      <div className="space-y-8 rounded-2xl border border-[#0F2942]/[0.08] bg-white p-6 shadow-[0_1px_2px_rgba(15,41,66,0.04)] sm:p-8 lg:col-span-8">
+      <div className="space-y-8 rounded-2xl border border-[#111827]/[0.08] bg-white p-6 shadow-[0_1px_2px_rgba(17,24,39,0.04)] sm:p-8 lg:col-span-8">
         <div>
-          <h3 className="text-[17px] font-semibold text-[#0F2942]">
+          <h3 className="text-[17px] font-semibold text-[#111827]">
             1. Applicant & income details
           </h3>
           <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label htmlFor={`${mode}-name`} className="block text-[13px] font-medium text-[#0F2942]">
+              <label htmlFor={`${mode}-name`} className="block text-[13px] font-medium text-[#111827]">
                 Full name (as per PAN)*
               </label>
               <input
@@ -322,7 +322,7 @@ export function LoanApplicationForm({
             </div>
 
             <div>
-              <label htmlFor={`${mode}-phone`} className="block text-[13px] font-medium text-[#0F2942]">
+              <label htmlFor={`${mode}-phone`} className="block text-[13px] font-medium text-[#111827]">
                 10-digit mobile number*
               </label>
               <input
@@ -341,7 +341,7 @@ export function LoanApplicationForm({
             </div>
 
             <div>
-              <label htmlFor={`${mode}-email`} className="block text-[13px] font-medium text-[#0F2942]">
+              <label htmlFor={`${mode}-email`} className="block text-[13px] font-medium text-[#111827]">
                 Email address*
               </label>
               <input
@@ -360,7 +360,7 @@ export function LoanApplicationForm({
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label htmlFor={`${mode}-age`} className="block text-[13px] font-medium text-[#0F2942]">
+                <label htmlFor={`${mode}-age`} className="block text-[13px] font-medium text-[#111827]">
                   Age*
                 </label>
                 <input
@@ -377,7 +377,7 @@ export function LoanApplicationForm({
                 )}
               </div>
               <div>
-                <label htmlFor={`${mode}-city`} className="block text-[13px] font-medium text-[#0F2942]">
+                <label htmlFor={`${mode}-city`} className="block text-[13px] font-medium text-[#111827]">
                   City*
                 </label>
                 <input
@@ -394,7 +394,7 @@ export function LoanApplicationForm({
             </div>
 
             <div>
-              <label htmlFor={`${mode}-emp`} className="block text-[13px] font-medium text-[#0F2942]">
+              <label htmlFor={`${mode}-emp`} className="block text-[13px] font-medium text-[#111827]">
                 Employment profile*
               </label>
               <select
@@ -411,7 +411,7 @@ export function LoanApplicationForm({
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label htmlFor={`${mode}-income`} className="block text-[13px] font-medium text-[#0F2942]">
+                <label htmlFor={`${mode}-income`} className="block text-[13px] font-medium text-[#111827]">
                   Monthly income (₹)*
                 </label>
                 <input
@@ -427,7 +427,7 @@ export function LoanApplicationForm({
                 )}
               </div>
               <div>
-                <label htmlFor={`${mode}-emi`} className="block text-[13px] font-medium text-[#0F2942]">
+                <label htmlFor={`${mode}-emi`} className="block text-[13px] font-medium text-[#111827]">
                   Existing EMIs (₹)
                 </label>
                 <input
@@ -443,13 +443,13 @@ export function LoanApplicationForm({
           </div>
         </div>
 
-        <div className="border-t border-[#0F2942]/[0.08] pt-6">
-          <h3 className="text-[17px] font-semibold text-[#0F2942]">
+        <div className="border-t border-[#111827]/[0.08] pt-6">
+          <h3 className="text-[17px] font-semibold text-[#111827]">
             2. Loan selection & KYC verification
           </h3>
           <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div>
-              <label htmlFor={`${mode}-cat`} className="block text-[13px] font-medium text-[#0F2942]">
+              <label htmlFor={`${mode}-cat`} className="block text-[13px] font-medium text-[#111827]">
                 Loan category*
               </label>
               <select
@@ -467,7 +467,7 @@ export function LoanApplicationForm({
             </div>
 
             <div>
-              <label htmlFor={`${mode}-amount`} className="block text-[13px] font-medium text-[#0F2942]">
+              <label htmlFor={`${mode}-amount`} className="block text-[13px] font-medium text-[#111827]">
                 Requested amount (₹)*
               </label>
               <input
@@ -484,7 +484,7 @@ export function LoanApplicationForm({
             </div>
 
             <div>
-              <label htmlFor={`${mode}-tenure`} className="block text-[13px] font-medium text-[#0F2942]">
+              <label htmlFor={`${mode}-tenure`} className="block text-[13px] font-medium text-[#111827]">
                 Tenure (months)*
               </label>
               <input
@@ -504,7 +504,7 @@ export function LoanApplicationForm({
 
           <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label htmlFor={`${mode}-pan`} className="block text-[13px] font-medium text-[#0F2942]">
+              <label htmlFor={`${mode}-pan`} className="block text-[13px] font-medium text-[#111827]">
                 PAN card number*
               </label>
               <input
@@ -517,8 +517,8 @@ export function LoanApplicationForm({
                 className={`${inputCls} font-mono uppercase`}
               />
               {panCheck.valid ? (
-                <p className="mt-1.5 flex items-center gap-1.5 text-[12px] font-medium text-[#0369A1]">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-[#0284C7]" strokeWidth={1.5} />
+                <p className="mt-1.5 flex items-center gap-1.5 text-[12px] font-medium text-[#1B325E]">
+                  <CheckCircle2 className="h-3.5 w-3.5 text-[#24427A]" strokeWidth={1.5} />
                   <span>Valid {panCheck.holderType} PAN</span>
                 </p>
               ) : (
@@ -532,7 +532,7 @@ export function LoanApplicationForm({
             </div>
 
             <div>
-              <label htmlFor={`${mode}-aadhaar`} className="block text-[13px] font-medium text-[#0F2942]">
+              <label htmlFor={`${mode}-aadhaar`} className="block text-[13px] font-medium text-[#111827]">
                 12-digit Aadhaar number* (auto-masked)
               </label>
               <input
@@ -546,8 +546,8 @@ export function LoanApplicationForm({
                 className={`${inputCls} font-mono`}
               />
               {aadhaarCheck.valid ? (
-                <p className="mt-1.5 flex items-center gap-1.5 text-[12px] font-medium text-[#0369A1]">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-[#0284C7]" strokeWidth={1.5} />
+                <p className="mt-1.5 flex items-center gap-1.5 text-[12px] font-medium text-[#1B325E]">
+                  <CheckCircle2 className="h-3.5 w-3.5 text-[#24427A]" strokeWidth={1.5} />
                   <span>UIDAI checksum verified • {aadhaarCheck.masked}</span>
                 </p>
               ) : (
@@ -562,8 +562,8 @@ export function LoanApplicationForm({
           </div>
         </div>
 
-        <div className="border-t border-[#0F2942]/[0.08] pt-6">
-          <h3 className="mb-3 text-[17px] font-semibold text-[#0F2942]">
+        <div className="border-t border-[#111827]/[0.08] pt-6">
+          <h3 className="mb-3 text-[17px] font-semibold text-[#111827]">
             3. Salary receipts & KYC documents
           </h3>
           <DocumentUploadWidget
@@ -582,7 +582,7 @@ export function LoanApplicationForm({
 
         {mode === "agent_entry" && (
           <div>
-            <label htmlFor="agent-notes" className="block text-[13px] font-medium text-[#0F2942]">
+            <label htmlFor="agent-notes" className="block text-[13px] font-medium text-[#111827]">
               Agent verification notes
             </label>
             <textarea
@@ -591,27 +591,27 @@ export function LoanApplicationForm({
               value={agentNotes}
               onChange={(e) => setAgentNotes(e.target.value)}
               placeholder="Walk-in branch notes, employer verification remarks"
-              className="mt-1.5 w-full rounded-lg border border-[#0F2942]/[0.12] bg-[#FAFBFD] px-3.5 py-2.5 text-[14px] text-[#0F2942] focus:border-[#0284C7] focus:bg-white focus:outline-none"
+              className="mt-1.5 w-full rounded-lg border border-[#111827]/[0.12] bg-[#F8F9FB] px-3.5 py-2.5 text-[14px] text-[#111827] focus:border-[#24427A] focus:bg-white focus:outline-none"
             />
           </div>
         )}
 
-        <div className="space-y-4 border-t border-[#0F2942]/[0.08] pt-5">
-          <label className="flex cursor-pointer items-start gap-2.5 text-[13px] leading-relaxed text-[#334E68]">
+        <div className="space-y-4 border-t border-[#111827]/[0.08] pt-5">
+          <label className="flex cursor-pointer items-start gap-2.5 text-[13px] leading-relaxed text-[#374151]">
             <input
               type="checkbox"
               checked={consentAccepted}
               onChange={(e) => setConsentAccepted(e.target.checked)}
-              className="mt-1 h-4 w-4 rounded border-[#0F2942]/20 text-[#0284C7]"
+              className="mt-1 h-4 w-4 rounded border-[#111827]/20 text-[#24427A]"
             />
             <span>
               I confirm the applicant consents to PAN, masked Aadhaar, and Salary
               Receipt verification per Time Matter Digital Finance Pvt. Ltd.{" "}
-              <Link href="/privacy-policy" className="font-medium text-[#0284C7] underline">
+              <Link href="/privacy-policy" className="font-medium text-[#24427A] underline">
                 Privacy Policy
               </Link>{" "}
               and{" "}
-              <Link href="/terms" className="font-medium text-[#0284C7] underline">
+              <Link href="/terms" className="font-medium text-[#24427A] underline">
                 Terms
               </Link>
               .
@@ -623,7 +623,7 @@ export function LoanApplicationForm({
 
           <button
             type="submit"
-            className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#0284C7] px-6 text-[14px] font-medium text-white transition-[background-color,transform] duration-150 hover:bg-[#0369A1] active:scale-[0.98]"
+            className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#24427A] px-6 text-[14px] font-medium text-white transition-[background-color,transform] duration-150 hover:bg-[#1B325E] active:scale-[0.98]"
           >
             <span>
               {mode === "agent_entry"
@@ -636,45 +636,45 @@ export function LoanApplicationForm({
       </div>
 
       <aside className="lg:col-span-4">
-        <div className="sticky top-24 rounded-2xl border border-[#0F2942]/[0.08] bg-white p-6 text-[#0F2942] shadow-[0_8px_24px_rgba(15,41,66,0.05)]">
-          <div className="flex items-center justify-between border-b border-[#0F2942]/[0.08] pb-4">
-            <span className="inline-flex items-center gap-2 text-[13px] font-medium text-[#0F2942]">
-              <span className="h-2 w-2 rounded-full bg-[#0284C7]" aria-hidden="true" />
+        <div className="sticky top-24 rounded-2xl border border-[#111827]/[0.08] bg-white p-6 text-[#111827] shadow-[0_8px_24px_rgba(17,24,39,0.05)]">
+          <div className="flex items-center justify-between border-b border-[#111827]/[0.08] pb-4">
+            <span className="inline-flex items-center gap-2 text-[13px] font-medium text-[#111827]">
+              <span className="h-2 w-2 rounded-full bg-[#24427A]" aria-hidden="true" />
               <span>Live underwriting preview</span>
             </span>
-            <span className="font-mono text-[12px] font-medium text-[#5C738A] tabular-nums">
+            <span className="font-mono text-[12px] font-medium text-[#64748B] tabular-nums">
               KYC {liveEligibility.kycReadinessScore}%
             </span>
           </div>
 
-          <div className="mt-5 space-y-5 border-b border-[#0F2942]/[0.08] pb-5">
+          <div className="mt-5 space-y-5 border-b border-[#111827]/[0.08] pb-5">
             <div>
-              <p className="text-[12px] text-[#5C738A]">Smart EMI estimate</p>
-              <p className="mt-1 text-[28px] font-semibold leading-none tracking-[-0.02em] text-[#0F2942] tabular-nums">
+              <p className="text-[12px] text-[#64748B]">Smart EMI estimate</p>
+              <p className="mt-1 text-[28px] font-semibold leading-none tracking-[-0.02em] text-[#111827] tabular-nums">
                 {formatINR(liveEligibility.estimatedEmi)}
-                <span className="text-[13px] font-normal text-[#5C738A]"> /mo</span>
+                <span className="text-[13px] font-normal text-[#64748B]"> /mo</span>
               </p>
-              <p className="mt-1.5 font-mono text-[12px] font-medium text-[#0284C7] tabular-nums">
+              <p className="mt-1.5 font-mono text-[12px] font-medium text-[#24427A] tabular-nums">
                 {liveEligibility.smartInterestRate}% p.a. • {t.loanNames[product.slug]}
               </p>
             </div>
 
             <div>
-              <p className="text-[12px] text-[#5C738A]">Maximum applicable loan</p>
-              <p className="mt-1 text-[24px] font-semibold leading-none tracking-[-0.015em] text-[#0369A1] tabular-nums">
+              <p className="text-[12px] text-[#64748B]">Maximum applicable loan</p>
+              <p className="mt-1 text-[24px] font-semibold leading-none tracking-[-0.015em] text-[#1B325E] tabular-nums">
                 {formatINR(liveEligibility.maxEligibleAmount)}
               </p>
-              <p className="mt-1.5 text-[12px] text-[#5C738A] tabular-nums">
+              <p className="mt-1.5 text-[12px] text-[#64748B] tabular-nums">
                 FOIR used: {liveEligibility.foirUsedPercent}% (Cap{" "}
                 {Math.round(product.maxFoir * 100)}%)
               </p>
             </div>
           </div>
 
-          <div className="mt-5 space-y-2.5 text-[13px] text-[#334E68]">
+          <div className="mt-5 space-y-2.5 text-[13px] text-[#374151]">
             <div className="flex items-center justify-between">
               <span>PAN check</span>
-              <span className={panCheck.valid ? "font-medium text-[#0284C7]" : "text-[#5C738A]"}>
+              <span className={panCheck.valid ? "font-medium text-[#24427A]" : "text-[#64748B]"}>
                 {panCheck.valid ? "Verified format" : "Pending"}
               </span>
             </div>
@@ -682,7 +682,7 @@ export function LoanApplicationForm({
               <span>Aadhaar checksum</span>
               <span
                 className={`font-mono text-[12px] ${
-                  aadhaarCheck.valid ? "font-medium text-[#0284C7]" : "text-[#5C738A]"
+                  aadhaarCheck.valid ? "font-medium text-[#24427A]" : "text-[#64748B]"
                 }`}
               >
                 {aadhaarCheck.valid ? aadhaarCheck.masked : "Pending"}
@@ -690,7 +690,7 @@ export function LoanApplicationForm({
             </div>
             <div className="flex items-center justify-between">
               <span>Salary receipts</span>
-              <span className={hasSalaryDoc ? "font-medium text-[#0284C7]" : "text-[#5C738A]"}>
+              <span className={hasSalaryDoc ? "font-medium text-[#24427A]" : "text-[#64748B]"}>
                 {hasSalaryDoc ? "Attached / fetched" : "Optional boost"}
               </span>
             </div>

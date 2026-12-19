@@ -63,32 +63,32 @@ export default function JoinUsPage() {
   };
 
   const inputCls =
-    "mt-1.5 h-10 w-full rounded-lg border border-[#0F2942]/[0.12] bg-[#FAFBFD] px-3.5 text-[14px] text-[#0F2942] transition-colors duration-150 focus:border-[#0284C7] focus:bg-white focus:outline-none";
+    "mt-1.5 h-10 w-full rounded-lg border border-[#111827]/[0.12] bg-[#F8F9FB] px-3.5 text-[14px] text-[#111827] transition-colors duration-150 focus:border-[#24427A] focus:bg-white focus:outline-none";
 
   if (submitted) {
     return (
-      <div className="min-h-[calc(100vh-64px)] bg-[#F5F8FC] px-5 py-20 sm:px-8">
-        <div className="mx-auto max-w-xl rounded-2xl border border-[#0F2942]/[0.08] bg-white p-8 text-center shadow-[0_1px_2px_rgba(15,41,66,0.04)]">
-          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-[#EEF6FC] text-[#0284C7]">
+      <div className="min-h-[calc(100vh-64px)] bg-[#F7F8FA] px-5 py-20 sm:px-8">
+        <div className="mx-auto max-w-xl rounded-2xl border border-[#111827]/[0.08] bg-white p-8 text-center shadow-[0_1px_2px_rgba(17,24,39,0.04)]">
+          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-[#EEF2F7] text-[#24427A]">
             <BadgeCheck className="h-6 w-6" strokeWidth={1.5} />
           </div>
-          <h1 className="mt-4 text-[22px] font-semibold text-[#0F2942]">
+          <h1 className="mt-4 text-[22px] font-semibold text-[#111827]">
             Joining application received
           </h1>
-          <p className="mt-2 text-[14px] text-[#5C738A]">
-            Thank you, <strong className="font-medium text-[#0F2942]">{fullName}</strong>.
+          <p className="mt-2 text-[14px] text-[#64748B]">
+            Thank you, <strong className="font-medium text-[#111827]">{fullName}</strong>.
             Your onboarding request is queued for HR & Operations review.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Link
               href="/admin"
-              className="inline-flex h-10 items-center rounded-lg bg-[#0284C7] px-5 text-[14px] font-medium text-white transition-[background-color,transform] duration-150 hover:bg-[#0369A1] active:scale-[0.98]"
+              className="inline-flex h-10 items-center rounded-lg bg-[#24427A] px-5 text-[14px] font-medium text-white transition-[background-color,transform] duration-150 hover:bg-[#1B325E] active:scale-[0.98]"
             >
               Open Admin Console
             </Link>
             <Link
               href="/"
-              className="inline-flex h-10 items-center rounded-lg border border-[#0F2942]/[0.12] px-5 text-[14px] font-medium text-[#334E68] transition-colors duration-150 hover:bg-[#F5F8FC]"
+              className="inline-flex h-10 items-center rounded-lg border border-[#111827]/[0.12] px-5 text-[14px] font-medium text-[#374151] transition-colors duration-150 hover:bg-[#F7F8FA]"
             >
               Back to home
             </Link>
@@ -99,22 +99,22 @@ export default function JoinUsPage() {
   }
 
   return (
-    <div className="min-h-[calc(100vh-64px)] bg-[#F5F8FC] px-5 py-14 sm:px-8">
-      <div className="mx-auto max-w-3xl rounded-2xl border border-[#0F2942]/[0.08] bg-white p-7 shadow-[0_1px_2px_rgba(15,41,66,0.04)] sm:p-10">
-        <p className="text-[13px] font-medium text-[#0284C7]">
+    <div className="min-h-[calc(100vh-64px)] bg-[#F7F8FA] px-5 py-14 sm:px-8">
+      <div className="mx-auto max-w-3xl rounded-2xl border border-[#111827]/[0.08] bg-white p-7 shadow-[0_1px_2px_rgba(17,24,39,0.04)] sm:p-10">
+        <p className="text-[13px] font-medium text-[#24427A]">
           Careers & agent onboarding
         </p>
-        <h1 className="mt-2 text-[28px] font-semibold tracking-[-0.02em] text-[#0F2942]">
+        <h1 className="mt-2 text-[28px] font-semibold tracking-[-0.02em] text-[#111827]">
           Join Time Matter Digital Finance Pvt. Ltd.
         </h1>
-        <p className="mt-2 text-[14px] text-[#5C738A]">
+        <p className="mt-2 text-[14px] text-[#64748B]">
           Submit your candidate profile and resume (.pdf, .doc, .docx)
         </p>
 
         <form onSubmit={handleSubmit} noValidate className="mt-7 space-y-5">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label htmlFor="j-name" className="block text-[13px] font-medium text-[#0F2942]">
+              <label htmlFor="j-name" className="block text-[13px] font-medium text-[#111827]">
                 Full name*
               </label>
               <input
@@ -129,7 +129,7 @@ export default function JoinUsPage() {
             </div>
 
             <div>
-              <label htmlFor="j-mobile" className="block text-[13px] font-medium text-[#0F2942]">
+              <label htmlFor="j-mobile" className="block text-[13px] font-medium text-[#111827]">
                 10-digit mobile number*
               </label>
               <input
@@ -145,7 +145,7 @@ export default function JoinUsPage() {
             </div>
 
             <div>
-              <label htmlFor="j-email" className="block text-[13px] font-medium text-[#0F2942]">
+              <label htmlFor="j-email" className="block text-[13px] font-medium text-[#111827]">
                 Personal email*
               </label>
               <input
@@ -160,7 +160,7 @@ export default function JoinUsPage() {
             </div>
 
             <div>
-              <label htmlFor="j-city" className="block text-[13px] font-medium text-[#0F2942]">
+              <label htmlFor="j-city" className="block text-[13px] font-medium text-[#111827]">
                 City / residential area*
               </label>
               <input
@@ -174,7 +174,7 @@ export default function JoinUsPage() {
             </div>
 
             <div>
-              <label htmlFor="j-qual" className="block text-[13px] font-medium text-[#0F2942]">
+              <label htmlFor="j-qual" className="block text-[13px] font-medium text-[#111827]">
                 Highest qualification*
               </label>
               <input
@@ -191,7 +191,7 @@ export default function JoinUsPage() {
             </div>
 
             <div>
-              <label htmlFor="j-exp" className="block text-[13px] font-medium text-[#0F2942]">
+              <label htmlFor="j-exp" className="block text-[13px] font-medium text-[#111827]">
                 Work experience (years)*
               </label>
               <input
@@ -206,7 +206,7 @@ export default function JoinUsPage() {
             </div>
 
             <div>
-              <label htmlFor="j-org" className="block text-[13px] font-medium text-[#0F2942]">
+              <label htmlFor="j-org" className="block text-[13px] font-medium text-[#111827]">
                 Last organization*
               </label>
               <input
@@ -222,7 +222,7 @@ export default function JoinUsPage() {
             </div>
 
             <div>
-              <label htmlFor="j-date" className="block text-[13px] font-medium text-[#0F2942]">
+              <label htmlFor="j-date" className="block text-[13px] font-medium text-[#111827]">
                 Preferred joining date*
               </label>
               <input
@@ -239,8 +239,8 @@ export default function JoinUsPage() {
           </div>
 
           <div>
-            <label className="flex h-11 cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed border-[#0F2942]/20 bg-[#FAFBFD] px-4 text-[13px] font-medium text-[#0369A1] transition-colors duration-150 hover:border-[#0284C7]">
-              <UploadCloud className="h-4 w-4 text-[#0284C7]" strokeWidth={1.5} />
+            <label className="flex h-11 cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed border-[#111827]/20 bg-[#F8F9FB] px-4 text-[13px] font-medium text-[#1B325E] transition-colors duration-150 hover:border-[#24427A]">
+              <UploadCloud className="h-4 w-4 text-[#24427A]" strokeWidth={1.5} />
               <span>
                 {resumeName
                   ? `Resume selected: ${resumeName}`
@@ -255,17 +255,17 @@ export default function JoinUsPage() {
             </label>
           </div>
 
-          <label className="flex cursor-pointer items-start gap-2.5 text-[13px] text-[#334E68]">
+          <label className="flex cursor-pointer items-start gap-2.5 text-[13px] text-[#374151]">
             <input
               type="checkbox"
               checked={consentAccepted}
               onChange={(e) => setConsentAccepted(e.target.checked)}
-              className="mt-1 h-4 w-4 rounded border-[#0F2942]/20 text-[#0284C7]"
+              className="mt-1 h-4 w-4 rounded border-[#111827]/20 text-[#24427A]"
             />
             <span>
               I consent to background and KYC verification under Time Matter Digital
               Finance Pvt. Ltd.{" "}
-              <Link href="/privacy-policy" className="font-medium text-[#0284C7] underline">
+              <Link href="/privacy-policy" className="font-medium text-[#24427A] underline">
                 Privacy Policy
               </Link>
               .
@@ -277,7 +277,7 @@ export default function JoinUsPage() {
 
           <button
             type="submit"
-            className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#0284C7] px-5 text-[14px] font-medium text-white transition-[background-color,transform] duration-150 hover:bg-[#0369A1] active:scale-[0.98]"
+            className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#24427A] px-5 text-[14px] font-medium text-white transition-[background-color,transform] duration-150 hover:bg-[#1B325E] active:scale-[0.98]"
           >
             <span>Submit onboarding form</span>
             <ArrowRight className="h-4 w-4" strokeWidth={1.5} />

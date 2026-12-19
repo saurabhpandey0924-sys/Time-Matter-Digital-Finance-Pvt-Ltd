@@ -50,29 +50,29 @@ export default function AdminConsolePage() {
 
   if (!currentUser || currentUser.role !== "admin") {
     return (
-      <div className="bg-[#F6F8FA] px-5 py-20 sm:px-8">
-        <div className="mx-auto max-w-md rounded-2xl border border-[#0F2942]/[0.08] bg-white p-8 text-center shadow-[0_8px_24px_rgba(15,41,66,0.05)]">
-          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-[#EEF6FC] text-[#0284C7]">
+      <div className="bg-[#F4F5F7] px-5 py-20 sm:px-8">
+        <div className="mx-auto max-w-md rounded-2xl border border-[#111827]/[0.08] bg-white p-8 text-center shadow-[0_8px_24px_rgba(17,24,39,0.05)]">
+          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-[#EEF2F7] text-[#24427A]">
             <Lock className="h-5 w-5" strokeWidth={1.5} />
           </div>
-          <h1 className="mt-4 text-[22px] font-semibold tracking-[-0.015em] text-[#0F2942]">
+          <h1 className="mt-4 text-[22px] font-semibold tracking-[-0.015em] text-[#111827]">
             {t.nav.adminConsole}
           </h1>
-          <p className="mt-2 text-[14px] leading-relaxed text-[#5C738A]">
+          <p className="mt-2 text-[14px] leading-relaxed text-[#64748B]">
             {t.portals.adminSub}
           </p>
           <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:justify-center">
             <button
               type="button"
               onClick={() => loginAsRole("admin")}
-              className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-[#0284C7] px-5 text-[14px] font-medium text-white transition-[background-color,transform] duration-150 hover:bg-[#0369A1] active:scale-[0.98]"
+              className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-[#24427A] px-5 text-[14px] font-medium text-white transition-[background-color,transform] duration-150 hover:bg-[#1B325E] active:scale-[0.98]"
             >
               <span>Open Admin Console</span>
               <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
             </button>
             <Link
               href="/login?role=admin"
-              className="inline-flex h-10 items-center justify-center rounded-lg border border-[#0F2942]/[0.12] bg-white px-5 text-[14px] font-medium text-[#334E68] transition-colors duration-150 hover:bg-[#F5F8FC]"
+              className="inline-flex h-10 items-center justify-center rounded-lg border border-[#111827]/[0.12] bg-white px-5 text-[14px] font-medium text-[#374151] transition-colors duration-150 hover:bg-[#F7F8FA]"
             >
               {t.nav.portalLogin}
             </Link>
@@ -168,7 +168,7 @@ export default function AdminConsolePage() {
         <>
           <Link
             href="/agent"
-            className="inline-flex h-9 items-center rounded-lg border border-[#0F2942]/[0.12] bg-white px-3.5 text-[13px] font-medium text-[#0F2942] transition-colors duration-150 hover:bg-[#F5F8FC]"
+            className="inline-flex h-9 items-center rounded-lg border border-[#111827]/[0.12] bg-white px-3.5 text-[13px] font-medium text-[#111827] transition-colors duration-150 hover:bg-[#F7F8FA]"
           >
             Open Agent CRM
           </Link>
@@ -186,24 +186,24 @@ export default function AdminConsolePage() {
       {/* Meta Social Feed Sync */}
       <section
         id="meta-sync"
-        className="grid grid-cols-1 gap-6 rounded-xl border border-[#0F2942]/[0.08] bg-white p-6 shadow-[0_1px_2px_rgba(15,41,66,0.04)] lg:grid-cols-12"
+        className="grid grid-cols-1 gap-6 rounded-xl border border-[#111827]/[0.08] bg-white p-6 shadow-[0_1px_2px_rgba(17,24,39,0.04)] lg:grid-cols-12"
       >
         <div className="space-y-4 lg:col-span-5">
           <div className="flex items-center gap-3">
-            <RefreshCw className="h-[18px] w-[18px] text-[#0284C7]" strokeWidth={1.5} />
+            <RefreshCw className="h-[18px] w-[18px] text-[#24427A]" strokeWidth={1.5} />
             <div>
-              <h2 className="text-[16px] font-semibold text-[#0F2942]">
+              <h2 className="text-[16px] font-semibold text-[#111827]">
                 Instagram & Facebook auto-sync
               </h2>
-              <p className="text-[12px] text-[#5C738A]">
+              <p className="text-[12px] text-[#64748B]">
                 Publish updates directly to the homepage social section
               </p>
             </div>
           </div>
 
-          <div className="rounded-lg border border-[#0F2942]/[0.08] bg-[#FAFBFD] p-3.5 text-[12px] text-[#334E68]">
-            <p className="font-medium text-[#0F2942]">Meta Graph webhook endpoint</p>
-            <p className="mt-1 font-mono text-[11px] text-[#0284C7]">
+          <div className="rounded-lg border border-[#111827]/[0.08] bg-[#F8F9FB] p-3.5 text-[12px] text-[#374151]">
+            <p className="font-medium text-[#111827]">Meta Graph webhook endpoint</p>
+            <p className="mt-1 font-mono text-[11px] text-[#24427A]">
               POST /api/webhooks/meta (X-Hub-Signature-256)
             </p>
           </div>
@@ -217,8 +217,8 @@ export default function AdminConsolePage() {
                   onClick={() => setPlatform(p)}
                   className={`flex h-9 items-center justify-center gap-2 rounded-lg border text-[13px] font-medium capitalize transition-colors duration-150 ${
                     platform === p
-                      ? "border-[#0284C7] bg-[#0284C7] text-white"
-                      : "border-[#0F2942]/[0.1] bg-[#FAFBFD] text-[#334E68] hover:bg-[#F5F8FC]"
+                      ? "border-[#24427A] bg-[#24427A] text-white"
+                      : "border-[#111827]/[0.1] bg-[#F8F9FB] text-[#374151] hover:bg-[#F7F8FA]"
                   }`}
                 >
                   {p === "instagram" ? (
@@ -237,7 +237,7 @@ export default function AdminConsolePage() {
               onChange={(e) => setPostTitle(e.target.value)}
               placeholder="Post headline (e.g. Festive Car Loan @ 8.75%)"
               aria-label="Social post title"
-              className="h-10 w-full rounded-lg border border-[#0F2942]/[0.12] bg-[#FAFBFD] px-3.5 text-[14px] text-[#0F2942] focus:border-[#0284C7] focus:bg-white focus:outline-none"
+              className="h-10 w-full rounded-lg border border-[#111827]/[0.12] bg-[#F8F9FB] px-3.5 text-[14px] text-[#111827] focus:border-[#24427A] focus:bg-white focus:outline-none"
             />
             <textarea
               rows={3}
@@ -245,7 +245,7 @@ export default function AdminConsolePage() {
               onChange={(e) => setPostCaption(e.target.value)}
               placeholder="Write Instagram or Facebook caption"
               aria-label="Social post caption"
-              className="w-full rounded-lg border border-[#0F2942]/[0.12] bg-[#FAFBFD] px-3.5 py-2.5 text-[14px] text-[#0F2942] focus:border-[#0284C7] focus:bg-white focus:outline-none"
+              className="w-full rounded-lg border border-[#111827]/[0.12] bg-[#F8F9FB] px-3.5 py-2.5 text-[14px] text-[#111827] focus:border-[#24427A] focus:bg-white focus:outline-none"
             />
 
             <div className="grid grid-cols-2 gap-2.5">
@@ -255,10 +255,10 @@ export default function AdminConsolePage() {
                 onChange={(e) => setPostTag(e.target.value)}
                 placeholder="Tag (e.g. Car Loan)"
                 aria-label="Post category tag"
-                className="h-9 rounded-lg border border-[#0F2942]/[0.12] bg-[#FAFBFD] px-3 text-[12px] text-[#0F2942] focus:border-[#0284C7] focus:bg-white focus:outline-none"
+                className="h-9 rounded-lg border border-[#111827]/[0.12] bg-[#F8F9FB] px-3 text-[12px] text-[#111827] focus:border-[#24427A] focus:bg-white focus:outline-none"
               />
-              <label className="flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-dashed border-[#0F2942]/20 bg-[#FAFBFD] px-3 text-[12px] font-medium text-[#0369A1] transition-colors duration-150 hover:border-[#0284C7]">
-                <UploadCloud className="h-4 w-4 text-[#0284C7]" strokeWidth={1.5} />
+              <label className="flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-dashed border-[#111827]/20 bg-[#F8F9FB] px-3 text-[12px] font-medium text-[#1B325E] transition-colors duration-150 hover:border-[#24427A]">
+                <UploadCloud className="h-4 w-4 text-[#24427A]" strokeWidth={1.5} />
                 <span>{postImageUrl ? "Image ready" : "Upload image"}</span>
                 <input
                   type="file"
@@ -271,7 +271,7 @@ export default function AdminConsolePage() {
 
             {postError && <p className="text-[12px] text-rose-700">{postError}</p>}
             {postSuccess && (
-              <p className="flex items-center gap-1.5 text-[12px] font-medium text-[#0284C7]">
+              <p className="flex items-center gap-1.5 text-[12px] font-medium text-[#24427A]">
                 <CheckCircle2 className="h-4 w-4" strokeWidth={1.5} />
                 <span>{postSuccess}</span>
               </p>
@@ -279,7 +279,7 @@ export default function AdminConsolePage() {
 
             <button
               type="submit"
-              className="inline-flex h-10 w-full items-center justify-center rounded-lg bg-[#0284C7] px-4 text-[13px] font-medium text-white transition-[background-color,transform] duration-150 hover:bg-[#0369A1] active:scale-[0.98]"
+              className="inline-flex h-10 w-full items-center justify-center rounded-lg bg-[#24427A] px-4 text-[13px] font-medium text-white transition-[background-color,transform] duration-150 hover:bg-[#1B325E] active:scale-[0.98]"
             >
               Publish post & sync feed
             </button>
@@ -288,10 +288,10 @@ export default function AdminConsolePage() {
 
         <div className="space-y-4 lg:col-span-7">
           <div className="flex items-center justify-between">
-            <h3 className="text-[15px] font-semibold text-[#0F2942]">
+            <h3 className="text-[15px] font-semibold text-[#111827]">
               Synced feed items ({socialPosts.length})
             </h3>
-            <Link href="/#social" className="text-[12px] font-medium text-[#0284C7] hover:underline">
+            <Link href="/#social" className="text-[12px] font-medium text-[#24427A] hover:underline">
               View on homepage
             </Link>
           </div>
@@ -299,29 +299,29 @@ export default function AdminConsolePage() {
             {socialPosts.map((post) => (
               <div
                 key={post.id}
-                className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#0F2942]/[0.08] bg-[#FAFBFD] p-4"
+                className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#111827]/[0.08] bg-[#F8F9FB] p-4"
               >
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
-                    <span className="rounded-md border border-[#0F2942]/[0.09] bg-white px-2 py-0.5 text-[11px] font-medium capitalize text-[#0F2942]">
+                    <span className="rounded-md border border-[#111827]/[0.09] bg-white px-2 py-0.5 text-[11px] font-medium capitalize text-[#111827]">
                       {post.platform}
                     </span>
-                    <span className="font-mono text-[11px] text-[#5C738A]">
+                    <span className="font-mono text-[11px] text-[#64748B]">
                       {post.externalId}
                     </span>
                   </div>
-                  <p className="mt-1.5 truncate text-[14px] font-medium text-[#0F2942]">
+                  <p className="mt-1.5 truncate text-[14px] font-medium text-[#111827]">
                     {post.title}
                   </p>
-                  <p className="truncate text-[12px] text-[#5C738A]">{post.caption}</p>
+                  <p className="truncate text-[12px] text-[#64748B]">{post.caption}</p>
                 </div>
                 <button
                   type="button"
                   onClick={() => toggleSocialPostVisibility(post.id)}
                   className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-3 text-[12px] font-medium transition-colors duration-150 ${
                     post.isVisible
-                      ? "border-[#0284C7]/25 bg-[#EEF6FC] text-[#0369A1]"
-                      : "border-[#0F2942]/[0.1] bg-white text-[#5C738A]"
+                      ? "border-[#24427A]/25 bg-[#EEF2F7] text-[#1B325E]"
+                      : "border-[#111827]/[0.1] bg-white text-[#64748B]"
                   }`}
                 >
                   {post.isVisible ? (
@@ -345,15 +345,15 @@ export default function AdminConsolePage() {
       {/* Loan Product Rate Slabs */}
       <section
         id="rate-rules"
-        className="rounded-xl border border-[#0F2942]/[0.08] bg-white p-6 shadow-[0_1px_2px_rgba(15,41,66,0.04)]"
+        className="rounded-xl border border-[#111827]/[0.08] bg-white p-6 shadow-[0_1px_2px_rgba(17,24,39,0.04)]"
       >
         <div className="flex items-center gap-2.5">
-          <Settings className="h-[18px] w-[18px] text-[#0284C7]" strokeWidth={1.5} />
+          <Settings className="h-[18px] w-[18px] text-[#24427A]" strokeWidth={1.5} />
           <div>
-            <h2 className="text-[16px] font-semibold text-[#0F2942]">
+            <h2 className="text-[16px] font-semibold text-[#111827]">
               Dynamic loan product rules
             </h2>
-            <p className="text-[12px] text-[#5C738A]">
+            <p className="text-[12px] text-[#64748B]">
               Adjust rate tiers and FOIR caps across all five verticals (updates Smart EMI live)
             </p>
           </div>
@@ -361,7 +361,7 @@ export default function AdminConsolePage() {
 
         <div className="mt-5 overflow-x-auto">
           <table className="w-full min-w-[680px] border-collapse text-left text-[13px]">
-            <thead className="border-b border-[#0F2942]/[0.08] bg-[#FAFBFD] text-[12px] font-medium text-[#5C738A]">
+            <thead className="border-b border-[#111827]/[0.08] bg-[#F8F9FB] text-[12px] font-medium text-[#64748B]">
               <tr>
                 <th className="px-4 py-3 font-medium">Product</th>
                 <th className="px-4 py-3 font-medium">Min rate (%)</th>
@@ -370,10 +370,10 @@ export default function AdminConsolePage() {
                 <th className="px-4 py-3 font-medium">Max FOIR (%)</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#0F2942]/[0.06]">
+            <tbody className="divide-y divide-[#111827]/[0.06]">
               {loanProducts.map((prod) => (
                 <tr key={prod.slug}>
-                  <td className="px-4 py-3.5 font-medium text-[#0F2942]">
+                  <td className="px-4 py-3.5 font-medium text-[#111827]">
                     {t.loanNames[prod.slug]}
                   </td>
                   <td className="px-4 py-3.5">
@@ -385,7 +385,7 @@ export default function AdminConsolePage() {
                         updateLoanProduct(prod.slug, { minRate: Number(e.target.value) })
                       }
                       aria-label={`${prod.name} min rate`}
-                      className="h-9 w-24 rounded-lg border border-[#0F2942]/[0.12] bg-[#FAFBFD] px-3 font-mono text-[#0F2942] tabular-nums"
+                      className="h-9 w-24 rounded-lg border border-[#111827]/[0.12] bg-[#F8F9FB] px-3 font-mono text-[#111827] tabular-nums"
                     />
                   </td>
                   <td className="px-4 py-3.5">
@@ -399,7 +399,7 @@ export default function AdminConsolePage() {
                         })
                       }
                       aria-label={`${prod.name} default rate`}
-                      className="h-9 w-24 rounded-lg border border-[#0F2942]/[0.12] bg-[#FAFBFD] px-3 font-mono font-semibold text-[#0284C7] tabular-nums"
+                      className="h-9 w-24 rounded-lg border border-[#111827]/[0.12] bg-[#F8F9FB] px-3 font-mono font-semibold text-[#24427A] tabular-nums"
                     />
                   </td>
                   <td className="px-4 py-3.5">
@@ -411,7 +411,7 @@ export default function AdminConsolePage() {
                         updateLoanProduct(prod.slug, { maxRate: Number(e.target.value) })
                       }
                       aria-label={`${prod.name} max rate`}
-                      className="h-9 w-24 rounded-lg border border-[#0F2942]/[0.12] bg-[#FAFBFD] px-3 font-mono text-[#0F2942] tabular-nums"
+                      className="h-9 w-24 rounded-lg border border-[#111827]/[0.12] bg-[#F8F9FB] px-3 font-mono text-[#111827] tabular-nums"
                     />
                   </td>
                   <td className="px-4 py-3.5">
@@ -426,7 +426,7 @@ export default function AdminConsolePage() {
                         })
                       }
                       aria-label={`${prod.name} max FOIR`}
-                      className="h-9 w-24 rounded-lg border border-[#0F2942]/[0.12] bg-[#FAFBFD] px-3 font-mono font-medium text-[#0F2942] tabular-nums"
+                      className="h-9 w-24 rounded-lg border border-[#111827]/[0.12] bg-[#F8F9FB] px-3 font-mono font-medium text-[#111827] tabular-nums"
                     />
                   </td>
                 </tr>
@@ -440,29 +440,29 @@ export default function AdminConsolePage() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <section
           id="onboarding-queue"
-          className="rounded-xl border border-[#0F2942]/[0.08] bg-white p-6 shadow-[0_1px_2px_rgba(15,41,66,0.04)]"
+          className="rounded-xl border border-[#111827]/[0.08] bg-white p-6 shadow-[0_1px_2px_rgba(17,24,39,0.04)]"
         >
-          <h2 className="text-[16px] font-semibold text-[#0F2942]">
+          <h2 className="text-[16px] font-semibold text-[#111827]">
             Employee onboarding requests ({joinRequests.length})
           </h2>
           <div className="mt-4 space-y-3">
             {joinRequests.map((req) => (
               <div
                 key={req.id}
-                className="rounded-xl border border-[#0F2942]/[0.08] bg-[#FAFBFD] p-4 text-[12px]"
+                className="rounded-xl border border-[#111827]/[0.08] bg-[#F8F9FB] p-4 text-[12px]"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <p className="text-[14px] font-medium text-[#0F2942]">{req.fullName}</p>
-                    <p className="text-[#5C738A] tabular-nums">
+                    <p className="text-[14px] font-medium text-[#111827]">{req.fullName}</p>
+                    <p className="text-[#64748B] tabular-nums">
                       {req.mobile} • {req.email} • {req.city}
                     </p>
-                    <p className="mt-1 text-[#334E68]">
+                    <p className="mt-1 text-[#374151]">
                       {req.qualification} ({req.experienceYears} yrs) • Prev:{" "}
                       {req.lastOrganization}
                     </p>
                   </div>
-                  <span className="rounded-md border border-[#0F2942]/[0.1] bg-white px-2.5 py-0.5 font-medium capitalize text-[#0369A1]">
+                  <span className="rounded-md border border-[#111827]/[0.1] bg-white px-2.5 py-0.5 font-medium capitalize text-[#1B325E]">
                     {req.status}
                   </span>
                 </div>
@@ -470,7 +470,7 @@ export default function AdminConsolePage() {
                   <button
                     type="button"
                     onClick={() => updateJoinRequestStatus(req.id, "approved")}
-                    className="inline-flex h-8 items-center rounded-lg bg-[#0284C7] px-3.5 font-medium text-white transition-colors duration-150 hover:bg-[#0369A1]"
+                    className="inline-flex h-8 items-center rounded-lg bg-[#24427A] px-3.5 font-medium text-white transition-colors duration-150 hover:bg-[#1B325E]"
                   >
                     Approve agent
                   </button>
@@ -489,11 +489,11 @@ export default function AdminConsolePage() {
 
         <section
           id="audit-trail"
-          className="rounded-xl border border-[#0F2942]/[0.08] bg-white p-6 shadow-[0_1px_2px_rgba(15,41,66,0.04)]"
+          className="rounded-xl border border-[#111827]/[0.08] bg-white p-6 shadow-[0_1px_2px_rgba(17,24,39,0.04)]"
         >
           <div className="flex items-center gap-2">
-            <Activity className="h-[18px] w-[18px] text-[#0284C7]" strokeWidth={1.5} />
-            <h2 className="text-[16px] font-semibold text-[#0F2942]">
+            <Activity className="h-[18px] w-[18px] text-[#24427A]" strokeWidth={1.5} />
+            <h2 className="text-[16px] font-semibold text-[#111827]">
               Employee & system audit trail ({auditLogs.length})
             </h2>
           </div>
@@ -501,18 +501,18 @@ export default function AdminConsolePage() {
             {auditLogs.map((log) => (
               <div
                 key={log.id}
-                className="rounded-xl border border-[#0F2942]/[0.08] bg-[#FAFBFD] p-3.5 text-[12px]"
+                className="rounded-xl border border-[#111827]/[0.08] bg-[#F8F9FB] p-3.5 text-[12px]"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-[11px] font-medium text-[#0284C7]">
+                  <span className="font-mono text-[11px] font-medium text-[#24427A]">
                     {log.action}
                   </span>
-                  <span className="font-mono text-[11px] text-[#5C738A] tabular-nums">
+                  <span className="font-mono text-[11px] text-[#64748B] tabular-nums">
                     {new Date(log.timestamp).toLocaleString("en-IN")}
                   </span>
                 </div>
-                <p className="mt-1 text-[13px] text-[#0F2942]">{log.details}</p>
-                <p className="mt-0.5 text-[11px] text-[#5C738A]">
+                <p className="mt-1 text-[13px] text-[#111827]">{log.details}</p>
+                <p className="mt-0.5 text-[11px] text-[#64748B]">
                   Actor: {log.actorName} ({log.actorRole}) • Ref: {log.targetRef}
                 </p>
               </div>

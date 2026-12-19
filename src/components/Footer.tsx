@@ -11,7 +11,7 @@ export function Footer() {
   const { t } = useLanguage();
 
   return (
-    <footer className="border-t border-[#0F2942]/[0.08] bg-[#F5F8FC] text-[#334E68]">
+    <footer className="border-t border-[#111827]/[0.08] bg-[#F7F8FA] text-[#374151]">
       <div className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-5">
@@ -25,41 +25,41 @@ export function Footer() {
                   className="h-10 w-auto object-contain"
                 />
               </Link>
-              <p className="mt-3 text-[14px] leading-relaxed text-[#5C738A]">
+              <p className="mt-3 text-[14px] leading-relaxed text-[#64748B]">
                 {t.footer.tagline}
               </p>
             </div>
-            <div className="space-y-2.5 text-[13px] text-[#334E68]">
+            <div className="space-y-2.5 text-[13px] text-[#374151]">
               <a
                 href={`tel:${COMPANY_INFO.phoneRaw}`}
-                className="flex items-center gap-2.5 font-medium text-[#0F2942] transition-colors duration-150 hover:text-[#0284C7]"
+                className="flex items-center gap-2.5 font-medium text-[#111827] transition-colors duration-150 hover:text-[#24427A]"
               >
-                <Phone className="h-4 w-4 shrink-0 text-[#5C738A]" strokeWidth={1.5} />
+                <Phone className="h-4 w-4 shrink-0 text-[#64748B]" strokeWidth={1.5} />
                 <span className="tabular-nums">{COMPANY_INFO.phoneDisplay}</span>
               </a>
               <a
                 href={`mailto:${COMPANY_INFO.email}`}
-                className="flex items-center gap-2.5 font-medium text-[#0F2942] transition-colors duration-150 hover:text-[#0284C7]"
+                className="flex items-center gap-2.5 font-medium text-[#111827] transition-colors duration-150 hover:text-[#24427A]"
               >
-                <Mail className="h-4 w-4 shrink-0 text-[#5C738A]" strokeWidth={1.5} />
+                <Mail className="h-4 w-4 shrink-0 text-[#64748B]" strokeWidth={1.5} />
                 <span className="break-all">{COMPANY_INFO.email}</span>
               </a>
-              <p className="flex items-start gap-2.5 leading-relaxed text-[#5C738A]">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#5C738A]" strokeWidth={1.5} />
+              <p className="flex items-start gap-2.5 leading-relaxed text-[#64748B]">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#64748B]" strokeWidth={1.5} />
                 <span>{COMPANY_INFO.address}</span>
               </p>
             </div>
           </div>
 
           <div>
-            <h3 className="text-[13px] font-medium text-[#0F2942]">
+            <h3 className="text-[13px] font-medium text-[#111827]">
               {t.footer.verticalsHeading}
             </h3>
             <ul className="mt-4 space-y-2.5 text-[14px]">
               <li>
                 <Link
                   href="/apply?loan=personal"
-                  className="text-[#334E68] transition-colors duration-150 hover:text-[#0284C7]"
+                  className="text-[#374151] transition-colors duration-150 hover:text-[#24427A]"
                 >
                   {t.loanNames.personal}
                 </Link>
@@ -67,7 +67,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/apply?loan=business"
-                  className="text-[#334E68] transition-colors duration-150 hover:text-[#0284C7]"
+                  className="text-[#374151] transition-colors duration-150 hover:text-[#24427A]"
                 >
                   {t.loanNames.business}
                 </Link>
@@ -75,7 +75,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/apply?loan=home"
-                  className="text-[#334E68] transition-colors duration-150 hover:text-[#0284C7]"
+                  className="text-[#374151] transition-colors duration-150 hover:text-[#24427A]"
                 >
                   {t.loanNames.home}
                 </Link>
@@ -83,7 +83,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/apply?loan=mortgage"
-                  className="text-[#334E68] transition-colors duration-150 hover:text-[#0284C7]"
+                  className="text-[#374151] transition-colors duration-150 hover:text-[#24427A]"
                 >
                   {t.loanNames.mortgage}
                 </Link>
@@ -91,7 +91,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/apply?loan=car"
-                  className="text-[#334E68] transition-colors duration-150 hover:text-[#0284C7]"
+                  className="text-[#374151] transition-colors duration-150 hover:text-[#24427A]"
                 >
                   {t.loanNames.car}
                 </Link>
@@ -100,14 +100,14 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="text-[13px] font-medium text-[#0F2942]">
+            <h3 className="text-[13px] font-medium text-[#111827]">
               {t.footer.portalsHeading}
             </h3>
             <ul className="mt-4 space-y-2.5 text-[14px]">
               <li>
                 <Link
                   href="/customer"
-                  className="text-[#334E68] transition-colors duration-150 hover:text-[#0284C7]"
+                  className="text-[#374151] transition-colors duration-150 hover:text-[#24427A]"
                 >
                   {t.nav.customerPortal}
                 </Link>
@@ -115,7 +115,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/agent"
-                  className="text-[#334E68] transition-colors duration-150 hover:text-[#0284C7]"
+                  className="text-[#374151] transition-colors duration-150 hover:text-[#24427A]"
                 >
                   {t.nav.agentDashboard}
                 </Link>
@@ -123,7 +123,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/admin"
-                  className="text-[#334E68] transition-colors duration-150 hover:text-[#0284C7]"
+                  className="text-[#374151] transition-colors duration-150 hover:text-[#24427A]"
                 >
                   {t.nav.adminConsole}
                 </Link>
@@ -131,7 +131,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/#calculator"
-                  className="text-[#334E68] transition-colors duration-150 hover:text-[#0284C7]"
+                  className="text-[#374151] transition-colors duration-150 hover:text-[#24427A]"
                 >
                   {t.nav.calculator}
                 </Link>
@@ -139,7 +139,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/join-us"
-                  className="text-[#334E68] transition-colors duration-150 hover:text-[#0284C7]"
+                  className="text-[#374151] transition-colors duration-150 hover:text-[#24427A]"
                 >
                   {t.footer.joinUs}
                 </Link>
@@ -148,14 +148,14 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="text-[13px] font-medium text-[#0F2942]">
+            <h3 className="text-[13px] font-medium text-[#111827]">
               {t.footer.legalHeading}
             </h3>
             <ul className="mt-4 space-y-2.5 text-[14px]">
               <li>
                 <Link
                   href="/privacy-policy"
-                  className="text-[#334E68] transition-colors duration-150 hover:text-[#0284C7]"
+                  className="text-[#374151] transition-colors duration-150 hover:text-[#24427A]"
                 >
                   {t.footer.privacy}
                 </Link>
@@ -163,7 +163,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/terms"
-                  className="text-[#334E68] transition-colors duration-150 hover:text-[#0284C7]"
+                  className="text-[#374151] transition-colors duration-150 hover:text-[#24427A]"
                 >
                   {t.footer.terms}
                 </Link>
@@ -171,19 +171,19 @@ export function Footer() {
               <li>
                 <Link
                   href="/grievance"
-                  className="text-[#334E68] transition-colors duration-150 hover:text-[#0284C7]"
+                  className="text-[#374151] transition-colors duration-150 hover:text-[#24427A]"
                 >
                   {t.footer.grievance}
                 </Link>
               </li>
             </ul>
-            <p className="mt-6 rounded-xl border border-[#0F2942]/[0.08] bg-white p-4 text-[12px] leading-relaxed text-[#5C738A]">
+            <p className="mt-6 rounded-xl border border-[#111827]/[0.08] bg-white p-4 text-[12px] leading-relaxed text-[#64748B]">
               {t.footer.aadhaarNote}
             </p>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-[#0F2942]/[0.08] pt-6 text-[12px] text-[#5C738A] sm:flex-row sm:items-center">
+        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-[#111827]/[0.08] pt-6 text-[12px] text-[#64748B] sm:flex-row sm:items-center">
           <p>{t.footer.copyright}</p>
           <p>Digital Credit Origination & KYC Platform</p>
         </div>

@@ -85,23 +85,23 @@ export function PortalShell({
   ];
 
   return (
-    <div className="min-h-[calc(100vh-64px)] bg-[#F6F8FA]">
+    <div className="min-h-[calc(100vh-64px)] bg-[#F4F5F7]">
       <div className="mx-auto flex max-w-[1440px] flex-col lg:flex-row">
         {/* Desktop 240px Sidebar */}
-        <aside className="hidden w-60 shrink-0 flex-col justify-between border-r border-[#0F2942]/[0.08] bg-[#FAFBFD] px-4 py-6 lg:flex">
+        <aside className="hidden w-60 shrink-0 flex-col justify-between border-r border-[#111827]/[0.08] bg-[#F8F9FB] px-4 py-6 lg:flex">
           <div>
-            <div className="rounded-xl border border-[#0F2942]/[0.08] bg-white p-3.5 shadow-[0_1px_2px_rgba(15,41,66,0.04)]">
-              <div className="flex items-center gap-2 text-[12px] font-medium text-[#0284C7]">
+            <div className="rounded-xl border border-[#111827]/[0.08] bg-white p-3.5 shadow-[0_1px_2px_rgba(17,24,39,0.04)]">
+              <div className="flex items-center gap-2 text-[12px] font-medium text-[#24427A]">
                 <LayoutDashboard className="h-3.5 w-3.5 shrink-0" strokeWidth={1.5} />
                 <span>{roleLabel}</span>
               </div>
-              <p className="mt-1 truncate text-[14px] font-medium text-[#0F2942]">
+              <p className="mt-1 truncate text-[14px] font-medium text-[#111827]">
                 {userName}
               </p>
-              <p className="truncate text-[12px] text-[#5C738A]">{userMeta}</p>
+              <p className="truncate text-[12px] text-[#64748B]">{userMeta}</p>
             </div>
 
-            <p className="mb-2 mt-6 px-2 text-[12px] font-medium text-[#5C738A]">
+            <p className="mb-2 mt-6 px-2 text-[12px] font-medium text-[#64748B]">
               Workspace
             </p>
             <nav className="space-y-1" aria-label="Workspace views">
@@ -109,15 +109,15 @@ export function PortalShell({
                 const baseCls =
                   "flex h-9 w-full items-center justify-between rounded-lg px-2.5 text-[14px] transition-colors duration-150";
                 const stateCls = item.active
-                  ? "border border-[#0F2942]/[0.08] bg-white font-medium text-[#0F2942] shadow-[0_1px_2px_rgba(15,41,66,0.04)]"
-                  : "font-normal text-[#334E68] hover:bg-[#EEF3F8] hover:text-[#0F2942]";
+                  ? "border border-[#111827]/[0.08] bg-white font-medium text-[#111827] shadow-[0_1px_2px_rgba(17,24,39,0.04)]"
+                  : "font-normal text-[#374151] hover:bg-[#EBEEF2] hover:text-[#111827]";
 
                 const inner = (
                   <>
                     <span className="flex min-w-0 items-center gap-2.5">
                       <span
                         className={`flex w-4 shrink-0 items-center justify-center ${
-                          item.active ? "text-[#0284C7]" : "text-[#5C738A]"
+                          item.active ? "text-[#24427A]" : "text-[#64748B]"
                         }`}
                       >
                         {item.icon}
@@ -125,7 +125,7 @@ export function PortalShell({
                       <span className="truncate">{item.label}</span>
                     </span>
                     {typeof item.count === "number" && (
-                      <span className="ml-2 font-mono text-[12px] text-[#5C738A] tabular-nums">
+                      <span className="ml-2 font-mono text-[12px] text-[#64748B] tabular-nums">
                         {item.count}
                       </span>
                     )}
@@ -153,7 +153,7 @@ export function PortalShell({
               })}
             </nav>
 
-            <p className="mb-2 mt-6 px-2 text-[12px] font-medium text-[#5C738A]">
+            <p className="mb-2 mt-6 px-2 text-[12px] font-medium text-[#64748B]">
               Portals
             </p>
             <nav className="space-y-1" aria-label="Portal switchers">
@@ -165,13 +165,13 @@ export function PortalShell({
                     href={item.href}
                     className={`flex h-9 items-center gap-2.5 rounded-lg px-2.5 text-[14px] transition-colors duration-150 ${
                       isCurrent
-                        ? "border border-[#0F2942]/[0.08] bg-white font-medium text-[#0F2942]"
-                        : "text-[#334E68] hover:bg-[#EEF3F8] hover:text-[#0F2942]"
+                        ? "border border-[#111827]/[0.08] bg-white font-medium text-[#111827]"
+                        : "text-[#374151] hover:bg-[#EBEEF2] hover:text-[#111827]"
                     }`}
                   >
                     <span
                       className={`flex w-4 shrink-0 items-center justify-center ${
-                        isCurrent ? "text-[#0284C7]" : "text-[#5C738A]"
+                        isCurrent ? "text-[#24427A]" : "text-[#64748B]"
                       }`}
                     >
                       {item.icon}
@@ -182,7 +182,7 @@ export function PortalShell({
               })}
             </nav>
 
-            <p className="mb-2 mt-6 px-2 text-[12px] font-medium text-[#5C738A]">
+            <p className="mb-2 mt-6 px-2 text-[12px] font-medium text-[#64748B]">
               Quick tools
             </p>
             <nav className="space-y-1" aria-label="Quick tools">
@@ -190,9 +190,9 @@ export function PortalShell({
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="flex h-9 items-center gap-2.5 rounded-lg px-2.5 text-[14px] text-[#334E68] transition-colors duration-150 hover:bg-[#EEF3F8] hover:text-[#0F2942]"
+                  className="flex h-9 items-center gap-2.5 rounded-lg px-2.5 text-[14px] text-[#374151] transition-colors duration-150 hover:bg-[#EBEEF2] hover:text-[#111827]"
                 >
-                  <span className="flex w-4 shrink-0 items-center justify-center text-[#5C738A]">
+                  <span className="flex w-4 shrink-0 items-center justify-center text-[#64748B]">
                     {item.icon}
                   </span>
                   <span className="truncate">{item.label}</span>
@@ -201,8 +201,8 @@ export function PortalShell({
             </nav>
           </div>
 
-          <div className="mt-8 border-t border-[#0F2942]/[0.08] pt-4">
-            <p className="px-2 text-[12px] leading-relaxed text-[#5C738A]">
+          <div className="mt-8 border-t border-[#111827]/[0.08] pt-4">
+            <p className="px-2 text-[12px] leading-relaxed text-[#64748B]">
               PAN & masked Aadhaar validation enabled across all desks.
             </p>
           </div>
@@ -211,7 +211,7 @@ export function PortalShell({
         {/* Main Workspace Area */}
         <div className="min-w-0 flex-1 px-5 py-6 sm:px-8 sm:py-8">
           {/* Mobile Workspace Tabs */}
-          <div className="mb-6 flex flex-wrap items-center gap-2 border-b border-[#0F2942]/[0.08] pb-4 lg:hidden">
+          <div className="mb-6 flex flex-wrap items-center gap-2 border-b border-[#111827]/[0.08] pb-4 lg:hidden">
             {primaryNav.map((item) =>
               item.href ? (
                 <Link
@@ -219,8 +219,8 @@ export function PortalShell({
                   href={item.href}
                   className={`inline-flex h-9 items-center gap-2 rounded-lg px-3 text-[13px] font-medium ${
                     item.active
-                      ? "bg-[#0F2942] text-white"
-                      : "border border-[#0F2942]/[0.1] bg-white text-[#334E68]"
+                      ? "bg-[#111827] text-white"
+                      : "border border-[#111827]/[0.1] bg-white text-[#374151]"
                   }`}
                 >
                   {item.icon}
@@ -233,8 +233,8 @@ export function PortalShell({
                   onClick={item.onClick}
                   className={`inline-flex h-9 items-center gap-2 rounded-lg px-3 text-[13px] font-medium ${
                     item.active
-                      ? "bg-[#0F2942] text-white"
-                      : "border border-[#0F2942]/[0.1] bg-white text-[#334E68]"
+                      ? "bg-[#111827] text-white"
+                      : "border border-[#111827]/[0.1] bg-white text-[#374151]"
                   }`}
                 >
                   {item.icon}
@@ -244,14 +244,14 @@ export function PortalShell({
             )}
           </div>
 
-          <header className="mb-6 flex flex-col justify-between gap-4 border-b border-[#0F2942]/[0.08] pb-5 sm:flex-row sm:items-end">
+          <header className="mb-6 flex flex-col justify-between gap-4 border-b border-[#111827]/[0.08] pb-5 sm:flex-row sm:items-end">
             <div>
-              <p className="text-[12px] font-medium text-[#0284C7]">{roleLabel}</p>
-              <h1 className="mt-1 text-[28px] font-semibold leading-tight tracking-[-0.015em] text-[#0F2942] sm:text-[32px]">
+              <p className="text-[12px] font-medium text-[#24427A]">{roleLabel}</p>
+              <h1 className="mt-1 text-[28px] font-semibold leading-tight tracking-[-0.015em] text-[#111827] sm:text-[32px]">
                 {pageTitle}
               </h1>
               {pageSubtitle && (
-                <p className="mt-1 text-[14px] text-[#5C738A]">{pageSubtitle}</p>
+                <p className="mt-1 text-[14px] text-[#64748B]">{pageSubtitle}</p>
               )}
             </div>
             {headerActions && (

@@ -6,13 +6,13 @@ const STATUS_STYLES: Record<
 > = {
   submitted: {
     label: "Submitted",
-    dotColor: "bg-[#5C738A]",
-    className: "border-[#0F2942]/[0.1] bg-[#F6F8FA] text-[#334E68]",
+    dotColor: "bg-[#64748B]",
+    className: "border-[#111827]/[0.1] bg-[#F4F5F7] text-[#374151]",
   },
   kyc_verified: {
     label: "KYC Verified",
-    dotColor: "bg-[#0284C7]",
-    className: "border-[#0284C7]/20 bg-[#EEF6FC] text-[#0369A1]",
+    dotColor: "bg-[#24427A]",
+    className: "border-[#24427A]/20 bg-[#EEF2F7] text-[#1B325E]",
   },
   under_review: {
     label: "Under Review",
@@ -26,8 +26,8 @@ const STATUS_STYLES: Record<
   },
   disbursed: {
     label: "Disbursed",
-    dotColor: "bg-[#0369A1]",
-    className: "border-[#0369A1]/25 bg-[#E0F2FE]/70 text-[#0F2942]",
+    dotColor: "bg-[#1B325E]",
+    className: "border-[#1B325E]/25 bg-[#E8EEF6]/70 text-[#111827]",
   },
   rejected: {
     label: "Declined",
@@ -51,13 +51,13 @@ export function StatusBadge({ status }: { status: ApplicationStatus }) {
 export function SourceBadge({ source }: { source: ApplicationSource }) {
   if (source === "online") {
     return (
-      <span className="inline-flex items-center rounded-md border border-[#0284C7]/20 bg-[#EEF6FC] px-2 py-0.5 text-[11px] font-medium text-[#0369A1]">
+      <span className="inline-flex items-center rounded-md border border-[#24427A]/20 bg-[#EEF2F7] px-2 py-0.5 text-[11px] font-medium text-[#1B325E]">
         Online apply
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center rounded-md border border-[#0F2942]/[0.1] bg-[#F6F8FA] px-2 py-0.5 text-[11px] font-medium text-[#334E68]">
+    <span className="inline-flex items-center rounded-md border border-[#111827]/[0.1] bg-[#F4F5F7] px-2 py-0.5 text-[11px] font-medium text-[#374151]">
       Agent entry
     </span>
   );

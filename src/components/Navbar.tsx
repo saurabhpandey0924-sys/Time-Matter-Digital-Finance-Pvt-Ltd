@@ -71,7 +71,7 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#0F2942]/[0.08] bg-white/95 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-[#111827]/[0.08] bg-white/95 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-6 px-5 sm:px-8">
         <Link
           href="/"
@@ -97,8 +97,8 @@ export function Navbar() {
                 href={item.href}
                 className={`whitespace-nowrap text-[14px] font-medium transition-colors duration-150 ${
                   isActive
-                    ? "text-[#0284C7]"
-                    : "text-[#334E68] hover:text-[#0F2942]"
+                    ? "text-[#24427A]"
+                    : "text-[#374151] hover:text-[#111827]"
                 }`}
               >
                 {item.label}
@@ -108,16 +108,16 @@ export function Navbar() {
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
-          <div className="font-regional relative flex h-9 items-center rounded-lg border border-[#0F2942]/[0.1] bg-[#F6F8FA] px-3">
+          <div className="font-regional relative flex h-9 items-center rounded-lg border border-[#111827]/[0.1] bg-[#F4F5F7] px-3">
             <Globe
-              className="mr-2 h-4 w-4 shrink-0 text-[#5C738A]"
+              className="mr-2 h-4 w-4 shrink-0 text-[#64748B]"
               strokeWidth={1.5}
             />
             <select
               aria-label={t.nav.language}
               value={lang}
               onChange={(e) => setLang(e.target.value as SupportedLang)}
-              className="font-regional cursor-pointer bg-transparent pr-1 text-[13px] font-medium text-[#0F2942] focus:outline-none"
+              className="font-regional cursor-pointer bg-transparent pr-1 text-[13px] font-medium text-[#111827] focus:outline-none"
             >
               {SUPPORTED_LANGUAGES.map((item) => (
                 <option key={item.code} value={item.code}>
@@ -131,10 +131,10 @@ export function Navbar() {
             <>
               <Link
                 href={portalHref}
-                className="inline-flex h-9 items-center gap-2 rounded-lg border border-[#0F2942]/[0.1] bg-white px-3.5 text-[13px] font-medium text-[#0F2942] transition-colors duration-150 hover:bg-[#F5F8FC]"
+                className="inline-flex h-9 items-center gap-2 rounded-lg border border-[#111827]/[0.1] bg-white px-3.5 text-[13px] font-medium text-[#111827] transition-colors duration-150 hover:bg-[#F7F8FA]"
               >
                 <ShieldCheck
-                  className="h-4 w-4 text-[#0284C7]"
+                  className="h-4 w-4 text-[#24427A]"
                   strokeWidth={1.5}
                 />
                 <span>{portalLabel}</span>
@@ -142,7 +142,7 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={handleLogout}
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg px-2.5 text-[13px] font-medium text-[#5C738A] transition-colors duration-150 hover:bg-[#F6F8FA] hover:text-[#0F2942]"
+                className="inline-flex h-9 items-center gap-1.5 rounded-lg px-2.5 text-[13px] font-medium text-[#64748B] transition-colors duration-150 hover:bg-[#F4F5F7] hover:text-[#111827]"
               >
                 <LogOut className="h-4 w-4" strokeWidth={1.5} />
                 <span>{t.nav.signOut}</span>
@@ -151,7 +151,7 @@ export function Navbar() {
           ) : (
             <Link
               href="/login"
-              className="inline-flex h-9 items-center px-3 text-[14px] font-medium text-[#334E68] transition-colors duration-150 hover:text-[#0F2942]"
+              className="inline-flex h-9 items-center px-3 text-[14px] font-medium text-[#374151] transition-colors duration-150 hover:text-[#111827]"
             >
               {t.nav.portalLogin}
             </Link>
@@ -159,7 +159,7 @@ export function Navbar() {
 
           <Link
             href="/apply"
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#0284C7] px-4 text-[13px] font-medium text-white transition-[background-color,transform] duration-150 hover:bg-[#0369A1] active:scale-[0.98]"
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#24427A] px-4 text-[13px] font-medium text-white transition-[background-color,transform] duration-150 hover:bg-[#1B325E] active:scale-[0.98]"
           >
             <span>{t.nav.applyOnline}</span>
             <ArrowUpRight className="h-4 w-4 text-white/85" strokeWidth={1.5} />
@@ -171,7 +171,7 @@ export function Navbar() {
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-expanded={mobileOpen}
           aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-          className="ml-auto inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#0F2942]/[0.1] bg-white text-[#0F2942] transition-colors duration-150 hover:bg-[#F5F8FC] lg:hidden"
+          className="ml-auto inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#111827]/[0.1] bg-white text-[#111827] transition-colors duration-150 hover:bg-[#F7F8FA] lg:hidden"
         >
           {mobileOpen ? (
             <X className="h-4 w-4" strokeWidth={1.5} />
@@ -182,17 +182,17 @@ export function Navbar() {
       </div>
 
       {mobileOpen && (
-        <div className="border-t border-[#0F2942]/[0.08] bg-white px-5 py-5 shadow-[0_12px_32px_rgba(15,41,66,0.08)] lg:hidden">
-          <div className="font-regional mb-4 flex items-center justify-between rounded-lg border border-[#0F2942]/[0.09] bg-[#F6F8FA] px-3.5 py-2.5">
-            <span className="flex items-center gap-2 text-[13px] font-medium text-[#0F2942]">
-              <Globe className="h-4 w-4 text-[#5C738A]" strokeWidth={1.5} />
+        <div className="border-t border-[#111827]/[0.08] bg-white px-5 py-5 shadow-[0_12px_32px_rgba(17,24,39,0.08)] lg:hidden">
+          <div className="font-regional mb-4 flex items-center justify-between rounded-lg border border-[#111827]/[0.09] bg-[#F4F5F7] px-3.5 py-2.5">
+            <span className="flex items-center gap-2 text-[13px] font-medium text-[#111827]">
+              <Globe className="h-4 w-4 text-[#64748B]" strokeWidth={1.5} />
               <span>{t.nav.language}</span>
             </span>
             <select
               aria-label={t.nav.language}
               value={lang}
               onChange={(e) => setLang(e.target.value as SupportedLang)}
-              className="font-regional rounded-md border border-[#0F2942]/[0.1] bg-white px-2.5 py-1 text-[13px] font-medium text-[#0F2942]"
+              className="font-regional rounded-md border border-[#111827]/[0.1] bg-white px-2.5 py-1 text-[13px] font-medium text-[#111827]"
             >
               {SUPPORTED_LANGUAGES.map((item) => (
                 <option key={item.code} value={item.code}>
@@ -208,22 +208,22 @@ export function Navbar() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="flex h-10 items-center rounded-lg px-3 text-[14px] font-medium text-[#334E68] transition-colors duration-150 hover:bg-[#F5F8FC] hover:text-[#0F2942]"
+                className="flex h-10 items-center rounded-lg px-3 text-[14px] font-medium text-[#374151] transition-colors duration-150 hover:bg-[#F7F8FA] hover:text-[#111827]"
               >
                 {item.label}
               </Link>
             ))}
           </nav>
 
-          <div className="mt-5 flex flex-col gap-2.5 border-t border-[#0F2942]/[0.08] pt-4">
+          <div className="mt-5 flex flex-col gap-2.5 border-t border-[#111827]/[0.08] pt-4">
             {currentUser ? (
               <>
                 <Link
                   href={portalHref}
                   onClick={() => setMobileOpen(false)}
-                  className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-[#0F2942]/[0.1] bg-[#F5F8FC] px-4 text-[14px] font-medium text-[#0F2942]"
+                  className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-[#111827]/[0.1] bg-[#F7F8FA] px-4 text-[14px] font-medium text-[#111827]"
                 >
-                  <ShieldCheck className="h-4 w-4 text-[#0284C7]" strokeWidth={1.5} />
+                  <ShieldCheck className="h-4 w-4 text-[#24427A]" strokeWidth={1.5} />
                   <span>{portalLabel}</span>
                 </Link>
                 <button
@@ -241,7 +241,7 @@ export function Navbar() {
               <Link
                 href="/login"
                 onClick={() => setMobileOpen(false)}
-                className="inline-flex h-10 w-full items-center justify-center rounded-lg border border-[#0F2942]/[0.12] bg-white px-4 text-[14px] font-medium text-[#0F2942]"
+                className="inline-flex h-10 w-full items-center justify-center rounded-lg border border-[#111827]/[0.12] bg-white px-4 text-[14px] font-medium text-[#111827]"
               >
                 {t.nav.portalLogin}
               </Link>
@@ -249,7 +249,7 @@ export function Navbar() {
             <Link
               href="/apply"
               onClick={() => setMobileOpen(false)}
-              className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-[#0284C7] px-4 text-[14px] font-medium text-white"
+              className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-[#24427A] px-4 text-[14px] font-medium text-white"
             >
               <span>{t.nav.applyOnline}</span>
               <ArrowUpRight className="h-4 w-4 text-white/85" strokeWidth={1.5} />

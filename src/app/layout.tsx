@@ -66,7 +66,7 @@ export default function RootLayout({
       lang="en"
       className={`${openSans.variable} ${notoSans.variable} ${notoGujarati.variable} ${notoTamil.variable} ${notoTelugu.variable} ${notoMeeteiMayek.variable}`}
     >
-      <body className="flex min-h-screen flex-col bg-white font-sans text-[#0F2942] antialiased">
+      <body className="flex min-h-screen flex-col bg-white font-sans text-[#111827] antialiased">
         <LanguageProvider>
           <PortalProvider>
             <Navbar />

@@ -46,23 +46,23 @@ export default function ApplyPage() {
   const { t } = useLanguage();
 
   return (
-    <div className="min-h-[calc(100vh-64px)] bg-[#F5F8FC]">
+    <div className="min-h-[calc(100vh-64px)] bg-[#F7F8FA]">
       <div className="mx-auto max-w-[1440px] px-5 py-12 sm:px-8 sm:py-16">
         <div className="mb-8 max-w-3xl">
-          <p className="text-[13px] font-medium text-[#0284C7]">
+          <p className="text-[13px] font-medium text-[#24427A]">
             {t.applyPage.badge}
           </p>
-          <h1 className="mt-2 text-[28px] font-semibold leading-tight tracking-[-0.02em] text-[#0F2942] sm:text-[36px]">
+          <h1 className="mt-2 text-[28px] font-semibold leading-tight tracking-[-0.02em] text-[#111827] sm:text-[36px]">
             {t.applyPage.title}
           </h1>
-          <p className="mt-2 text-[15px] leading-relaxed text-[#334E68]">
+          <p className="mt-2 text-[15px] leading-relaxed text-[#374151]">
             {t.applyPage.subtitle}
           </p>
         </div>
 
         <Suspense
           fallback={
-            <div className="h-96 rounded-2xl border border-[#0F2942]/[0.08] bg-white" />
+            <div className="h-96 rounded-2xl border border-[#111827]/[0.08] bg-white" />
           }
         >
           <ApplyContent />
