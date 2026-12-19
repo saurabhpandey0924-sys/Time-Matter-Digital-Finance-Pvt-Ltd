@@ -14,9 +14,10 @@ import {
   RefreshCw,
   RotateCcw,
   Settings,
-  ShieldCheck,
   UploadCloud,
+  Users,
 } from "lucide-react";
+import { PortalShell } from "@/components/PortalShell";
 import { useLanguage } from "@/lib/i18n";
 import { usePortalStore } from "@/lib/store";
 import type { SocialPlatform } from "@/lib/types";
@@ -49,29 +50,29 @@ export default function AdminConsolePage() {
 
   if (!currentUser || currentUser.role !== "admin") {
     return (
-      <div className="mx-auto max-w-xl px-5 py-20 text-center sm:px-8">
-        <div className="rounded-2xl border border-[#DCEBFA] bg-white p-9 shadow-sm">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0284C7] text-white">
-            <Lock className="h-6 w-6" />
+      <div className="bg-[#F6F8FA] px-5 py-20 sm:px-8">
+        <div className="mx-auto max-w-md rounded-2xl border border-[#0F2942]/[0.08] bg-white p-8 text-center shadow-[0_8px_24px_rgba(15,41,66,0.05)]">
+          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-[#EEF6FC] text-[#0284C7]">
+            <Lock className="h-5 w-5" strokeWidth={1.5} />
           </div>
-          <h1 className="mt-4 text-2xl font-bold text-[#0F2942]">
+          <h1 className="mt-4 text-[22px] font-semibold tracking-[-0.015em] text-[#0F2942]">
             {t.nav.adminConsole}
           </h1>
-          <p className="mt-2.5 text-sm leading-relaxed text-[#47637E]">
+          <p className="mt-2 text-[14px] leading-relaxed text-[#5C738A]">
             {t.portals.adminSub}
           </p>
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:justify-center">
+          <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:justify-center">
             <button
               type="button"
               onClick={() => loginAsRole("admin")}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0284C7] px-6 py-3 text-sm font-bold text-white hover:bg-[#0369A1]"
+              className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-[#0284C7] px-5 text-[14px] font-medium text-white transition-[background-color,transform] duration-150 hover:bg-[#0369A1] active:scale-[0.98]"
             >
-              <span>Access Admin Console</span>
-              <ArrowRight className="h-4 w-4" />
+              <span>Open Admin Console</span>
+              <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
             </button>
             <Link
               href="/login?role=admin"
-              className="rounded-xl border border-[#BAE6FD] px-6 py-3 text-sm font-semibold text-[#0369A1] hover:bg-[#F0F7FF]"
+              className="inline-flex h-10 items-center justify-center rounded-lg border border-[#0F2942]/[0.12] bg-white px-5 text-[14px] font-medium text-[#334E68] transition-colors duration-150 hover:bg-[#F5F8FC]"
             >
               {t.nav.portalLogin}
             </Link>
@@ -122,373 +123,403 @@ export default function AdminConsolePage() {
     setPostTitle("");
     setPostCaption("");
     setPostImageUrl(undefined);
-    setPostSuccess("Published! Live website Social Feed (#social) updated automatically.");
+    setPostSuccess("Published and synced to homepage Social Feed (#social)");
   };
 
   return (
-    <div className="bg-gradient-to-b from-[#F0F7FF] via-white to-white">
-      <div className="mx-auto max-w-7xl space-y-10 px-5 py-10 sm:px-8 lg:px-10">
-        <div className="flex flex-col justify-between gap-5 rounded-2xl border border-[#DCEBFA] bg-white p-7 shadow-xs sm:flex-row sm:items-center">
-          <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E0F2FE] px-3.5 py-1 text-xs font-bold text-[#0369A1]">
-              <ShieldCheck className="h-3.5 w-3.5 text-[#0284C7]" />
-              <span>Admin Control Plane</span>
-            </span>
-            <h1 className="mt-2.5 text-2xl font-bold text-[#0F2942] sm:text-3xl">
-              {t.portals.adminTitle}
-            </h1>
-            <p className="mt-1 text-xs text-[#47637E]">
-              Signed in as {currentUser.name} • {t.portals.adminSub}
+    <PortalShell
+      roleLabel="Admin Control Plane"
+      userName={currentUser.name}
+      userMeta={currentUser.email}
+      pageTitle={t.portals.adminTitle}
+      pageSubtitle={t.portals.adminSub}
+      primaryNav={[
+        {
+          id: "meta-sync",
+          label: "Social feed sync",
+          href: "#meta-sync",
+          icon: <RefreshCw className="h-4 w-4" strokeWidth={1.5} />,
+          active: true,
+          count: socialPosts.length,
+        },
+        {
+          id: "rates",
+          label: "Rate & FOIR rules",
+          href: "#rate-rules",
+          icon: <Settings className="h-4 w-4" strokeWidth={1.5} />,
+          count: loanProducts.length,
+        },
+        {
+          id: "onboarding",
+          label: "Onboarding queue",
+          href: "#onboarding-queue",
+          icon: <Users className="h-4 w-4" strokeWidth={1.5} />,
+          count: joinRequests.length,
+        },
+        {
+          id: "audit",
+          label: "System audit trail",
+          href: "#audit-trail",
+          icon: <Activity className="h-4 w-4" strokeWidth={1.5} />,
+          count: auditLogs.length,
+        },
+      ]}
+      headerActions={
+        <>
+          <Link
+            href="/agent"
+            className="inline-flex h-9 items-center rounded-lg border border-[#0F2942]/[0.12] bg-white px-3.5 text-[13px] font-medium text-[#0F2942] transition-colors duration-150 hover:bg-[#F5F8FC]"
+          >
+            Open Agent CRM
+          </Link>
+          <button
+            type="button"
+            onClick={resetDemoState}
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50/70 px-3.5 text-[13px] font-medium text-rose-700 transition-colors duration-150 hover:bg-rose-100"
+          >
+            <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.5} />
+            <span>Restore default data</span>
+          </button>
+        </>
+      }
+    >
+      {/* Meta Social Feed Sync */}
+      <section
+        id="meta-sync"
+        className="grid grid-cols-1 gap-6 rounded-xl border border-[#0F2942]/[0.08] bg-white p-6 shadow-[0_1px_2px_rgba(15,41,66,0.04)] lg:grid-cols-12"
+      >
+        <div className="space-y-4 lg:col-span-5">
+          <div className="flex items-center gap-3">
+            <RefreshCw className="h-[18px] w-[18px] text-[#0284C7]" strokeWidth={1.5} />
+            <div>
+              <h2 className="text-[16px] font-semibold text-[#0F2942]">
+                Instagram & Facebook auto-sync
+              </h2>
+              <p className="text-[12px] text-[#5C738A]">
+                Publish updates directly to the homepage social section
+              </p>
+            </div>
+          </div>
+
+          <div className="rounded-lg border border-[#0F2942]/[0.08] bg-[#FAFBFD] p-3.5 text-[12px] text-[#334E68]">
+            <p className="font-medium text-[#0F2942]">Meta Graph webhook endpoint</p>
+            <p className="mt-1 font-mono text-[11px] text-[#0284C7]">
+              POST /api/webhooks/meta (X-Hub-Signature-256)
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-3">
-            <Link
-              href="/agent"
-              className="rounded-xl border border-[#BAE6FD] px-4 py-2.5 text-xs font-bold text-[#0369A1] hover:bg-[#F0F7FF]"
-            >
-              Open Agent CRM
-            </Link>
-            <button
-              type="button"
-              onClick={resetDemoState}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-xs font-semibold text-rose-700 hover:bg-rose-100"
-            >
-              <RotateCcw className="h-3.5 w-3.5" />
-              <span>Restore Default Data</span>
-            </button>
-          </div>
-        </div>
-
-        <section
-          id="meta-sync"
-          className="grid grid-cols-1 gap-8 rounded-2xl border border-[#DCEBFA] bg-white p-7 shadow-xs lg:grid-cols-12"
-        >
-          <div className="space-y-5 lg:col-span-5">
-            <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0284C7] text-white">
-                <RefreshCw className="h-4 w-4" />
-              </div>
-              <div>
-                <h2 className="text-lg font-bold text-[#0F2942]">
-                  Instagram & Facebook Auto-Sync
-                </h2>
-                <p className="text-xs text-[#47637E]">
-                  Publish updates directly to your website social feed
-                </p>
-              </div>
+          <form onSubmit={handlePublishPost} className="space-y-3">
+            <div className="grid grid-cols-2 gap-2">
+              {(["instagram", "facebook"] as const).map((p) => (
+                <button
+                  key={p}
+                  type="button"
+                  onClick={() => setPlatform(p)}
+                  className={`flex h-9 items-center justify-center gap-2 rounded-lg border text-[13px] font-medium capitalize transition-colors duration-150 ${
+                    platform === p
+                      ? "border-[#0284C7] bg-[#0284C7] text-white"
+                      : "border-[#0F2942]/[0.1] bg-[#FAFBFD] text-[#334E68] hover:bg-[#F5F8FC]"
+                  }`}
+                >
+                  {p === "instagram" ? (
+                    <Instagram className="h-4 w-4" strokeWidth={1.5} />
+                  ) : (
+                    <Facebook className="h-4 w-4" strokeWidth={1.5} />
+                  )}
+                  <span>{p}</span>
+                </button>
+              ))}
             </div>
 
-            <div className="rounded-xl border border-[#BAE6FD] bg-[#F0F7FF] p-4 text-xs text-[#0369A1]">
-              <p className="font-bold text-[#0F2942]">
-                Meta Graph Webhook Endpoint:
-              </p>
-              <p className="mt-1 text-[11px] font-semibold">
-                POST /api/webhooks/meta (X-Hub-Signature-256)
-              </p>
-            </div>
+            <input
+              type="text"
+              value={postTitle}
+              onChange={(e) => setPostTitle(e.target.value)}
+              placeholder="Post headline (e.g. Festive Car Loan @ 8.75%)"
+              aria-label="Social post title"
+              className="h-10 w-full rounded-lg border border-[#0F2942]/[0.12] bg-[#FAFBFD] px-3.5 text-[14px] text-[#0F2942] focus:border-[#0284C7] focus:bg-white focus:outline-none"
+            />
+            <textarea
+              rows={3}
+              value={postCaption}
+              onChange={(e) => setPostCaption(e.target.value)}
+              placeholder="Write Instagram or Facebook caption"
+              aria-label="Social post caption"
+              className="w-full rounded-lg border border-[#0F2942]/[0.12] bg-[#FAFBFD] px-3.5 py-2.5 text-[14px] text-[#0F2942] focus:border-[#0284C7] focus:bg-white focus:outline-none"
+            />
 
-            <form onSubmit={handlePublishPost} className="space-y-3.5">
-              <div className="grid grid-cols-2 gap-2.5">
-                {(["instagram", "facebook"] as const).map((p) => (
-                  <button
-                    key={p}
-                    type="button"
-                    onClick={() => setPlatform(p)}
-                    className={`flex items-center justify-center gap-2 rounded-xl border py-2.5 text-xs font-bold capitalize ${
-                      platform === p
-                        ? "border-[#0284C7] bg-[#0284C7] text-white"
-                        : "border-[#BAE6FD] bg-[#F8FBFF] text-[#33516E]"
-                    }`}
-                  >
-                    {p === "instagram" ? (
-                      <Instagram className="h-4 w-4" />
-                    ) : (
-                      <Facebook className="h-4 w-4" />
-                    )}
-                    <span>{p}</span>
-                  </button>
-                ))}
-              </div>
-
+            <div className="grid grid-cols-2 gap-2.5">
               <input
                 type="text"
-                value={postTitle}
-                onChange={(e) => setPostTitle(e.target.value)}
-                placeholder="Post Headline (e.g. Festive Car Loan @ 8.75%)"
-                aria-label="Social post title"
-                className="w-full rounded-xl border border-[#BAE6FD] bg-[#F8FBFF] px-3.5 py-2.5 text-sm text-[#0F2942]"
+                value={postTag}
+                onChange={(e) => setPostTag(e.target.value)}
+                placeholder="Tag (e.g. Car Loan)"
+                aria-label="Post category tag"
+                className="h-9 rounded-lg border border-[#0F2942]/[0.12] bg-[#FAFBFD] px-3 text-[12px] text-[#0F2942] focus:border-[#0284C7] focus:bg-white focus:outline-none"
               />
-              <textarea
-                rows={3}
-                value={postCaption}
-                onChange={(e) => setPostCaption(e.target.value)}
-                placeholder="Write Instagram/Facebook caption..."
-                aria-label="Social post caption"
-                className="w-full rounded-xl border border-[#BAE6FD] bg-[#F8FBFF] px-3.5 py-2.5 text-sm text-[#0F2942]"
-              />
-
-              <div className="grid grid-cols-2 gap-2.5">
+              <label className="flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-dashed border-[#0F2942]/20 bg-[#FAFBFD] px-3 text-[12px] font-medium text-[#0369A1] transition-colors duration-150 hover:border-[#0284C7]">
+                <UploadCloud className="h-4 w-4 text-[#0284C7]" strokeWidth={1.5} />
+                <span>{postImageUrl ? "Image ready" : "Upload image"}</span>
                 <input
-                  type="text"
-                  value={postTag}
-                  onChange={(e) => setPostTag(e.target.value)}
-                  placeholder="Tag (e.g. Car Loan)"
-                  aria-label="Post category tag"
-                  className="rounded-xl border border-[#BAE6FD] bg-[#F8FBFF] px-3.5 py-2 text-xs text-[#0F2942]"
+                  type="file"
+                  accept="image/*"
+                  onChange={handleImagePick}
+                  className="sr-only"
                 />
-                <label className="flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-dashed border-[#7DD3FC] bg-[#F8FBFF] px-3 py-2 text-xs font-semibold text-[#0369A1] hover:border-[#0284C7]">
-                  <UploadCloud className="h-4 w-4 text-[#0284C7]" />
-                  <span>{postImageUrl ? "Image Ready" : "Upload Image"}</span>
-                  <input
-                    type="file"
-                    accept="image/*"
-                    onChange={handleImagePick}
-                    className="sr-only"
-                  />
-                </label>
-              </div>
-
-              {postError && <p className="text-xs text-rose-700">{postError}</p>}
-              {postSuccess && (
-                <p className="flex items-center gap-1.5 text-xs font-bold text-[#0369A1]">
-                  <CheckCircle2 className="h-4 w-4 text-[#0284C7]" />
-                  <span>{postSuccess}</span>
-                </p>
-              )}
-
-              <button
-                type="submit"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#0284C7] px-5 py-3 text-sm font-bold text-white hover:bg-[#0369A1]"
-              >
-                <span>Publish Post → Sync Website Feed</span>
-              </button>
-            </form>
-          </div>
-
-          <div className="space-y-4 lg:col-span-7">
-            <div className="flex items-center justify-between">
-              <h3 className="text-base font-bold text-[#0F2942]">
-                Synced Feed Items ({socialPosts.length})
-              </h3>
-              <Link href="/#social" className="text-xs font-bold text-[#0284C7] underline">
-                View on Homepage →
-              </Link>
+              </label>
             </div>
-            <div className="space-y-3">
-              {socialPosts.map((post) => (
-                <div
-                  key={post.id}
-                  className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#DCEBFA] bg-[#F8FBFF] p-4"
-                >
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2">
-                      <span className="rounded-md border border-[#BAE6FD] bg-white px-2.5 py-0.5 text-[11px] font-bold uppercase text-[#0369A1]">
-                        {post.platform}
-                      </span>
-                      <span className="text-[11px] text-[#47637E]">
-                        {post.externalId}
-                      </span>
-                    </div>
-                    <p className="mt-1.5 truncate text-sm font-bold text-[#0F2942]">
-                      {post.title}
-                    </p>
-                    <p className="truncate text-xs text-[#47637E]">{post.caption}</p>
+
+            {postError && <p className="text-[12px] text-rose-700">{postError}</p>}
+            {postSuccess && (
+              <p className="flex items-center gap-1.5 text-[12px] font-medium text-[#0284C7]">
+                <CheckCircle2 className="h-4 w-4" strokeWidth={1.5} />
+                <span>{postSuccess}</span>
+              </p>
+            )}
+
+            <button
+              type="submit"
+              className="inline-flex h-10 w-full items-center justify-center rounded-lg bg-[#0284C7] px-4 text-[13px] font-medium text-white transition-[background-color,transform] duration-150 hover:bg-[#0369A1] active:scale-[0.98]"
+            >
+              Publish post & sync feed
+            </button>
+          </form>
+        </div>
+
+        <div className="space-y-4 lg:col-span-7">
+          <div className="flex items-center justify-between">
+            <h3 className="text-[15px] font-semibold text-[#0F2942]">
+              Synced feed items ({socialPosts.length})
+            </h3>
+            <Link href="/#social" className="text-[12px] font-medium text-[#0284C7] hover:underline">
+              View on homepage
+            </Link>
+          </div>
+          <div className="space-y-2.5">
+            {socialPosts.map((post) => (
+              <div
+                key={post.id}
+                className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#0F2942]/[0.08] bg-[#FAFBFD] p-4"
+              >
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-2">
+                    <span className="rounded-md border border-[#0F2942]/[0.09] bg-white px-2 py-0.5 text-[11px] font-medium capitalize text-[#0F2942]">
+                      {post.platform}
+                    </span>
+                    <span className="font-mono text-[11px] text-[#5C738A]">
+                      {post.externalId}
+                    </span>
                   </div>
+                  <p className="mt-1.5 truncate text-[14px] font-medium text-[#0F2942]">
+                    {post.title}
+                  </p>
+                  <p className="truncate text-[12px] text-[#5C738A]">{post.caption}</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => toggleSocialPostVisibility(post.id)}
+                  className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-3 text-[12px] font-medium transition-colors duration-150 ${
+                    post.isVisible
+                      ? "border-[#0284C7]/25 bg-[#EEF6FC] text-[#0369A1]"
+                      : "border-[#0F2942]/[0.1] bg-white text-[#5C738A]"
+                  }`}
+                >
+                  {post.isVisible ? (
+                    <>
+                      <Eye className="h-3.5 w-3.5" strokeWidth={1.5} />
+                      <span>Visible</span>
+                    </>
+                  ) : (
+                    <>
+                      <EyeOff className="h-3.5 w-3.5" strokeWidth={1.5} />
+                      <span>Hidden</span>
+                    </>
+                  )}
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Loan Product Rate Slabs */}
+      <section
+        id="rate-rules"
+        className="rounded-xl border border-[#0F2942]/[0.08] bg-white p-6 shadow-[0_1px_2px_rgba(15,41,66,0.04)]"
+      >
+        <div className="flex items-center gap-2.5">
+          <Settings className="h-[18px] w-[18px] text-[#0284C7]" strokeWidth={1.5} />
+          <div>
+            <h2 className="text-[16px] font-semibold text-[#0F2942]">
+              Dynamic loan product rules
+            </h2>
+            <p className="text-[12px] text-[#5C738A]">
+              Adjust rate tiers and FOIR caps across all five verticals (updates Smart EMI live)
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-5 overflow-x-auto">
+          <table className="w-full min-w-[680px] border-collapse text-left text-[13px]">
+            <thead className="border-b border-[#0F2942]/[0.08] bg-[#FAFBFD] text-[12px] font-medium text-[#5C738A]">
+              <tr>
+                <th className="px-4 py-3 font-medium">Product</th>
+                <th className="px-4 py-3 font-medium">Min rate (%)</th>
+                <th className="px-4 py-3 font-medium">Default rate (%)</th>
+                <th className="px-4 py-3 font-medium">Max rate (%)</th>
+                <th className="px-4 py-3 font-medium">Max FOIR (%)</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#0F2942]/[0.06]">
+              {loanProducts.map((prod) => (
+                <tr key={prod.slug}>
+                  <td className="px-4 py-3.5 font-medium text-[#0F2942]">
+                    {t.loanNames[prod.slug]}
+                  </td>
+                  <td className="px-4 py-3.5">
+                    <input
+                      type="number"
+                      step="0.05"
+                      value={prod.minRate}
+                      onChange={(e) =>
+                        updateLoanProduct(prod.slug, { minRate: Number(e.target.value) })
+                      }
+                      aria-label={`${prod.name} min rate`}
+                      className="h-9 w-24 rounded-lg border border-[#0F2942]/[0.12] bg-[#FAFBFD] px-3 font-mono text-[#0F2942] tabular-nums"
+                    />
+                  </td>
+                  <td className="px-4 py-3.5">
+                    <input
+                      type="number"
+                      step="0.05"
+                      value={prod.defaultRate}
+                      onChange={(e) =>
+                        updateLoanProduct(prod.slug, {
+                          defaultRate: Number(e.target.value),
+                        })
+                      }
+                      aria-label={`${prod.name} default rate`}
+                      className="h-9 w-24 rounded-lg border border-[#0F2942]/[0.12] bg-[#FAFBFD] px-3 font-mono font-semibold text-[#0284C7] tabular-nums"
+                    />
+                  </td>
+                  <td className="px-4 py-3.5">
+                    <input
+                      type="number"
+                      step="0.05"
+                      value={prod.maxRate}
+                      onChange={(e) =>
+                        updateLoanProduct(prod.slug, { maxRate: Number(e.target.value) })
+                      }
+                      aria-label={`${prod.name} max rate`}
+                      className="h-9 w-24 rounded-lg border border-[#0F2942]/[0.12] bg-[#FAFBFD] px-3 font-mono text-[#0F2942] tabular-nums"
+                    />
+                  </td>
+                  <td className="px-4 py-3.5">
+                    <input
+                      type="number"
+                      min={20}
+                      max={80}
+                      value={Math.round(prod.maxFoir * 100)}
+                      onChange={(e) =>
+                        updateLoanProduct(prod.slug, {
+                          maxFoir: Math.max(0.2, Math.min(0.8, Number(e.target.value) / 100)),
+                        })
+                      }
+                      aria-label={`${prod.name} max FOIR`}
+                      className="h-9 w-24 rounded-lg border border-[#0F2942]/[0.12] bg-[#FAFBFD] px-3 font-mono font-medium text-[#0F2942] tabular-nums"
+                    />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {/* Onboarding Requests & Audit Log */}
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <section
+          id="onboarding-queue"
+          className="rounded-xl border border-[#0F2942]/[0.08] bg-white p-6 shadow-[0_1px_2px_rgba(15,41,66,0.04)]"
+        >
+          <h2 className="text-[16px] font-semibold text-[#0F2942]">
+            Employee onboarding requests ({joinRequests.length})
+          </h2>
+          <div className="mt-4 space-y-3">
+            {joinRequests.map((req) => (
+              <div
+                key={req.id}
+                className="rounded-xl border border-[#0F2942]/[0.08] bg-[#FAFBFD] p-4 text-[12px]"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <p className="text-[14px] font-medium text-[#0F2942]">{req.fullName}</p>
+                    <p className="text-[#5C738A] tabular-nums">
+                      {req.mobile} • {req.email} • {req.city}
+                    </p>
+                    <p className="mt-1 text-[#334E68]">
+                      {req.qualification} ({req.experienceYears} yrs) • Prev:{" "}
+                      {req.lastOrganization}
+                    </p>
+                  </div>
+                  <span className="rounded-md border border-[#0F2942]/[0.1] bg-white px-2.5 py-0.5 font-medium capitalize text-[#0369A1]">
+                    {req.status}
+                  </span>
+                </div>
+                <div className="mt-3.5 flex gap-2">
                   <button
                     type="button"
-                    onClick={() => toggleSocialPostVisibility(post.id)}
-                    className={`inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2 text-xs font-bold ${
-                      post.isVisible
-                        ? "border-[#BAE6FD] bg-[#E0F2FE] text-[#0369A1]"
-                        : "border-slate-200 bg-white text-slate-500"
-                    }`}
+                    onClick={() => updateJoinRequestStatus(req.id, "approved")}
+                    className="inline-flex h-8 items-center rounded-lg bg-[#0284C7] px-3.5 font-medium text-white transition-colors duration-150 hover:bg-[#0369A1]"
                   >
-                    {post.isVisible ? (
-                      <>
-                        <Eye className="h-3.5 w-3.5" />
-                        <span>Visible</span>
-                      </>
-                    ) : (
-                      <>
-                        <EyeOff className="h-3.5 w-3.5" />
-                        <span>Hidden</span>
-                      </>
-                    )}
+                    Approve agent
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => updateJoinRequestStatus(req.id, "rejected")}
+                    className="inline-flex h-8 items-center rounded-lg border border-rose-200 bg-white px-3.5 font-medium text-rose-700 transition-colors duration-150 hover:bg-rose-50"
+                  >
+                    Reject
                   </button>
                 </div>
-              ))}
-            </div>
+              </div>
+            ))}
           </div>
         </section>
 
-        <section className="rounded-2xl border border-[#DCEBFA] bg-white p-7 shadow-xs">
-          <div className="flex items-center gap-2.5">
-            <Settings className="h-5 w-5 text-[#0284C7]" />
-            <div>
-              <h2 className="text-lg font-bold text-[#0F2942]">
-                Dynamic Loan Product Rules (Updates Calculator Live)
-              </h2>
-              <p className="text-xs text-[#47637E]">
-                Modify base interest rates and FOIR multipliers for Personal, Business,
-                Home, Mortgage, and Car loans.
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-6 overflow-x-auto">
-            <table className="w-full min-w-[680px] border-collapse text-left text-xs">
-              <thead className="border-b border-[#DCEBFA] bg-[#F0F7FF] font-bold uppercase text-[#0369A1]">
-                <tr>
-                  <th className="px-4 py-3.5">Product</th>
-                  <th className="px-4 py-3.5">Min Rate (%)</th>
-                  <th className="px-4 py-3.5">Default Rate (%)</th>
-                  <th className="px-4 py-3.5">Max Rate (%)</th>
-                  <th className="px-4 py-3.5">Max FOIR (%)</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#E6F1FD]">
-                {loanProducts.map((prod) => (
-                  <tr key={prod.slug}>
-                    <td className="px-4 py-3.5 font-bold text-[#0F2942]">
-                      {t.loanNames[prod.slug]}
-                    </td>
-                    <td className="px-4 py-3.5">
-                      <input
-                        type="number"
-                        step="0.05"
-                        value={prod.minRate}
-                        onChange={(e) =>
-                          updateLoanProduct(prod.slug, { minRate: Number(e.target.value) })
-                        }
-                        aria-label={`${prod.name} min rate`}
-                        className="w-24 rounded-lg border border-[#BAE6FD] bg-[#F8FBFF] px-3 py-1.5 text-[#0F2942]"
-                      />
-                    </td>
-                    <td className="px-4 py-3.5">
-                      <input
-                        type="number"
-                        step="0.05"
-                        value={prod.defaultRate}
-                        onChange={(e) =>
-                          updateLoanProduct(prod.slug, {
-                            defaultRate: Number(e.target.value),
-                          })
-                        }
-                        aria-label={`${prod.name} default rate`}
-                        className="w-24 rounded-lg border border-[#BAE6FD] bg-[#F8FBFF] px-3 py-1.5 font-bold text-[#0284C7]"
-                      />
-                    </td>
-                    <td className="px-4 py-3.5">
-                      <input
-                        type="number"
-                        step="0.05"
-                        value={prod.maxRate}
-                        onChange={(e) =>
-                          updateLoanProduct(prod.slug, { maxRate: Number(e.target.value) })
-                        }
-                        aria-label={`${prod.name} max rate`}
-                        className="w-24 rounded-lg border border-[#BAE6FD] bg-[#F8FBFF] px-3 py-1.5 text-[#0F2942]"
-                      />
-                    </td>
-                    <td className="px-4 py-3.5">
-                      <input
-                        type="number"
-                        min={20}
-                        max={80}
-                        value={Math.round(prod.maxFoir * 100)}
-                        onChange={(e) =>
-                          updateLoanProduct(prod.slug, {
-                            maxFoir: Math.max(0.2, Math.min(0.8, Number(e.target.value) / 100)),
-                          })
-                        }
-                        aria-label={`${prod.name} max FOIR`}
-                        className="w-24 rounded-lg border border-[#BAE6FD] bg-[#F8FBFF] px-3 py-1.5 font-bold text-[#0369A1]"
-                      />
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
-          <section className="rounded-2xl border border-[#DCEBFA] bg-white p-7 shadow-xs">
-            <h2 className="text-lg font-bold text-[#0F2942]">
-              Employee Onboarding Requests ({joinRequests.length})
+        <section
+          id="audit-trail"
+          className="rounded-xl border border-[#0F2942]/[0.08] bg-white p-6 shadow-[0_1px_2px_rgba(15,41,66,0.04)]"
+        >
+          <div className="flex items-center gap-2">
+            <Activity className="h-[18px] w-[18px] text-[#0284C7]" strokeWidth={1.5} />
+            <h2 className="text-[16px] font-semibold text-[#0F2942]">
+              Employee & system audit trail ({auditLogs.length})
             </h2>
-            <div className="mt-5 space-y-3.5">
-              {joinRequests.map((req) => (
-                <div
-                  key={req.id}
-                  className="rounded-xl border border-[#DCEBFA] bg-[#F8FBFF] p-4 text-xs"
-                >
-                  <div className="flex items-start justify-between gap-2">
-                    <div>
-                      <p className="text-sm font-bold text-[#0F2942]">{req.fullName}</p>
-                      <p className="text-[#47637E]">
-                        {req.mobile} • {req.email} • {req.city}
-                      </p>
-                      <p className="mt-1 text-[#33516E]">
-                        {req.qualification} ({req.experienceYears} yrs) • Prev:{" "}
-                        {req.lastOrganization}
-                      </p>
-                    </div>
-                    <span className="rounded-full border border-[#BAE6FD] bg-white px-3 py-1 font-semibold uppercase text-[#0369A1]">
-                      {req.status}
-                    </span>
-                  </div>
-                  <div className="mt-3.5 flex gap-2.5">
-                    <button
-                      type="button"
-                      onClick={() => updateJoinRequestStatus(req.id, "approved")}
-                      className="rounded-lg bg-[#0284C7] px-3.5 py-1.5 font-bold text-white hover:bg-[#0369A1]"
-                    >
-                      Approve Agent
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => updateJoinRequestStatus(req.id, "rejected")}
-                      className="rounded-lg border border-rose-200 bg-white px-3.5 py-1.5 font-semibold text-rose-700 hover:bg-rose-50"
-                    >
-                      Reject
-                    </button>
-                  </div>
+          </div>
+          <div className="mt-4 max-h-80 space-y-2.5 overflow-y-auto pr-1">
+            {auditLogs.map((log) => (
+              <div
+                key={log.id}
+                className="rounded-xl border border-[#0F2942]/[0.08] bg-[#FAFBFD] p-3.5 text-[12px]"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-[11px] font-medium text-[#0284C7]">
+                    {log.action}
+                  </span>
+                  <span className="font-mono text-[11px] text-[#5C738A] tabular-nums">
+                    {new Date(log.timestamp).toLocaleString("en-IN")}
+                  </span>
                 </div>
-              ))}
-            </div>
-          </section>
-
-          <section className="rounded-2xl border border-[#DCEBFA] bg-white p-7 shadow-xs">
-            <div className="flex items-center gap-2">
-              <Activity className="h-5 w-5 text-[#0284C7]" />
-              <h2 className="text-lg font-bold text-[#0F2942]">
-                Employee & System Audit Trail ({auditLogs.length})
-              </h2>
-            </div>
-            <div className="mt-5 max-h-80 space-y-3 overflow-y-auto pr-1">
-              {auditLogs.map((log) => (
-                <div
-                  key={log.id}
-                  className="rounded-xl border border-[#DCEBFA] bg-[#F8FBFF] p-3.5 text-xs"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-bold text-[#0284C7]">{log.action}</span>
-                    <span className="text-[11px] text-[#47637E]">
-                      {new Date(log.timestamp).toLocaleString("en-IN")}
-                    </span>
-                  </div>
-                  <p className="mt-1 text-[#0F2942]">{log.details}</p>
-                  <p className="mt-0.5 text-[11px] text-[#47637E]">
-                    Actor: {log.actorName} ({log.actorRole}) • Ref: {log.targetRef}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </section>
-        </div>
+                <p className="mt-1 text-[13px] text-[#0F2942]">{log.details}</p>
+                <p className="mt-0.5 text-[11px] text-[#5C738A]">
+                  Actor: {log.actorName} ({log.actorRole}) • Ref: {log.targetRef}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
       </div>
-    </div>
+    </PortalShell>
   );
 }

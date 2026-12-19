@@ -83,14 +83,14 @@ export function DocumentUploadWidget({
     const query = customerPhone.trim() || customerPan.trim();
     if (!query) {
       setVaultMessage(
-        "Enter Mobile Number or PAN first to fetch saved salary receipts."
+        "Enter Mobile Number or PAN first to fetch saved salary receipts"
       );
       return;
     }
     const matches = fetchCustomerVaultDocs(query);
     if (matches.length === 0) {
       setVaultMessage(
-        "No previous documents found in vault for this Mobile/PAN. Upload fresh files below."
+        "No previous documents found in vault for this Mobile or PAN. Upload files below."
       );
       onSetReusedVaultDocs([]);
       return;
@@ -98,7 +98,7 @@ export function DocumentUploadWidget({
     onSetReusedVaultDocs(matches);
     const salaryCount = matches.filter((m) => m.docType === "salary_receipt").length;
     setVaultMessage(
-      `Fetched ${matches.length} document(s) from customer vault (${salaryCount} salary receipt(s))!`
+      `Fetched ${matches.length} document(s) from customer vault (${salaryCount} salary receipt(s))`
     );
   };
 
@@ -133,66 +133,65 @@ export function DocumentUploadWidget({
   };
 
   return (
-    <div className="space-y-5 rounded-2xl border border-[#DCEBFA] bg-[#F4F9FF] p-5 sm:p-6">
+    <div className="space-y-4 rounded-xl border border-[#0F2942]/[0.08] bg-[#FAFBFD] p-5">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h4 className="text-sm font-bold text-[#0F2942]">
+          <h4 className="text-[14px] font-medium text-[#0F2942]">
             KYC & Salary Receipt Vault
           </h4>
-          <p className="mt-0.5 text-xs text-[#47637E]">
-            Upload PAN, Aadhaar, or Salary Slips — or auto-fetch previously
-            saved customer salary receipts.
+          <p className="mt-0.5 text-[12px] text-[#5C738A]">
+            Upload PAN, Aadhaar, or salary slips, or fetch saved customer files
           </p>
         </div>
         <button
           type="button"
           onClick={handleAutoFetchVault}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-[#BAE6FD] bg-white px-4 py-2 text-xs font-bold text-[#0369A1] shadow-xs transition-colors hover:bg-[#E0F2FE]"
+          className="inline-flex h-9 shrink-0 items-center gap-2 rounded-lg border border-[#0F2942]/[0.12] bg-white px-3.5 text-[12px] font-medium text-[#0F2942] transition-colors duration-150 hover:bg-[#F5F8FC]"
         >
-          <FolderSync className="h-4 w-4 text-[#0284C7]" />
-          <span>Auto-Fetch Salary / KYC Vault</span>
+          <FolderSync className="h-4 w-4 text-[#0284C7]" strokeWidth={1.5} />
+          <span>Auto-fetch vault</span>
         </button>
       </div>
 
       {vaultMessage && (
-        <p className="rounded-xl border border-[#DCEBFA] bg-white px-3.5 py-2.5 text-xs font-medium text-[#0F2942]">
+        <p className="rounded-lg border border-[#0F2942]/[0.08] bg-white px-3.5 py-2.5 text-[12px] text-[#334E68]">
           {vaultMessage}
         </p>
       )}
 
       {reusedVaultDocs.length > 0 && (
-        <div className="space-y-2.5 rounded-xl border border-[#BAE6FD] bg-[#E0F2FE]/60 p-4">
-          <p className="text-xs font-bold text-[#0369A1]">
-            Auto-Fetched Customer Documents ({reusedVaultDocs.length}):
+        <div className="space-y-2.5 rounded-lg border border-[#0284C7]/20 bg-[#EEF6FC]/60 p-4">
+          <p className="text-[12px] font-medium text-[#0369A1]">
+            Auto-fetched customer documents ({reusedVaultDocs.length})
           </p>
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
             {reusedVaultDocs.map((doc) => (
               <div
                 key={doc.id}
-                className="flex items-start justify-between gap-2 rounded-xl border border-[#BAE6FD] bg-white p-3 text-xs"
+                className="flex items-start justify-between gap-2 rounded-lg border border-[#0F2942]/[0.08] bg-white p-3 text-[12px]"
               >
                 <div className="min-w-0">
-                  <p className="truncate font-semibold text-[#0F2942]">{doc.fileName}</p>
-                  <p className="text-[11px] text-[#47637E]">
+                  <p className="truncate font-medium text-[#0F2942]">{doc.fileName}</p>
+                  <p className="text-[11px] text-[#5C738A] tabular-nums">
                     {DOC_TYPE_LABELS[doc.docType]}
                     {doc.salaryMeta
                       ? ` • Net ${formatINR(doc.salaryMeta.netSalary)} (${doc.salaryMeta.payMonth})`
                       : ""}
                   </p>
                 </div>
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#0284C7]" />
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#0284C7]" strokeWidth={1.5} />
               </div>
             ))}
           </div>
         </div>
       )}
 
-      <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <select
           aria-label="Select document type"
           value={selectedDocType}
           onChange={(e) => setSelectedDocType(e.target.value as DocumentType)}
-          className="rounded-xl border border-[#BAE6FD] bg-white px-3.5 py-2.5 text-xs font-semibold text-[#0F2942]"
+          className="h-10 rounded-lg border border-[#0F2942]/[0.12] bg-white px-3 text-[13px] font-medium text-[#0F2942]"
         >
           {Object.entries(DOC_TYPE_LABELS).map(([val, label]) => (
             <option key={val} value={val}>
@@ -201,9 +200,9 @@ export function DocumentUploadWidget({
           ))}
         </select>
 
-        <label className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-[#7DD3FC] bg-white px-4 py-2.5 text-xs font-semibold text-[#0369A1] transition-colors hover:border-[#0284C7] hover:bg-[#F0F7FF] sm:col-span-2">
-          <UploadCloud className="h-4 w-4 text-[#0284C7]" />
-          <span>Choose File (.pdf, .jpg, .png)</span>
+        <label className="flex h-10 cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed border-[#0F2942]/20 bg-white px-4 text-[13px] font-medium text-[#0369A1] transition-colors duration-150 hover:border-[#0284C7] hover:bg-[#F5F8FC] sm:col-span-2">
+          <UploadCloud className="h-4 w-4 text-[#0284C7]" strokeWidth={1.5} />
+          <span>Choose file (.pdf, .jpg, .png)</span>
           <input
             type="file"
             accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/*"
@@ -215,23 +214,23 @@ export function DocumentUploadWidget({
 
       {pendingDocs.length > 0 && (
         <div className="space-y-2">
-          <p className="text-xs font-semibold text-[#0F2942]">
-            Ready to Submit ({pendingDocs.length}):
+          <p className="text-[12px] font-medium text-[#0F2942]">
+            Ready to submit ({pendingDocs.length})
           </p>
           {pendingDocs.map((doc) => (
             <div
               key={doc.tempId}
-              className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#DCEBFA] bg-white px-3.5 py-2.5 text-xs"
+              className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#0F2942]/[0.08] bg-white px-3.5 py-2.5 text-[12px]"
             >
               <div className="flex min-w-0 items-center gap-2.5">
-                <FileText className="h-4 w-4 shrink-0 text-[#0284C7]" />
+                <FileText className="h-4 w-4 shrink-0 text-[#0284C7]" strokeWidth={1.5} />
                 <div className="min-w-0">
-                  <p className="truncate font-semibold text-[#0F2942]">{doc.fileName}</p>
-                  <p className="text-[11px] text-[#47637E]">
+                  <p className="truncate font-medium text-[#0F2942]">{doc.fileName}</p>
+                  <p className="text-[11px] text-[#5C738A] tabular-nums">
                     {DOC_TYPE_LABELS[doc.docType]} •{" "}
                     {Math.max(1, Math.round(doc.fileSizeBytes / 1024))} KB
                     {doc.salaryMeta
-                      ? ` • Extracted Net Salary: ${formatINR(doc.salaryMeta.netSalary)}`
+                      ? ` • Net salary ${formatINR(doc.salaryMeta.netSalary)}`
                       : ""}
                   </p>
                 </div>
@@ -240,9 +239,9 @@ export function DocumentUploadWidget({
                 type="button"
                 onClick={() => onRemovePendingDoc(doc.tempId)}
                 aria-label={`Remove ${doc.fileName}`}
-                className="rounded-md p-1.5 text-[#47637E] hover:bg-rose-50 hover:text-rose-700"
+                className="rounded-md p-1.5 text-[#5C738A] transition-colors duration-150 hover:bg-rose-50 hover:text-rose-700"
               >
-                <Trash2 className="h-4 w-4" />
+                <Trash2 className="h-4 w-4" strokeWidth={1.5} />
               </button>
             </div>
           ))}

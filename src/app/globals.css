@@ -1,15 +1,33 @@
 @import "tailwindcss";
 
+:root {
+  --tm-canvas: #f5f8fc;
+  --tm-workspace: #f6f8fa;
+  --tm-surface: #ffffff;
+  --tm-raised: #eef3f8;
+  --tm-hairline: rgba(15, 41, 66, 0.08);
+  --tm-hairline-strong: rgba(15, 41, 66, 0.14);
+  --tm-ink-primary: #0f2942;
+  --tm-ink-secondary: #334e68;
+  --tm-ink-muted: #5c738a;
+  --tm-accent: #0284c7;
+  --tm-accent-hover: #0369a1;
+  --tm-accent-tint: #eef6fc;
+  --tm-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --tm-shadow-sm: 0 1px 2px rgba(15, 41, 66, 0.05);
+  --tm-shadow-card: 0 8px 24px rgba(15, 41, 66, 0.06);
+}
+
 @theme inline {
   --font-sans: var(--font-open-sans), var(--font-noto-sans), var(--font-noto-gujarati), var(--font-noto-tamil), var(--font-noto-telugu), var(--font-noto-meetei), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-open-sans), var(--font-noto-sans), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   --color-sky-brand: #0284c7;
   --color-sky-brand-dark: #0369a1;
-  --color-sky-surface: #f0f7ff;
-  --color-sky-border: #bae6fd;
+  --color-sky-surface: #f5f8fc;
+  --color-sky-border: #dce6f2;
   --color-ink-primary: #0f2942;
-  --color-ink-muted: #47637e;
+  --color-ink-muted: #5c738a;
 }
 
 @layer base {
@@ -17,14 +35,14 @@
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    font-family: var(--font-open-sans), var(--font-noto-sans), var(--font-noto-gujarati), var(--font-noto-tamil), var(--font-noto-telugu), var(--font-noto-meetei), sans-serif;
+    font-family: var(--font-sans);
   }
 
   body {
-    background-color: #ffffff;
-    color: #0f2942;
-    font-family: var(--font-open-sans), var(--font-noto-sans), var(--font-noto-gujarati), var(--font-noto-tamil), var(--font-noto-telugu), var(--font-noto-meetei), sans-serif;
-    line-height: 1.65;
+    background-color: var(--tm-surface);
+    color: var(--tm-ink-primary);
+    font-family: var(--font-sans);
+    line-height: 1.6;
     overflow-x: hidden;
   }
 
@@ -33,6 +51,11 @@
   textarea,
   button {
     font-family: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgba(2, 132, 199, 0.45);
+    outline-offset: 2px;
   }
 }
 
@@ -56,5 +79,5 @@
 }
 
 .animate-fade-up {
-  animation: subtle-fade-up 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: subtle-fade-up 0.36s var(--tm-ease-out) both;
 }

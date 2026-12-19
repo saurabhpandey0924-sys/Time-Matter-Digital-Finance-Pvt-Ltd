@@ -2,31 +2,37 @@ import type { ApplicationSource, ApplicationStatus } from "@/lib/types";
 
 const STATUS_STYLES: Record<
   ApplicationStatus,
-  { label: string; className: string }
+  { label: string; dotColor: string; className: string }
 > = {
   submitted: {
     label: "Submitted",
-    className: "bg-[#F0F7FF] text-[#0369A1] border-[#BAE6FD]",
+    dotColor: "bg-[#5C738A]",
+    className: "border-[#0F2942]/[0.1] bg-[#F6F8FA] text-[#334E68]",
   },
   kyc_verified: {
     label: "KYC Verified",
-    className: "bg-[#E0F2FE] text-[#0C4A6E] border-[#7DD3FC]",
+    dotColor: "bg-[#0284C7]",
+    className: "border-[#0284C7]/20 bg-[#EEF6FC] text-[#0369A1]",
   },
   under_review: {
     label: "Under Review",
-    className: "bg-[#FEF9C3] text-[#854D0E] border-[#FDE047]",
+    dotColor: "bg-[#D97706]",
+    className: "border-[#D97706]/25 bg-[#FFFBEB] text-[#92400E]",
   },
   sanctioned: {
     label: "Sanctioned",
-    className: "bg-[#DCFCE7] text-[#166534] border-[#86EFAC]",
+    dotColor: "bg-[#16A34A]",
+    className: "border-[#16A34A]/20 bg-[#F0FDF4] text-[#166534]",
   },
   disbursed: {
     label: "Disbursed",
-    className: "bg-[#0284C7] text-white border-[#0284C7]",
+    dotColor: "bg-[#0369A1]",
+    className: "border-[#0369A1]/25 bg-[#E0F2FE]/70 text-[#0F2942]",
   },
   rejected: {
     label: "Declined",
-    className: "bg-[#FEE2E2] text-[#991B1B] border-[#FCA5A5]",
+    dotColor: "bg-[#DC2626]",
+    className: "border-[#DC2626]/20 bg-[#FEF2F2] text-[#991B1B]",
   },
 };
 
@@ -34,9 +40,10 @@ export function StatusBadge({ status }: { status: ApplicationStatus }) {
   const cfg = STATUS_STYLES[status];
   return (
     <span
-      className={`inline-flex items-center rounded-full border px-3 py-1 text-xs font-semibold tracking-wide ${cfg.className}`}
+      className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-0.5 text-[12px] font-medium ${cfg.className}`}
     >
-      {cfg.label}
+      <span className={`h-1.5 w-1.5 rounded-full ${cfg.dotColor}`} aria-hidden="true" />
+      <span>{cfg.label}</span>
     </span>
   );
 }
@@ -44,14 +51,14 @@ export function StatusBadge({ status }: { status: ApplicationStatus }) {
 export function SourceBadge({ source }: { source: ApplicationSource }) {
   if (source === "online") {
     return (
-      <span className="inline-flex items-center rounded-md bg-[#E0F2FE] px-2.5 py-0.5 text-[11px] font-semibold text-[#0369A1] ring-1 ring-inset ring-[#0284C7]/20">
-        Online Apply
+      <span className="inline-flex items-center rounded-md border border-[#0284C7]/20 bg-[#EEF6FC] px-2 py-0.5 text-[11px] font-medium text-[#0369A1]">
+        Online apply
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center rounded-md bg-[#F0F9FF] px-2.5 py-0.5 text-[11px] font-semibold text-[#0F2942] ring-1 ring-inset ring-[#0284C7]/25">
-      Agent Entry
+    <span className="inline-flex items-center rounded-md border border-[#0F2942]/[0.1] bg-[#F6F8FA] px-2 py-0.5 text-[11px] font-medium text-[#334E68]">
+      Agent entry
     </span>
   );
 }

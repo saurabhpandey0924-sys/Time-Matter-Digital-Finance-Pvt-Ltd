@@ -8,14 +8,15 @@ import {
   Calculator,
   CheckCircle2,
   ShieldAlert,
-  Sparkles,
 } from "lucide-react";
 import {
-  Cell,
-  Pie,
-  PieChart,
+  Bar,
+  BarChart,
+  CartesianGrid,
   ResponsiveContainer,
   Tooltip as RechartsTooltip,
+  XAxis,
+  YAxis,
 } from "recharts";
 import {
   calculateSmartEligibility,
@@ -113,69 +114,80 @@ export function SmartEmiCalculator({
     ]
   );
 
-  const chartData = [
-    { name: t.calcSection.principal, value: requestedAmount, color: "#0284C7" },
-    { name: t.calcSection.totalInterest, value: result.totalInterest, color: "#BAE6FD" },
-  ];
+  const amortizationBars = useMemo(
+    () =>
+      result.amortization.slice(0, 8).map((row) => ({
+        label: `Yr ${row.year}`,
+        principal: Math.round(row.principalPaid),
+        interest: Math.round(row.interestPaid),
+      })),
+    [result.amortization]
+  );
+
+  const principalShare =
+    result.totalPayable > 0
+      ? Math.round((requestedAmount / result.totalPayable) * 100)
+      : 100;
 
   const applyHref = `/apply?loan=${category}&amount=${requestedAmount}&tenure=${tenureMonths}&income=${monthlyIncome}&existingEmi=${existingEmi}&emp=${employmentType}${
     panResult.valid ? `&pan=${panResult.formatted}` : ""
   }`;
 
   return (
-    <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
       {/* Left Interactive Controls */}
-      <div className="rounded-2xl border border-[#DCEBFA] bg-white p-6 shadow-sm sm:p-9 lg:col-span-7">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E6F1FD] pb-6">
-          <div className="flex items-center gap-3.5">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#BAE6FD] bg-[#F0F7FF] text-[#0284C7]">
-              <Calculator className="h-5 w-5" />
-            </div>
+      <div className="rounded-2xl border border-[#0F2942]/[0.08] bg-white p-6 shadow-[0_1px_2px_rgba(15,41,66,0.04)] sm:p-8 lg:col-span-7">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#0F2942]/[0.08] pb-5">
+          <div className="flex items-center gap-3">
+            <Calculator className="h-[18px] w-[18px] shrink-0 text-[#0284C7]" strokeWidth={1.5} />
             <div>
-              <h3 className="text-xl font-bold text-[#0F2942]">
+              <h3 className="text-[18px] font-semibold tracking-[-0.01em] text-[#0F2942]">
                 {t.calcSection.cardTitle}
               </h3>
-              <p className="text-xs text-[#47637E]">{t.calcSection.cardSub}</p>
+              <p className="text-[13px] text-[#5C738A]">{t.calcSection.cardSub}</p>
             </div>
           </div>
-          <span className="rounded-full border border-[#BAE6FD] bg-[#F0F7FF] px-3.5 py-1.5 text-xs font-bold text-[#0369A1]">
+          <span className="rounded-md border border-[#0F2942]/[0.09] bg-[#F6F8FA] px-2.5 py-1 font-mono text-[12px] font-medium text-[#0F2942] tabular-nums">
             {product.minRate}% – {product.maxRate}% p.a.
           </span>
         </div>
 
-        {/* 5 Loan Category Pills */}
-        <div className="mt-7">
-          <label className="text-xs font-bold uppercase tracking-widest text-[#0369A1]">
+        {/* 5 Loan Categories */}
+        <div className="mt-6">
+          <label className="text-[13px] font-medium text-[#0F2942]">
             {t.calcSection.step1}
           </label>
-          <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-5">
-            {loanProducts.map((item) => (
-              <button
-                key={item.slug}
-                type="button"
-                onClick={() => handleCategoryChange(item.slug)}
-                className={`rounded-xl border px-3 py-3 text-center text-xs font-bold transition-all ${
-                  category === item.slug
-                    ? "border-[#0284C7] bg-[#0284C7] text-white shadow-sm"
-                    : "border-[#DCEBFA] bg-[#F8FBFF] text-[#33516E] hover:border-[#7DD3FC] hover:bg-white"
-                }`}
-              >
-                {t.loanNames[item.slug]
-                  .replace(" Loan (LAP)", "")
-                  .replace(" Loan", "")}
-              </button>
-            ))}
+          <div className="mt-2.5 grid grid-cols-2 gap-2 sm:grid-cols-5">
+            {loanProducts.map((item) => {
+              const selected = category === item.slug;
+              return (
+                <button
+                  key={item.slug}
+                  type="button"
+                  onClick={() => handleCategoryChange(item.slug)}
+                  className={`h-9 rounded-lg border px-3 text-center text-[13px] font-medium transition-colors duration-150 ${
+                    selected
+                      ? "border-[#0284C7] bg-[#0284C7] text-white"
+                      : "border-[#0F2942]/[0.1] bg-[#FAFBFD] text-[#334E68] hover:bg-[#F5F8FC] hover:text-[#0F2942]"
+                  }`}
+                >
+                  {t.loanNames[item.slug]
+                    .replace(" Loan (LAP)", "")
+                    .replace(" Loan", "")}
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        {/* Income, Existing EMI, Requested Amount & Tenure */}
-        <div className="mt-8 grid grid-cols-1 gap-7 sm:grid-cols-2">
+        {/* Numeric Sliders */}
+        <div className="mt-7 grid grid-cols-1 gap-6 sm:grid-cols-2">
           <div>
             <div className="flex items-center justify-between gap-2">
-              <label htmlFor="calc-income" className="text-xs font-bold text-[#0F2942]">
+              <label htmlFor="calc-income" className="text-[13px] font-medium text-[#0F2942]">
                 {t.calcSection.monthlyIncome}
               </label>
-              <span className="text-sm font-bold text-[#0284C7] tabular-nums">
+              <span className="text-[14px] font-semibold text-[#0284C7] tabular-nums">
                 {formatINR(monthlyIncome)}
               </span>
             </div>
@@ -196,16 +208,16 @@ export function SmartEmiCalculator({
               value={monthlyIncome}
               onChange={(e) => setMonthlyIncome(Math.max(0, Number(e.target.value)))}
               aria-label={t.calcSection.monthlyIncome}
-              className="mt-3 w-full rounded-xl border border-[#BAE6FD] bg-[#F8FBFF] px-3.5 py-2.5 text-sm text-[#0F2942] focus:border-[#0284C7] focus:bg-white focus:outline-none"
+              className="mt-2.5 h-10 w-full rounded-lg border border-[#0F2942]/[0.12] bg-[#FAFBFD] px-3.5 text-[14px] text-[#0F2942] tabular-nums focus:border-[#0284C7] focus:bg-white focus:outline-none"
             />
           </div>
 
           <div>
             <div className="flex items-center justify-between gap-2">
-              <label htmlFor="calc-existing" className="text-xs font-bold text-[#0F2942]">
+              <label htmlFor="calc-existing" className="text-[13px] font-medium text-[#0F2942]">
                 {t.calcSection.existingEmi}
               </label>
-              <span className="text-sm font-bold text-[#0F2942] tabular-nums">
+              <span className="text-[14px] font-semibold text-[#0F2942] tabular-nums">
                 {formatINR(existingEmi)}
               </span>
             </div>
@@ -226,16 +238,16 @@ export function SmartEmiCalculator({
               value={existingEmi}
               onChange={(e) => setExistingEmi(Math.max(0, Number(e.target.value)))}
               aria-label={t.calcSection.existingEmi}
-              className="mt-3 w-full rounded-xl border border-[#BAE6FD] bg-[#F8FBFF] px-3.5 py-2.5 text-sm text-[#0F2942] focus:border-[#0284C7] focus:bg-white focus:outline-none"
+              className="mt-2.5 h-10 w-full rounded-lg border border-[#0F2942]/[0.12] bg-[#FAFBFD] px-3.5 text-[14px] text-[#0F2942] tabular-nums focus:border-[#0284C7] focus:bg-white focus:outline-none"
             />
           </div>
 
           <div>
             <div className="flex items-center justify-between gap-2">
-              <label htmlFor="calc-amount" className="text-xs font-bold text-[#0F2942]">
+              <label htmlFor="calc-amount" className="text-[13px] font-medium text-[#0F2942]">
                 {t.calcSection.loanAmountNeeded}
               </label>
-              <span className="text-sm font-bold text-[#0369A1] tabular-nums">
+              <span className="text-[14px] font-semibold text-[#0284C7] tabular-nums">
                 {formatINR(requestedAmount)}
               </span>
             </div>
@@ -249,7 +261,7 @@ export function SmartEmiCalculator({
               onChange={(e) => setRequestedAmount(Number(e.target.value))}
               className="mt-3 w-full accent-[#0284C7]"
             />
-            <div className="mt-1.5 flex justify-between text-[11px] text-[#47637E]">
+            <div className="mt-1.5 flex justify-between font-mono text-[11px] text-[#5C738A] tabular-nums">
               <span>{formatINR(product.minAmount)}</span>
               <span>{formatINR(Math.min(product.maxAmount, 25000000))}</span>
             </div>
@@ -257,10 +269,10 @@ export function SmartEmiCalculator({
 
           <div>
             <div className="flex items-center justify-between gap-2">
-              <label htmlFor="calc-tenure" className="text-xs font-bold text-[#0F2942]">
+              <label htmlFor="calc-tenure" className="text-[13px] font-medium text-[#0F2942]">
                 {t.calcSection.tenureMonths}
               </label>
-              <span className="text-sm font-bold text-[#0F2942] tabular-nums">
+              <span className="text-[14px] font-semibold text-[#0F2942] tabular-nums">
                 {tenureMonths} ({(tenureMonths / 12).toFixed(1)} yrs)
               </span>
             </div>
@@ -274,24 +286,24 @@ export function SmartEmiCalculator({
               onChange={(e) => setTenureMonths(Number(e.target.value))}
               className="mt-3 w-full accent-[#0284C7]"
             />
-            <div className="mt-1.5 flex justify-between text-[11px] text-[#47637E]">
+            <div className="mt-1.5 flex justify-between font-mono text-[11px] text-[#5C738A] tabular-nums">
               <span>{product.minTenureMonths} mos</span>
               <span>{product.maxTenureMonths} mos</span>
             </div>
           </div>
         </div>
 
-        {/* Employment & KYC Instant Pre-Verification */}
-        <div className="mt-8 rounded-2xl border border-[#DCEBFA] bg-[#F4F9FF] p-5 sm:p-6">
+        {/* Employment & Instant KYC Verification */}
+        <div className="mt-7 rounded-xl border border-[#0F2942]/[0.08] bg-[#FAFBFD] p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#0369A1]">
+            <span className="text-[13px] font-medium text-[#0F2942]">
               {t.calcSection.step2}
             </span>
             <select
               aria-label="Employment type"
               value={employmentType}
               onChange={(e) => setEmploymentType(e.target.value as EmploymentType)}
-              className="rounded-xl border border-[#BAE6FD] bg-white px-3 py-1.5 text-xs font-semibold text-[#0F2942]"
+              className="h-9 rounded-lg border border-[#0F2942]/[0.12] bg-white px-3 text-[13px] font-medium text-[#0F2942]"
             >
               <option value="salaried">Salaried Employee</option>
               <option value="self_employed">Self-Employed Professional</option>
@@ -301,7 +313,7 @@ export function SmartEmiCalculator({
 
           <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label htmlFor="calc-pan" className="block text-xs font-bold text-[#0F2942]">
+              <label htmlFor="calc-pan" className="block text-[13px] font-medium text-[#0F2942]">
                 {t.calcSection.panLabel}
               </label>
               <input
@@ -311,23 +323,23 @@ export function SmartEmiCalculator({
                 value={panInput}
                 onChange={(e) => setPanInput(e.target.value.toUpperCase())}
                 placeholder="ABCDE1234F"
-                className="mt-1.5 w-full rounded-xl border border-[#BAE6FD] bg-white px-3.5 py-2.5 text-sm uppercase text-[#0F2942] focus:border-[#0284C7] focus:outline-none"
+                className="mt-1.5 h-10 w-full rounded-lg border border-[#0F2942]/[0.12] bg-white px-3.5 font-mono text-[14px] uppercase text-[#0F2942] focus:border-[#0284C7] focus:outline-none"
               />
               {panResult.valid ? (
-                <p className="mt-1.5 flex items-center gap-1.5 text-[11px] font-semibold text-[#0369A1]">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-[#0284C7]" />
-                  <span>Valid PAN ({panResult.holderType}) • +40% KYC</span>
+                <p className="mt-1.5 flex items-center gap-1.5 text-[12px] font-medium text-[#0369A1]">
+                  <CheckCircle2 className="h-3.5 w-3.5 text-[#0284C7]" strokeWidth={1.5} />
+                  <span>Valid PAN ({panResult.holderType}) • +40 KYC</span>
                 </p>
               ) : (
-                <p className="mt-1.5 flex items-center gap-1.5 text-[11px] text-amber-700">
-                  <ShieldAlert className="h-3.5 w-3.5" />
+                <p className="mt-1.5 flex items-center gap-1.5 text-[12px] text-amber-700">
+                  <ShieldAlert className="h-3.5 w-3.5" strokeWidth={1.5} />
                   <span>{panResult.error ?? "Enter 10-char PAN"}</span>
                 </p>
               )}
             </div>
 
             <div>
-              <label htmlFor="calc-aadhaar" className="block text-xs font-bold text-[#0F2942]">
+              <label htmlFor="calc-aadhaar" className="block text-[13px] font-medium text-[#0F2942]">
                 {t.calcSection.aadhaarLabel}
               </label>
               <input
@@ -337,154 +349,181 @@ export function SmartEmiCalculator({
                 maxLength={14}
                 value={aadhaarInput}
                 onChange={(e) => setAadhaarInput(e.target.value.replace(/[^\d\s-]/g, ""))}
-                placeholder="12-digit Aadhaar (e.g. 999911112226)"
-                className="mt-1.5 w-full rounded-xl border border-[#BAE6FD] bg-white px-3.5 py-2.5 text-sm text-[#0F2942] focus:border-[#0284C7] focus:outline-none"
+                placeholder="999911112226"
+                className="mt-1.5 h-10 w-full rounded-lg border border-[#0F2942]/[0.12] bg-white px-3.5 font-mono text-[14px] text-[#0F2942] focus:border-[#0284C7] focus:outline-none"
               />
               {aadhaarInput.trim() ? (
                 aadhaarResult.valid ? (
-                  <p className="mt-1.5 flex items-center gap-1.5 text-[11px] font-semibold text-[#0369A1]">
-                    <CheckCircle2 className="h-3.5 w-3.5 text-[#0284C7]" />
-                    <span>UIDAI Checksum Valid ({aadhaarResult.masked})</span>
+                  <p className="mt-1.5 flex items-center gap-1.5 text-[12px] font-medium text-[#0369A1]">
+                    <CheckCircle2 className="h-3.5 w-3.5 text-[#0284C7]" strokeWidth={1.5} />
+                    <span>UIDAI checksum valid ({aadhaarResult.masked})</span>
                   </p>
                 ) : (
-                  <p className="mt-1.5 flex items-center gap-1.5 text-[11px] text-rose-700">
-                    <ShieldAlert className="h-3.5 w-3.5" />
+                  <p className="mt-1.5 flex items-center gap-1.5 text-[12px] text-rose-700">
+                    <ShieldAlert className="h-3.5 w-3.5" strokeWidth={1.5} />
                     <span>{aadhaarResult.error}</span>
                   </p>
                 )
               ) : (
-                <p className="mt-1.5 text-[11px] text-[#47637E]">
+                <p className="mt-1.5 text-[12px] text-[#5C738A]">
                   Validates via Verhoeff checksum & auto-masks digits
                 </p>
               )}
             </div>
           </div>
 
-          <label className="mt-4 flex cursor-pointer items-center gap-2.5 text-xs font-semibold text-[#0F2942]">
+          <label className="mt-4 flex cursor-pointer items-center gap-2.5 text-[13px] font-medium text-[#334E68]">
             <input
               type="checkbox"
               checked={salarySlipReady}
               onChange={(e) => setSalarySlipReady(e.target.checked)}
-              className="h-4 w-4 rounded border-[#BAE6FD] text-[#0284C7]"
+              className="h-4 w-4 rounded border-[#0F2942]/20 text-[#0284C7]"
             />
             <span>{t.calcSection.salaryReadyLabel}</span>
           </label>
         </div>
       </div>
 
-      {/* Right Light-Blue & White Executive Output Card */}
-      <div className="flex flex-col justify-between rounded-2xl border border-[#BAE6FD] bg-gradient-to-b from-[#F0F7FF] via-white to-[#E6F2FF] p-7 text-[#0F2942] shadow-md sm:p-9 lg:col-span-5">
+      {/* Right Executive Amortization & Eligibility Ledger */}
+      <div className="flex flex-col justify-between rounded-2xl border border-[#0F2942]/[0.08] bg-[#FAFBFD] p-6 text-[#0F2942] shadow-[0_1px_2px_rgba(15,41,66,0.04)] sm:p-8 lg:col-span-5">
         <div>
-          <div className="flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#BAE6FD] bg-white px-3.5 py-1 text-xs font-bold text-[#0369A1] shadow-xs">
-              <Sparkles className="h-3.5 w-3.5 text-[#0284C7]" />
+          <div className="flex items-center justify-between gap-2 border-b border-[#0F2942]/[0.08] pb-4">
+            <span className="inline-flex items-center gap-2 text-[13px] font-medium text-[#0F2942]">
+              <span className="h-2 w-2 rounded-full bg-[#0284C7]" aria-hidden="true" />
               <span>{result.approvalBand}</span>
             </span>
-            <span className="text-xs font-bold text-[#0369A1]">
-              KYC Score: {result.kycReadinessScore}%
+            <span className="font-mono text-[12px] font-medium text-[#5C738A] tabular-nums">
+              KYC {result.kycReadinessScore}%
             </span>
           </div>
 
-          <div className="mt-7 grid grid-cols-2 gap-6 border-b border-[#BAE6FD] pb-6">
+          <div className="mt-6 grid grid-cols-2 gap-6 border-b border-[#0F2942]/[0.08] pb-6">
             <div>
-              <p className="text-xs font-semibold text-[#47637E]">
-                {t.calcSection.smartEmiLabel}
-              </p>
-              <p className="mt-1.5 text-2xl font-bold text-[#0F2942] tabular-nums sm:text-3xl">
+              <p className="text-[12px] text-[#5C738A]">{t.calcSection.smartEmiLabel}</p>
+              <p className="mt-1.5 text-[28px] font-semibold leading-none tracking-[-0.02em] text-[#0F2942] tabular-nums sm:text-[32px]">
                 {formatINR(result.estimatedEmi)}
               </p>
-              <p className="mt-1 text-xs font-bold text-[#0284C7]">
+              <p className="mt-1.5 font-mono text-[12px] font-medium text-[#0284C7] tabular-nums">
                 @ {result.smartInterestRate}% p.a.
               </p>
             </div>
             <div>
-              <p className="text-xs font-semibold text-[#47637E]">
+              <p className="text-[12px] text-[#5C738A]">
                 {t.calcSection.maxApplicableLabel}
               </p>
-              <p className="mt-1.5 text-2xl font-bold text-[#0369A1] tabular-nums sm:text-3xl">
+              <p className="mt-1.5 text-[28px] font-semibold leading-none tracking-[-0.02em] text-[#0369A1] tabular-nums sm:text-[32px]">
                 {formatINR(result.maxEligibleAmount)}
               </p>
-              <p className="mt-1 text-xs text-[#47637E]">
-                FOIR Cap: {Math.round(product.maxFoir * 100)}% ({formatINR(result.maxAllowedEmi)}/mo)
+              <p className="mt-1.5 text-[12px] text-[#5C738A] tabular-nums">
+                FOIR {Math.round(product.maxFoir * 100)}% ({formatINR(result.maxAllowedEmi)}/mo)
               </p>
             </div>
           </div>
 
-          <div className="mt-6 grid grid-cols-1 items-center gap-5 sm:grid-cols-2">
-            <div className="h-40 w-full">
-              <ResponsiveContainer width="100%" height="100%">
-                <PieChart>
-                  <Pie
-                    data={chartData}
-                    dataKey="value"
-                    nameKey="name"
-                    innerRadius={40}
-                    outerRadius={58}
-                    paddingAngle={3}
-                    stroke="none"
-                  >
-                    {chartData.map((entry) => (
-                      <Cell key={entry.name} fill={entry.color} />
-                    ))}
-                  </Pie>
-                  <RechartsTooltip
-                    formatter={(val: number) => formatINR(val)}
-                    contentStyle={{
-                      backgroundColor: "#ffffff",
-                      borderColor: "#BAE6FD",
-                      borderRadius: "10px",
-                      fontSize: "12px",
-                      color: "#0F2942",
-                    }}
-                  />
-                </PieChart>
-              </ResponsiveContainer>
+          {/* Stacked Share Bar + Principal/Interest Ledger */}
+          <div className="mt-6 space-y-3">
+            <div className="flex h-2.5 w-full overflow-hidden rounded-sm bg-[#E2E8F0]">
+              <div
+                className="h-full bg-[#0284C7] transition-[width] duration-300"
+                style={{ width: `${principalShare}%` }}
+              />
             </div>
 
-            <div className="space-y-3 text-xs">
+            <div className="space-y-2 text-[13px]">
               <div className="flex items-center justify-between">
-                <span className="flex items-center gap-2 text-[#33516E]">
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#0284C7]" />
-                  {t.calcSection.principal}
+                <span className="flex items-center gap-2 text-[#334E68]">
+                  <span className="h-2.5 w-2.5 rounded-xs bg-[#0284C7]" />
+                  {t.calcSection.principal} ({principalShare}%)
                 </span>
-                <span className="font-bold text-[#0F2942] tabular-nums">
+                <span className="font-medium text-[#0F2942] tabular-nums">
                   {formatINR(requestedAmount)}
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="flex items-center gap-2 text-[#33516E]">
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#BAE6FD]" />
-                  {t.calcSection.totalInterest}
+                <span className="flex items-center gap-2 text-[#334E68]">
+                  <span className="h-2.5 w-2.5 rounded-xs bg-[#CBD5E1]" />
+                  {t.calcSection.totalInterest} ({100 - principalShare}%)
                 </span>
-                <span className="font-bold text-[#0F2942] tabular-nums">
+                <span className="font-medium text-[#0F2942] tabular-nums">
                   {formatINR(result.totalInterest)}
                 </span>
               </div>
-              <div className="flex items-center justify-between border-t border-[#BAE6FD] pt-2.5">
-                <span className="text-[#47637E]">{t.calcSection.totalPayable}</span>
-                <span className="font-bold text-[#0F2942] tabular-nums">
+              <div className="flex items-center justify-between border-t border-[#0F2942]/[0.08] pt-2.5">
+                <span className="text-[#5C738A]">{t.calcSection.totalPayable}</span>
+                <span className="font-semibold text-[#0F2942] tabular-nums">
                   {formatINR(result.totalPayable)}
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-[#47637E]">{t.calcSection.foirLoad}</span>
-                <span className="font-bold text-[#0369A1]">
+                <span className="text-[#5C738A]">{t.calcSection.foirLoad}</span>
+                <span className="font-mono font-medium text-[#0369A1] tabular-nums">
                   {result.foirUsedPercent}%
                 </span>
               </div>
             </div>
           </div>
 
+          {/* Annual Repayment Bars (Muted Grid, One Accent) */}
+          {amortizationBars.length > 0 && (
+            <div className="mt-6 rounded-xl border border-[#0F2942]/[0.08] bg-white p-4">
+              <p className="mb-2 text-[12px] font-medium text-[#5C738A]">
+                Annual principal vs interest schedule
+              </p>
+              <div className="h-36 w-full">
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart
+                    data={amortizationBars}
+                    margin={{ top: 4, right: 4, left: -24, bottom: 0 }}
+                  >
+                    <CartesianGrid
+                      stroke="#E2E8F0"
+                      strokeDasharray="3 3"
+                      vertical={false}
+                    />
+                    <XAxis
+                      dataKey="label"
+                      tick={{ fontSize: 11, fill: "#5C738A" }}
+                      axisLine={false}
+                      tickLine={false}
+                    />
+                    <YAxis
+                      tick={{ fontSize: 10, fill: "#5C738A" }}
+                      axisLine={false}
+                      tickLine={false}
+                      tickFormatter={(v: number) =>
+                        v >= 100000 ? `${Math.round(v / 100000)}L` : `${Math.round(v / 1000)}k`
+                      }
+                    />
+                    <RechartsTooltip
+                      formatter={(val: number) => formatINR(val)}
+                      contentStyle={{
+                        backgroundColor: "#ffffff",
+                        borderColor: "rgba(15, 41, 66, 0.12)",
+                        borderRadius: "8px",
+                        fontSize: "12px",
+                        color: "#0F2942",
+                      }}
+                    />
+                    <Bar dataKey="principal" name={t.calcSection.principal} stackId="a" fill="#0284C7" radius={[0, 0, 2, 2]} />
+                    <Bar dataKey="interest" name={t.calcSection.totalInterest} stackId="a" fill="#CBD5E1" radius={[3, 3, 0, 0]} />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+            </div>
+          )}
+
           {requestedAmount > result.maxEligibleAmount && (
-            <div className="mt-5 rounded-xl border border-amber-300 bg-amber-50 p-3.5 text-xs text-amber-900">
+            <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50/70 p-3.5 text-[12px] leading-relaxed text-amber-900">
               Requested amount exceeds current FOIR cap of{" "}
-              <strong>{formatINR(result.maxEligibleAmount)}</strong>. Increase
-              tenure or verify PAN, Aadhaar & Salary Receipt.
+              <strong className="font-semibold tabular-nums">
+                {formatINR(result.maxEligibleAmount)}
+              </strong>
+              . Extend tenure or verify PAN, Aadhaar & Salary Receipt.
             </div>
           )}
         </div>
 
-        <div className="mt-7 space-y-3 border-t border-[#BAE6FD] pt-6">
+        <div className="mt-6 space-y-2.5 border-t border-[#0F2942]/[0.08] pt-5">
           {onSelectForApplication ? (
             <button
               type="button"
@@ -500,21 +539,21 @@ export function SmartEmiCalculator({
                   aadhaarNumber: aadhaarResult.digits,
                 })
               }
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#0284C7] px-5 py-3.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#0369A1]"
+              className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#0284C7] px-5 text-[14px] font-medium text-white transition-[background-color,transform] duration-150 hover:bg-[#0369A1] active:scale-[0.98]"
             >
               <span>{t.calcSection.useInForm}</span>
-              <BadgeCheck className="h-4 w-4" />
+              <BadgeCheck className="h-4 w-4" strokeWidth={1.5} />
             </button>
           ) : (
             <Link
               href={applyHref}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#0284C7] px-5 py-3.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#0369A1]"
+              className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#0284C7] px-5 text-[14px] font-medium text-white transition-[background-color,transform] duration-150 hover:bg-[#0369A1] active:scale-[0.98]"
             >
               <span>{t.calcSection.applyWithDetails}</span>
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
             </Link>
           )}
-          <p className="text-center text-[11px] font-medium text-[#47637E]">
+          <p className="text-center text-[12px] text-[#5C738A] tabular-nums">
             Turnaround: {product.turnaroundText} • Fee: {product.processingFeeText}
           </p>
         </div>

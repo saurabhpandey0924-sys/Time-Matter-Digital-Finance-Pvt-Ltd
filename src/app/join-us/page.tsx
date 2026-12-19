@@ -62,32 +62,35 @@ export default function JoinUsPage() {
     setSubmitted(true);
   };
 
+  const inputCls =
+    "mt-1.5 h-10 w-full rounded-lg border border-[#0F2942]/[0.12] bg-[#FAFBFD] px-3.5 text-[14px] text-[#0F2942] transition-colors duration-150 focus:border-[#0284C7] focus:bg-white focus:outline-none";
+
   if (submitted) {
     return (
-      <div className="bg-gradient-to-b from-[#F0F7FF] to-white px-5 py-20 sm:px-8">
-        <div className="mx-auto max-w-2xl rounded-2xl border border-[#BAE6FD] bg-white p-9 text-center shadow-sm">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E0F2FE] text-[#0284C7]">
-            <BadgeCheck className="h-7 w-7" />
+      <div className="min-h-[calc(100vh-64px)] bg-[#F5F8FC] px-5 py-20 sm:px-8">
+        <div className="mx-auto max-w-xl rounded-2xl border border-[#0F2942]/[0.08] bg-white p-8 text-center shadow-[0_1px_2px_rgba(15,41,66,0.04)]">
+          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-[#EEF6FC] text-[#0284C7]">
+            <BadgeCheck className="h-6 w-6" strokeWidth={1.5} />
           </div>
-          <h1 className="mt-4 text-2xl font-bold text-[#0F2942]">
-            Joining Application Received
+          <h1 className="mt-4 text-[22px] font-semibold text-[#0F2942]">
+            Joining application received
           </h1>
-          <p className="mt-2.5 text-sm text-[#47637E]">
-            Thank you, <strong>{fullName}</strong>. Your onboarding request is now
-            queued for HR & Operations review.
+          <p className="mt-2 text-[14px] text-[#5C738A]">
+            Thank you, <strong className="font-medium text-[#0F2942]">{fullName}</strong>.
+            Your onboarding request is queued for HR & Operations review.
           </p>
-          <div className="mt-7 flex flex-wrap justify-center gap-3">
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Link
               href="/admin"
-              className="rounded-xl bg-[#0284C7] px-5 py-3 text-sm font-bold text-white hover:bg-[#0369A1]"
+              className="inline-flex h-10 items-center rounded-lg bg-[#0284C7] px-5 text-[14px] font-medium text-white transition-[background-color,transform] duration-150 hover:bg-[#0369A1] active:scale-[0.98]"
             >
               Open Admin Console
             </Link>
             <Link
               href="/"
-              className="rounded-xl border border-[#BAE6FD] px-5 py-3 text-sm font-semibold text-[#0369A1] hover:bg-[#F0F7FF]"
+              className="inline-flex h-10 items-center rounded-lg border border-[#0F2942]/[0.12] px-5 text-[14px] font-medium text-[#334E68] transition-colors duration-150 hover:bg-[#F5F8FC]"
             >
-              Back to Home
+              Back to home
             </Link>
           </div>
         </div>
@@ -96,23 +99,23 @@ export default function JoinUsPage() {
   }
 
   return (
-    <div className="bg-gradient-to-b from-[#F0F7FF] via-white to-white px-5 py-16 sm:px-8">
-      <div className="mx-auto max-w-3xl rounded-2xl border border-[#DCEBFA] bg-white p-7 shadow-sm sm:p-10">
-        <span className="text-xs font-bold uppercase tracking-widest text-[#0284C7]">
-          Careers & Agent Onboarding
-        </span>
-        <h1 className="mt-2 text-3xl font-bold text-[#0F2942]">
+    <div className="min-h-[calc(100vh-64px)] bg-[#F5F8FC] px-5 py-14 sm:px-8">
+      <div className="mx-auto max-w-3xl rounded-2xl border border-[#0F2942]/[0.08] bg-white p-7 shadow-[0_1px_2px_rgba(15,41,66,0.04)] sm:p-10">
+        <p className="text-[13px] font-medium text-[#0284C7]">
+          Careers & agent onboarding
+        </p>
+        <h1 className="mt-2 text-[28px] font-semibold tracking-[-0.02em] text-[#0F2942]">
           Join Time Matter Digital Finance Pvt. Ltd.
         </h1>
-        <p className="mt-2 text-sm text-[#47637E]">
-          Submit your candidate profile & resume (`.pdf`, `.doc`, `.docx`).
+        <p className="mt-2 text-[14px] text-[#5C738A]">
+          Submit your candidate profile and resume (.pdf, .doc, .docx)
         </p>
 
         <form onSubmit={handleSubmit} noValidate className="mt-7 space-y-5">
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label htmlFor="j-name" className="block text-xs font-bold text-[#0F2942]">
-                Full Name*
+              <label htmlFor="j-name" className="block text-[13px] font-medium text-[#0F2942]">
+                Full name*
               </label>
               <input
                 id="j-name"
@@ -120,14 +123,14 @@ export default function JoinUsPage() {
                 autoComplete="name"
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
-                className="mt-1.5 w-full rounded-xl border border-[#BAE6FD] bg-[#F8FBFF] px-3.5 py-2.5 text-sm text-[#0F2942]"
+                className={inputCls}
               />
-              {errors.fullName && <p className="mt-1 text-xs text-rose-700">{errors.fullName}</p>}
+              {errors.fullName && <p className="mt-1 text-[12px] text-rose-700">{errors.fullName}</p>}
             </div>
 
             <div>
-              <label htmlFor="j-mobile" className="block text-xs font-bold text-[#0F2942]">
-                10-Digit Mobile No*
+              <label htmlFor="j-mobile" className="block text-[13px] font-medium text-[#0F2942]">
+                10-digit mobile number*
               </label>
               <input
                 id="j-mobile"
@@ -136,14 +139,14 @@ export default function JoinUsPage() {
                 autoComplete="tel"
                 value={mobile}
                 onChange={(e) => setMobile(e.target.value.replace(/\D/g, ""))}
-                className="mt-1.5 w-full rounded-xl border border-[#BAE6FD] bg-[#F8FBFF] px-3.5 py-2.5 text-sm text-[#0F2942]"
+                className={`${inputCls} tabular-nums`}
               />
-              {errors.mobile && <p className="mt-1 text-xs text-rose-700">{errors.mobile}</p>}
+              {errors.mobile && <p className="mt-1 text-[12px] text-rose-700">{errors.mobile}</p>}
             </div>
 
             <div>
-              <label htmlFor="j-email" className="block text-xs font-bold text-[#0F2942]">
-                Personal Email*
+              <label htmlFor="j-email" className="block text-[13px] font-medium text-[#0F2942]">
+                Personal email*
               </label>
               <input
                 id="j-email"
@@ -151,45 +154,45 @@ export default function JoinUsPage() {
                 autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="mt-1.5 w-full rounded-xl border border-[#BAE6FD] bg-[#F8FBFF] px-3.5 py-2.5 text-sm text-[#0F2942]"
+                className={inputCls}
               />
-              {errors.email && <p className="mt-1 text-xs text-rose-700">{errors.email}</p>}
+              {errors.email && <p className="mt-1 text-[12px] text-rose-700">{errors.email}</p>}
             </div>
 
             <div>
-              <label htmlFor="j-city" className="block text-xs font-bold text-[#0F2942]">
-                City / Residential Area*
+              <label htmlFor="j-city" className="block text-[13px] font-medium text-[#0F2942]">
+                City / residential area*
               </label>
               <input
                 id="j-city"
                 type="text"
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
-                className="mt-1.5 w-full rounded-xl border border-[#BAE6FD] bg-[#F8FBFF] px-3.5 py-2.5 text-sm text-[#0F2942]"
+                className={inputCls}
               />
-              {errors.city && <p className="mt-1 text-xs text-rose-700">{errors.city}</p>}
+              {errors.city && <p className="mt-1 text-[12px] text-rose-700">{errors.city}</p>}
             </div>
 
             <div>
-              <label htmlFor="j-qual" className="block text-xs font-bold text-[#0F2942]">
-                Highest Qualification*
+              <label htmlFor="j-qual" className="block text-[13px] font-medium text-[#0F2942]">
+                Highest qualification*
               </label>
               <input
                 id="j-qual"
                 type="text"
                 value={qualification}
                 onChange={(e) => setQualification(e.target.value)}
-                placeholder="e.g. B.Com / MBA Finance"
-                className="mt-1.5 w-full rounded-xl border border-[#BAE6FD] bg-[#F8FBFF] px-3.5 py-2.5 text-sm text-[#0F2942]"
+                placeholder="B.Com / MBA Finance"
+                className={inputCls}
               />
               {errors.qualification && (
-                <p className="mt-1 text-xs text-rose-700">{errors.qualification}</p>
+                <p className="mt-1 text-[12px] text-rose-700">{errors.qualification}</p>
               )}
             </div>
 
             <div>
-              <label htmlFor="j-exp" className="block text-xs font-bold text-[#0F2942]">
-                Work Experience (Years)*
+              <label htmlFor="j-exp" className="block text-[13px] font-medium text-[#0F2942]">
+                Work experience (years)*
               </label>
               <input
                 id="j-exp"
@@ -198,50 +201,50 @@ export default function JoinUsPage() {
                 max={45}
                 value={experienceYears}
                 onChange={(e) => setExperienceYears(Math.max(0, Number(e.target.value)))}
-                className="mt-1.5 w-full rounded-xl border border-[#BAE6FD] bg-[#F8FBFF] px-3.5 py-2.5 text-sm text-[#0F2942]"
+                className={`${inputCls} tabular-nums`}
               />
             </div>
 
             <div>
-              <label htmlFor="j-org" className="block text-xs font-bold text-[#0F2942]">
-                Last Organization*
+              <label htmlFor="j-org" className="block text-[13px] font-medium text-[#0F2942]">
+                Last organization*
               </label>
               <input
                 id="j-org"
                 type="text"
                 value={lastOrganization}
                 onChange={(e) => setLastOrganization(e.target.value)}
-                className="mt-1.5 w-full rounded-xl border border-[#BAE6FD] bg-[#F8FBFF] px-3.5 py-2.5 text-sm text-[#0F2942]"
+                className={inputCls}
               />
               {errors.lastOrganization && (
-                <p className="mt-1 text-xs text-rose-700">{errors.lastOrganization}</p>
+                <p className="mt-1 text-[12px] text-rose-700">{errors.lastOrganization}</p>
               )}
             </div>
 
             <div>
-              <label htmlFor="j-date" className="block text-xs font-bold text-[#0F2942]">
-                Preferred Joining Date*
+              <label htmlFor="j-date" className="block text-[13px] font-medium text-[#0F2942]">
+                Preferred joining date*
               </label>
               <input
                 id="j-date"
                 type="date"
                 value={joiningDate}
                 onChange={(e) => setJoiningDate(e.target.value)}
-                className="mt-1.5 w-full rounded-xl border border-[#BAE6FD] bg-[#F8FBFF] px-3.5 py-2.5 text-sm text-[#0F2942]"
+                className={inputCls}
               />
               {errors.joiningDate && (
-                <p className="mt-1 text-xs text-rose-700">{errors.joiningDate}</p>
+                <p className="mt-1 text-[12px] text-rose-700">{errors.joiningDate}</p>
               )}
             </div>
           </div>
 
           <div>
-            <label className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-[#7DD3FC] bg-[#F8FBFF] px-4 py-3.5 text-xs font-semibold text-[#0369A1] hover:border-[#0284C7]">
-              <UploadCloud className="h-4 w-4 text-[#0284C7]" />
+            <label className="flex h-11 cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed border-[#0F2942]/20 bg-[#FAFBFD] px-4 text-[13px] font-medium text-[#0369A1] transition-colors duration-150 hover:border-[#0284C7]">
+              <UploadCloud className="h-4 w-4 text-[#0284C7]" strokeWidth={1.5} />
               <span>
                 {resumeName
-                  ? `Resume Selected: ${resumeName}`
-                  : "Upload Resume / CV (.pdf, .doc, .docx)"}
+                  ? `Resume selected: ${resumeName}`
+                  : "Upload resume / CV (.pdf, .doc, .docx)"}
               </span>
               <input
                 type="file"
@@ -252,32 +255,32 @@ export default function JoinUsPage() {
             </label>
           </div>
 
-          <label className="flex cursor-pointer items-start gap-2.5 text-xs text-[#47637E]">
+          <label className="flex cursor-pointer items-start gap-2.5 text-[13px] text-[#334E68]">
             <input
               type="checkbox"
               checked={consentAccepted}
               onChange={(e) => setConsentAccepted(e.target.checked)}
-              className="mt-0.5 h-4 w-4 rounded border-[#BAE6FD] text-[#0284C7]"
+              className="mt-1 h-4 w-4 rounded border-[#0F2942]/20 text-[#0284C7]"
             />
             <span>
               I consent to background and KYC verification under Time Matter Digital
               Finance Pvt. Ltd.{" "}
-              <Link href="/privacy-policy" className="font-semibold text-[#0284C7] underline">
+              <Link href="/privacy-policy" className="font-medium text-[#0284C7] underline">
                 Privacy Policy
               </Link>
               .
             </span>
           </label>
           {errors.consentAccepted && (
-            <p className="text-xs text-rose-700">{errors.consentAccepted}</p>
+            <p className="text-[12px] text-rose-700">{errors.consentAccepted}</p>
           )}
 
           <button
             type="submit"
-            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#0284C7] px-5 py-3.5 text-sm font-bold text-white hover:bg-[#0369A1]"
+            className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#0284C7] px-5 text-[14px] font-medium text-white transition-[background-color,transform] duration-150 hover:bg-[#0369A1] active:scale-[0.98]"
           >
-            <span>Submit Onboarding Form</span>
-            <ArrowRight className="h-4 w-4" />
+            <span>Submit onboarding form</span>
+            <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
           </button>
         </form>
       </div>

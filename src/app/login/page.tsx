@@ -49,19 +49,25 @@ function LoginFormContent() {
     routeAfterLogin(role);
   };
 
+  const roleLabels: Record<UserRole, string> = {
+    customer: "Customer",
+    agent: "Agent Desk",
+    admin: "Admin",
+  };
+
   return (
-    <div className="mx-auto max-w-md rounded-2xl border border-[#DCEBFA] bg-white p-7 shadow-xl sm:p-10">
+    <div className="mx-auto max-w-md rounded-2xl border border-[#0F2942]/[0.08] bg-white p-7 shadow-[0_8px_24px_rgba(15,41,66,0.06)] sm:p-9">
       <div className="text-center">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0284C7] text-white shadow-sm">
-          <Lock className="h-6 w-6" />
+        <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-[#EEF6FC] text-[#0284C7]">
+          <Lock className="h-5 w-5" strokeWidth={1.5} />
         </div>
-        <h1 className="mt-4 text-2xl font-bold text-[#0F2942]">
+        <h1 className="mt-4 text-[22px] font-semibold tracking-[-0.015em] text-[#0F2942]">
           {t.portals.loginTitle}
         </h1>
-        <p className="mt-1.5 text-xs text-[#47637E]">{t.portals.loginSub}</p>
+        <p className="mt-1.5 text-[13px] text-[#5C738A]">{t.portals.loginSub}</p>
       </div>
 
-      <div className="mt-7 grid grid-cols-3 gap-1.5 rounded-xl border border-[#DCEBFA] bg-[#F0F7FF] p-1.5">
+      <div className="mt-6 grid grid-cols-3 gap-1 rounded-xl border border-[#0F2942]/[0.08] bg-[#F6F8FA] p-1">
         {(
           [
             { id: "customer", label: "Customer", icon: UserCircle2 },
@@ -70,28 +76,32 @@ function LoginFormContent() {
           ] as const
         ).map((item) => {
           const Icon = item.icon;
+          const active = role === item.id;
           return (
             <button
               key={item.id}
               type="button"
               onClick={() => handleRoleSwitch(item.id)}
-              className={`flex items-center justify-center gap-1.5 rounded-lg px-2.5 py-2.5 text-xs font-bold transition-all ${
-                role === item.id
-                  ? "bg-[#0284C7] text-white shadow-xs"
-                  : "text-[#33516E] hover:text-[#0F2942]"
+              className={`flex h-9 items-center justify-center gap-1.5 rounded-lg px-2 text-[12px] font-medium transition-colors duration-150 ${
+                active
+                  ? "border border-[#0F2942]/[0.08] bg-white text-[#0F2942] shadow-[0_1px_2px_rgba(15,41,66,0.04)]"
+                  : "text-[#5C738A] hover:text-[#0F2942]"
               }`}
             >
-              <Icon className="h-3.5 w-3.5" />
+              <Icon
+                className={`h-3.5 w-3.5 ${active ? "text-[#0284C7]" : "text-[#5C738A]"}`}
+                strokeWidth={1.5}
+              />
               <span>{item.label}</span>
             </button>
           );
         })}
       </div>
 
-      <form onSubmit={handleSubmit} className="mt-6 space-y-5">
+      <form onSubmit={handleSubmit} className="mt-6 space-y-4">
         <div>
-          <label htmlFor="login-id" className="block text-xs font-bold text-[#0F2942]">
-            Email or Registered Mobile
+          <label htmlFor="login-id" className="block text-[13px] font-medium text-[#0F2942]">
+            Email or registered mobile
           </label>
           <input
             id="login-id"
@@ -100,12 +110,12 @@ function LoginFormContent() {
             required
             value={identifier}
             onChange={(e) => setIdentifier(e.target.value)}
-            className="mt-1.5 w-full rounded-xl border border-[#BAE6FD] bg-[#F8FBFF] px-3.5 py-2.5 text-sm text-[#0F2942] focus:border-[#0284C7] focus:bg-white focus:outline-none"
+            className="mt-1.5 h-10 w-full rounded-lg border border-[#0F2942]/[0.12] bg-[#FAFBFD] px-3.5 text-[14px] text-[#0F2942] transition-colors duration-150 focus:border-[#0284C7] focus:bg-white focus:outline-none"
           />
         </div>
 
         <div>
-          <label htmlFor="login-pw" className="block text-xs font-bold text-[#0F2942]">
+          <label htmlFor="login-pw" className="block text-[13px] font-medium text-[#0F2942]">
             Password
           </label>
           <input
@@ -115,23 +125,23 @@ function LoginFormContent() {
             required
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="mt-1.5 w-full rounded-xl border border-[#BAE6FD] bg-[#F8FBFF] px-3.5 py-2.5 text-sm text-[#0F2942] focus:border-[#0284C7] focus:bg-white focus:outline-none"
+            className="mt-1.5 h-10 w-full rounded-lg border border-[#0F2942]/[0.12] bg-[#FAFBFD] px-3.5 text-[14px] text-[#0F2942] transition-colors duration-150 focus:border-[#0284C7] focus:bg-white focus:outline-none"
           />
         </div>
 
         <button
           type="submit"
-          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#0284C7] px-5 py-3.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#0369A1]"
+          className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#0284C7] px-5 text-[14px] font-medium text-white transition-[background-color,transform] duration-150 hover:bg-[#0369A1] active:scale-[0.98]"
         >
-          <span>Sign In to {role.toUpperCase()} Portal</span>
-          <ArrowRight className="h-4 w-4" />
+          <span>Sign in to {roleLabels[role]} Portal</span>
+          <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
         </button>
       </form>
 
-      <div className="mt-6 rounded-xl border border-[#DCEBFA] bg-[#F4F9FF] p-4 text-xs leading-relaxed text-[#47637E]">
-        <p className="font-bold text-[#0369A1]">Encrypted Role Access</p>
-        <p className="mt-1">
-          Select Customer, Agent Desk, or Admin role above to enter your workspace.
+      <div className="mt-6 rounded-xl border border-[#0F2942]/[0.08] bg-[#FAFBFD] p-4 text-[12px] leading-relaxed text-[#5C738A]">
+        <p className="font-medium text-[#0F2942]">Role workspace access</p>
+        <p className="mt-0.5">
+          Select Customer, Agent Desk, or Admin above to enter your workspace.
         </p>
       </div>
     </div>
@@ -140,8 +150,12 @@ function LoginFormContent() {
 
 export default function LoginPage() {
   return (
-    <div className="bg-gradient-to-b from-[#F0F7FF] to-white px-5 py-16 sm:px-8">
-      <Suspense fallback={<div className="mx-auto h-96 max-w-md rounded-2xl bg-white" />}>
+    <div className="min-h-[calc(100vh-64px)] bg-[#F5F8FC] px-5 py-16 sm:px-8">
+      <Suspense
+        fallback={
+          <div className="mx-auto h-96 max-w-md rounded-2xl border border-[#0F2942]/[0.08] bg-white" />
+        }
+      >
         <LoginFormContent />
       </Suspense>
     </div>

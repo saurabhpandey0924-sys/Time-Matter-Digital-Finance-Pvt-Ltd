@@ -4,7 +4,6 @@ import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
-  Briefcase,
   CheckCircle2,
   Download,
   FileSpreadsheet,
@@ -15,7 +14,18 @@ import {
   UserPlus,
   X,
 } from "lucide-react";
+import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  Cell,
+  ResponsiveContainer,
+  Tooltip as RechartsTooltip,
+  XAxis,
+  YAxis,
+} from "recharts";
 import { LoanApplicationForm } from "@/components/LoanApplicationForm";
+import { PortalShell } from "@/components/PortalShell";
 import { SourceBadge, StatusBadge } from "@/components/StatusBadge";
 import {
   downloadCustomerDocument,
@@ -28,15 +38,25 @@ import { usePortalStore } from "@/lib/store";
 import type {
   ApplicationSource,
   ApplicationStatus,
+  DocumentType,
   LoanApplication,
   LoanCategorySlug,
 } from "@/lib/types";
+
+const DOC_TYPE_LABELS: Record<DocumentType, string> = {
+  pan_card: "PAN Card",
+  aadhaar_front: "Aadhaar Front",
+  aadhaar_back: "Aadhaar Back",
+  salary_receipt: "Salary Receipt",
+  bank_statement: "Bank Statement",
+};
 
 export default function AgentDashboardPage() {
   const {
     currentUser,
     applications,
     documents,
+    loanProducts,
     loginAsRole,
     updateApplicationStatus,
     fetchCustomerVaultDocs,
@@ -99,39 +119,67 @@ export default function AgentDashboardPage() {
     const sanctionedVol = applications
       .filter((a) => a.status === "sanctioned" || a.status === "disbursed")
       .reduce((sum, a) => sum + a.requestedAmount, 0);
+    const totalRequested = applications.reduce((sum, a) => sum + a.requestedAmount, 0);
     return {
       total: applications.length,
       onlineCount,
       agentCount,
       sanctionedVol,
+      totalRequested,
     };
   }, [applications]);
 
+  const volumeByCategory = useMemo(() => {
+    return loanProducts.map((prod) => {
+      const catApps = applications.filter((a) => a.loanCategory === prod.slug);
+      const volume = catApps.reduce((sum, a) => sum + a.requestedAmount, 0);
+      return {
+        slug: prod.slug,
+        label: prod.name.replace(" Loan (LAP)", "").replace(" Loan", ""),
+        volumeLakhs: Math.round((volume / 100000) * 10) / 10,
+        rawVolume: volume,
+        count: catApps.length,
+      };
+    });
+  }, [applications, loanProducts]);
+
+  const topCategorySlug = useMemo(() => {
+    let bestSlug: LoanCategorySlug = "home";
+    let bestVol = -1;
+    for (const row of volumeByCategory) {
+      if (row.rawVolume > bestVol) {
+        bestVol = row.rawVolume;
+        bestSlug = row.slug;
+      }
+    }
+    return bestSlug;
+  }, [volumeByCategory]);
+
   if (!currentUser || (currentUser.role !== "agent" && currentUser.role !== "admin")) {
     return (
-      <div className="mx-auto max-w-xl px-5 py-20 text-center sm:px-8">
-        <div className="rounded-2xl border border-[#DCEBFA] bg-white p-9 shadow-sm">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0284C7] text-white">
-            <Lock className="h-6 w-6" />
+      <div className="bg-[#F6F8FA] px-5 py-20 sm:px-8">
+        <div className="mx-auto max-w-md rounded-2xl border border-[#0F2942]/[0.08] bg-white p-8 text-center shadow-[0_8px_24px_rgba(15,41,66,0.05)]">
+          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-[#EEF6FC] text-[#0284C7]">
+            <Lock className="h-5 w-5" strokeWidth={1.5} />
           </div>
-          <h1 className="mt-4 text-2xl font-bold text-[#0F2942]">
+          <h1 className="mt-4 text-[22px] font-semibold tracking-[-0.015em] text-[#0F2942]">
             {t.nav.agentDashboard}
           </h1>
-          <p className="mt-2.5 text-sm leading-relaxed text-[#47637E]">
+          <p className="mt-2 text-[14px] leading-relaxed text-[#5C738A]">
             {t.portals.agentSub}
           </p>
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:justify-center">
+          <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:justify-center">
             <button
               type="button"
               onClick={() => loginAsRole("agent")}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0284C7] px-6 py-3 text-sm font-bold text-white hover:bg-[#0369A1]"
+              className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-[#0284C7] px-5 text-[14px] font-medium text-white transition-[background-color,transform] duration-150 hover:bg-[#0369A1] active:scale-[0.98]"
             >
-              <span>Access Agent Dashboard</span>
-              <ArrowRight className="h-4 w-4" />
+              <span>Open Agent Dashboard</span>
+              <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
             </button>
             <Link
               href="/login?role=agent"
-              className="rounded-xl border border-[#BAE6FD] px-6 py-3 text-sm font-semibold text-[#0369A1] hover:bg-[#F0F7FF]"
+              className="inline-flex h-10 items-center justify-center rounded-lg border border-[#0F2942]/[0.12] bg-white px-5 text-[14px] font-medium text-[#334E68] transition-colors duration-150 hover:bg-[#F5F8FC]"
             >
               {t.nav.portalLogin}
             </Link>
@@ -151,7 +199,7 @@ export default function AgentDashboardPage() {
   const handleSaveStatus = () => {
     if (!selectedApp) return;
     updateApplicationStatus(selectedApp.id, editStatus, editNotes);
-    setSaveToast("Status and agent notes updated.");
+    setSaveToast("Status and agent notes saved");
   };
 
   const handleCsvExport = () => {
@@ -164,295 +212,436 @@ export default function AgentDashboardPage() {
   };
 
   return (
-    <div className="bg-gradient-to-b from-[#F0F7FF] via-white to-white">
-      <div className="mx-auto max-w-7xl space-y-8 px-5 py-10 sm:px-8 lg:px-10">
-        <div className="flex flex-col justify-between gap-5 rounded-2xl border border-[#DCEBFA] bg-white p-7 shadow-xs lg:flex-row lg:items-center">
-          <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#BAE6FD] bg-[#F0F7FF] px-3.5 py-1 text-xs font-bold text-[#0369A1]">
-              <Briefcase className="h-3.5 w-3.5 text-[#0284C7]" />
-              <span>Employee / Agent Origination Desk</span>
-            </div>
-            <h1 className="mt-2.5 text-2xl font-bold text-[#0F2942] sm:text-3xl">
-              {t.portals.agentTitle}
-            </h1>
-            <p className="mt-1 text-xs text-[#47637E]">
-              Signed in as <strong>{currentUser.name}</strong> • {t.portals.agentSub}
-            </p>
-          </div>
+    <PortalShell
+      roleLabel="Employee / Agent Origination Desk"
+      userName={currentUser.name}
+      userMeta={currentUser.email}
+      pageTitle={t.portals.agentTitle}
+      pageSubtitle={t.portals.agentSub}
+      primaryNav={[
+        {
+          id: "leads",
+          label: "Customer ledger",
+          icon: <FileText className="h-4 w-4" strokeWidth={1.5} />,
+          active: activeTab === "leads",
+          onClick: () => setActiveTab("leads"),
+          count: applications.length,
+        },
+        {
+          id: "fill_up",
+          label: "Agent fill-up form",
+          icon: <UserPlus className="h-4 w-4" strokeWidth={1.5} />,
+          active: activeTab === "fill_up",
+          onClick: () => setActiveTab("fill_up"),
+        },
+      ]}
+      headerActions={
+        <>
+          {activeTab === "leads" && (
+            <button
+              type="button"
+              onClick={handleCsvExport}
+              className="inline-flex h-9 items-center gap-2 rounded-lg border border-[#0F2942]/[0.12] bg-white px-3.5 text-[13px] font-medium text-[#0F2942] transition-colors duration-150 hover:bg-[#F5F8FC]"
+            >
+              <FileSpreadsheet className="h-4 w-4 text-[#5C738A]" strokeWidth={1.5} />
+              <span>Export CSV</span>
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={() => setActiveTab(activeTab === "leads" ? "fill_up" : "leads")}
+            className="inline-flex h-9 items-center gap-2 rounded-lg bg-[#0284C7] px-4 text-[13px] font-medium text-white transition-[background-color,transform] duration-150 hover:bg-[#0369A1] active:scale-[0.98]"
+          >
+            {activeTab === "leads" ? (
+              <>
+                <UserPlus className="h-4 w-4" strokeWidth={1.5} />
+                <span>New agent entry</span>
+              </>
+            ) : (
+              <>
+                <FileText className="h-4 w-4" strokeWidth={1.5} />
+                <span>Back to customer ledger</span>
+              </>
+            )}
+          </button>
+        </>
+      }
+    >
+      {/* Equal-Height KPI Row (Numbers only, clean comparisons) */}
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <div className="rounded-xl border border-[#0F2942]/[0.08] bg-white p-5 shadow-[0_1px_2px_rgba(15,41,66,0.04)]">
+          <p className="text-[13px] text-[#5C738A]">Total customer cases</p>
+          <p className="mt-2 text-[28px] font-semibold leading-none text-[#0F2942] tabular-nums">
+            {metrics.total}
+          </p>
+          <p className="mt-2 text-[12px] text-[#5C738A] tabular-nums">
+            {formatINR(metrics.totalRequested)} pipeline volume
+          </p>
+        </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+        <div className="rounded-xl border border-[#0F2942]/[0.08] bg-white p-5 shadow-[0_1px_2px_rgba(15,41,66,0.04)]">
+          <p className="text-[13px] text-[#5C738A]">Online customer applies</p>
+          <p className="mt-2 text-[28px] font-semibold leading-none text-[#0284C7] tabular-nums">
+            {metrics.onlineCount}
+          </p>
+          <p className="mt-2 text-[12px] text-[#5C738A] tabular-nums">
+            {metrics.total > 0
+              ? `${Math.round((metrics.onlineCount / metrics.total) * 100)}% of total cases`
+              : "0% of total"}
+          </p>
+        </div>
+
+        <div className="rounded-xl border border-[#0F2942]/[0.08] bg-white p-5 shadow-[0_1px_2px_rgba(15,41,66,0.04)]">
+          <p className="text-[13px] text-[#5C738A]">Agent fill-up entries</p>
+          <p className="mt-2 text-[28px] font-semibold leading-none text-[#0F2942] tabular-nums">
+            {metrics.agentCount}
+          </p>
+          <p className="mt-2 text-[12px] text-[#5C738A] tabular-nums">
+            Walk-in & branch desk filings
+          </p>
+        </div>
+
+        <div className="rounded-xl border border-[#0F2942]/[0.08] bg-white p-5 shadow-[0_1px_2px_rgba(15,41,66,0.04)]">
+          <p className="text-[13px] text-[#5C738A]">Sanctioned & disbursed</p>
+          <p className="mt-2 text-[26px] font-semibold leading-none text-[#0F2942] tabular-nums sm:text-[28px]">
+            {formatINR(metrics.sanctionedVol)}
+          </p>
+          <p className="mt-2 text-[12px] text-[#16A34A] tabular-nums">
+            Active approved value
+          </p>
+        </div>
+      </div>
+
+      {activeTab === "fill_up" ? (
+        <div className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#0F2942]/[0.08] bg-white px-5 py-3.5 text-[13px] text-[#334E68]">
+            <span>
+              <strong className="font-medium text-[#0F2942]">
+                Agent assisted entry mode:
+              </strong>{" "}
+              enter customer KYC, fetch vault salary receipts, and publish to CRM.
+            </span>
             <button
               type="button"
               onClick={() => setActiveTab("leads")}
-              className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition-colors ${
-                activeTab === "leads"
-                  ? "bg-[#0284C7] text-white"
-                  : "border border-[#BAE6FD] bg-white text-[#0369A1] hover:bg-[#F0F7FF]"
-              }`}
+              className="font-medium text-[#0284C7] hover:underline"
             >
-              <FileText className="h-4 w-4" />
-              <span>Customer Data ({applications.length})</span>
+              Back to customer ledger
             </button>
-            <button
-              type="button"
-              onClick={() => setActiveTab("fill_up")}
-              className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition-colors ${
-                activeTab === "fill_up"
-                  ? "bg-[#0369A1] text-white"
-                  : "border border-[#BAE6FD] bg-[#F0F7FF] text-[#0369A1] hover:bg-[#E0F2FE]"
-              }`}
-            >
-              <UserPlus className="h-4 w-4" />
-              <span>Agent Fill-Up Form</span>
-            </button>
-            {activeTab === "leads" && (
-              <button
-                type="button"
-                onClick={handleCsvExport}
-                className="inline-flex items-center gap-2 rounded-xl border border-[#BAE6FD] bg-white px-4 py-2.5 text-xs font-semibold text-[#0369A1] hover:bg-[#F0F7FF]"
-              >
-                <FileSpreadsheet className="h-4 w-4 text-[#0284C7]" />
-                <span>Export CSV</span>
-              </button>
-            )}
           </div>
+          <LoanApplicationForm mode="agent_entry" />
         </div>
-
-        <div className="grid grid-cols-2 gap-5 lg:grid-cols-4">
-          <div className="rounded-2xl border border-[#DCEBFA] bg-white p-5 shadow-xs">
-            <p className="text-xs font-medium text-[#47637E]">Total Customer Cases</p>
-            <p className="mt-1.5 text-2xl font-bold text-[#0F2942]">{metrics.total}</p>
-          </div>
-          <div className="rounded-2xl border border-[#DCEBFA] bg-white p-5 shadow-xs">
-            <p className="text-xs font-medium text-[#47637E]">Online Customer Applies</p>
-            <p className="mt-1.5 text-2xl font-bold text-[#0284C7]">
-              {metrics.onlineCount}
-            </p>
-          </div>
-          <div className="rounded-2xl border border-[#DCEBFA] bg-white p-5 shadow-xs">
-            <p className="text-xs font-medium text-[#47637E]">Agent Fill-Up Entries</p>
-            <p className="mt-1.5 text-2xl font-bold text-[#0369A1]">
-              {metrics.agentCount}
-            </p>
-          </div>
-          <div className="rounded-2xl border border-[#DCEBFA] bg-white p-5 shadow-xs">
-            <p className="text-xs font-medium text-[#47637E]">Sanctioned / Disbursed</p>
-            <p className="mt-1.5 text-xl font-bold text-[#0284C7] sm:text-2xl">
-              {formatINR(metrics.sanctionedVol)}
-            </p>
-          </div>
-        </div>
-
-        {activeTab === "fill_up" ? (
-          <div className="space-y-5">
-            <div className="flex items-center justify-between rounded-xl border border-[#BAE6FD] bg-[#F0F7FF] px-5 py-3.5 text-xs text-[#0369A1]">
-              <span>
-                <strong>Agent Assisted Entry Mode:</strong> Fill customer details,
-                auto-fetch saved salary receipts, and save directly into the Agent CRM.
-              </span>
-              <button
-                type="button"
-                onClick={() => setActiveTab("leads")}
-                className="font-bold underline"
-              >
-                Back to Leads
-              </button>
-            </div>
-            <LoanApplicationForm mode="agent_entry" />
-          </div>
-        ) : (
-          <div className="space-y-5">
-            <div className="grid grid-cols-1 gap-3.5 rounded-2xl border border-[#DCEBFA] bg-white p-5 shadow-xs sm:grid-cols-2 lg:grid-cols-5">
-              <div className="relative lg:col-span-2">
-                <Search className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-[#47637E]" />
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search Name, Phone, App No, PAN, City..."
-                  aria-label="Search customer applications"
-                  className="w-full rounded-xl border border-[#BAE6FD] bg-[#F8FBFF] py-2.5 pl-10 pr-3 text-sm text-[#0F2942] focus:border-[#0284C7] focus:bg-white focus:outline-none"
-                />
+      ) : (
+        <div className="space-y-6">
+          {/* Portfolio Asymmetric Analytics Row (8-col Main Bar Chart + 4-col Ranked Mix) */}
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+            <div className="rounded-xl border border-[#0F2942]/[0.08] bg-white p-6 shadow-[0_1px_2px_rgba(15,41,66,0.04)] lg:col-span-8">
+              <div className="mb-4 flex items-center justify-between gap-4">
+                <div>
+                  <h2 className="text-[15px] font-semibold text-[#0F2942]">
+                    Loan pipeline volume by vertical
+                  </h2>
+                  <p className="text-[12px] text-[#5C738A]">
+                    Requested credit volume in ₹ Lakhs across active verticals
+                  </p>
+                </div>
+                <span className="font-mono text-[12px] text-[#5C738A] tabular-nums">
+                  {formatINR(metrics.totalRequested)}
+                </span>
               </div>
-
-              <select
-                aria-label="Filter by loan category"
-                value={categoryFilter}
-                onChange={(e) =>
-                  setCategoryFilter(e.target.value as "all" | LoanCategorySlug)
-                }
-                className="rounded-xl border border-[#BAE6FD] bg-[#F8FBFF] px-3.5 py-2.5 text-xs font-semibold text-[#0F2942]"
-              >
-                <option value="all">All Loan Types</option>
-                <option value="personal">Personal Loan</option>
-                <option value="business">Business Loan</option>
-                <option value="home">Home Loan</option>
-                <option value="mortgage">Mortgage Loan</option>
-                <option value="car">Car Loan</option>
-              </select>
-
-              <select
-                aria-label="Filter by source"
-                value={sourceFilter}
-                onChange={(e) =>
-                  setSourceFilter(e.target.value as "all" | ApplicationSource)
-                }
-                className="rounded-xl border border-[#BAE6FD] bg-[#F8FBFF] px-3.5 py-2.5 text-xs font-semibold text-[#0F2942]"
-              >
-                <option value="all">All Sources</option>
-                <option value="online">Customer Online Apply</option>
-                <option value="agent_entry">Agent Fill-Up Entry</option>
-              </select>
-
-              <select
-                aria-label="Filter by pipeline status"
-                value={statusFilter}
-                onChange={(e) =>
-                  setStatusFilter(e.target.value as "all" | ApplicationStatus)
-                }
-                className="rounded-xl border border-[#BAE6FD] bg-[#F8FBFF] px-3.5 py-2.5 text-xs font-semibold text-[#0F2942]"
-              >
-                <option value="all">All Statuses</option>
-                <option value="submitted">Submitted</option>
-                <option value="kyc_verified">KYC Verified</option>
-                <option value="under_review">Under Review</option>
-                <option value="sanctioned">Sanctioned</option>
-                <option value="disbursed">Disbursed</option>
-                <option value="rejected">Declined</option>
-              </select>
+              <div className="h-52 w-full">
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart
+                    data={volumeByCategory}
+                    margin={{ top: 8, right: 8, left: -16, bottom: 0 }}
+                  >
+                    <CartesianGrid
+                      stroke="#E2E8F0"
+                      strokeDasharray="3 3"
+                      vertical={false}
+                    />
+                    <XAxis
+                      dataKey="label"
+                      tick={{ fontSize: 12, fill: "#5C738A" }}
+                      axisLine={false}
+                      tickLine={false}
+                    />
+                    <YAxis
+                      tick={{ fontSize: 11, fill: "#5C738A" }}
+                      axisLine={false}
+                      tickLine={false}
+                      tickFormatter={(val: number) => `${val}L`}
+                    />
+                    <RechartsTooltip
+                      formatter={(val: number) => `₹${val} Lakhs`}
+                      contentStyle={{
+                        backgroundColor: "#ffffff",
+                        borderColor: "rgba(15, 41, 66, 0.12)",
+                        borderRadius: "8px",
+                        fontSize: "12px",
+                        color: "#0F2942",
+                      }}
+                    />
+                    <Bar dataKey="volumeLakhs" radius={[4, 4, 0, 0]} maxBarSize={44}>
+                      {volumeByCategory.map((entry) => (
+                        <Cell
+                          key={entry.slug}
+                          fill={
+                            entry.slug === topCategorySlug ? "#0284C7" : "#CBD5E1"
+                          }
+                        />
+                      ))}
+                    </Bar>
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
             </div>
 
-            <div className="overflow-hidden rounded-2xl border border-[#DCEBFA] bg-white shadow-xs">
-              <div className="overflow-x-auto">
-                <table className="w-full min-w-[820px] border-collapse text-left text-sm">
-                  <thead className="border-b border-[#DCEBFA] bg-[#F0F7FF] text-xs font-bold uppercase tracking-wider text-[#0369A1]">
-                    <tr>
-                      <th className="px-5 py-4">Application & Source</th>
-                      <th className="px-5 py-4">Customer & KYC</th>
-                      <th className="px-5 py-4">Loan & Smart EMI</th>
-                      <th className="px-5 py-4">Income / Eligibility</th>
-                      <th className="px-5 py-4">Status</th>
-                      <th className="px-5 py-4 text-right">Actions & Docs</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-[#E6F1FD]">
-                    {filteredApps.map((app) => {
-                      const docCount = fetchCustomerVaultDocs(app.customerPhone).length;
-                      return (
-                        <tr
-                          key={app.id}
-                          className="transition-colors hover:bg-[#F8FBFF]"
-                        >
-                          <td className="px-5 py-4 align-top">
-                            <p className="text-xs font-bold text-[#0284C7]">
-                              {app.applicationNo}
-                            </p>
-                            <div className="mt-1.5">
-                              <SourceBadge source={app.source} />
-                            </div>
-                          </td>
-                          <td className="px-5 py-4 align-top">
-                            <p className="font-bold text-[#0F2942]">
-                              {app.customerName}
-                            </p>
-                            <p className="text-xs text-[#47637E]">
-                              {app.customerPhone} • {app.city}
-                            </p>
-                            <p className="mt-0.5 text-[11px] text-[#47637E]">
-                              PAN: {app.panMasked} • KYC {app.kycVerifiedScore}%
-                            </p>
-                          </td>
-                          <td className="px-5 py-4 align-top">
-                            <p className="font-semibold capitalize text-[#0F2942]">
-                              {t.loanNames[app.loanCategory]}
-                            </p>
-                            <p className="text-xs font-bold text-[#0F2942]">
-                              {formatINR(app.requestedAmount)}
-                            </p>
-                            <p className="text-[11px] text-[#47637E]">
-                              EMI {formatINR(app.estimatedEmi)}/mo @ {app.interestRate}%
-                            </p>
-                          </td>
-                          <td className="px-5 py-4 align-top">
-                            <p className="text-xs text-[#33516E]">
-                              Inc: {formatINR(app.monthlyIncome)}/mo
-                            </p>
-                            <p className="text-xs font-bold text-[#0369A1]">
-                              Cap: {formatINR(app.eligibleAmount)}
-                            </p>
-                          </td>
-                          <td className="px-5 py-4 align-top">
-                            <StatusBadge status={app.status} />
-                            <p className="mt-1.5 text-[11px] text-[#47637E]">
-                              {app.assignedAgentName}
-                            </p>
-                          </td>
-                          <td className="px-5 py-4 text-right align-top">
-                            <button
-                              type="button"
-                              onClick={() => openInspector(app)}
-                              className="inline-flex items-center gap-1.5 rounded-xl bg-[#0284C7] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#0369A1]"
-                            >
-                              <FolderSync className="h-3.5 w-3.5" />
-                              <span>
-                                Inspect & Docs ({Math.max(app.documentIds.length, docCount)})
-                              </span>
-                            </button>
-                          </td>
-                        </tr>
-                      );
-                    })}
-                    {filteredApps.length === 0 && (
-                      <tr>
-                        <td
-                          colSpan={6}
-                          className="px-5 py-12 text-center text-sm text-[#47637E]"
-                        >
-                          No customer records match your filter.{" "}
+            <div className="rounded-xl border border-[#0F2942]/[0.08] bg-white p-6 shadow-[0_1px_2px_rgba(15,41,66,0.04)] lg:col-span-4">
+              <h2 className="text-[15px] font-semibold text-[#0F2942]">
+                Vertical mix
+              </h2>
+              <p className="text-[12px] text-[#5C738A]">
+                Share of total requested portfolio
+              </p>
+              <div className="mt-5 space-y-3.5">
+                {volumeByCategory.map((item) => {
+                  const pct =
+                    metrics.totalRequested > 0
+                      ? Math.round((item.rawVolume / metrics.totalRequested) * 100)
+                      : 0;
+                  return (
+                    <div key={item.slug} className="space-y-1.5">
+                      <div className="flex items-center justify-between text-[13px]">
+                        <span className="font-medium text-[#0F2942]">
+                          {item.label} ({item.count})
+                        </span>
+                        <span className="font-mono text-[12px] text-[#5C738A] tabular-nums">
+                          {pct}%
+                        </span>
+                      </div>
+                      <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#EEF3F8]">
+                        <div
+                          className={`h-full rounded-full ${
+                            item.slug === topCategorySlug
+                              ? "bg-[#0284C7]"
+                              : "bg-[#94A3B8]"
+                          }`}
+                          style={{ width: `${Math.max(4, pct)}%` }}
+                        />
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+
+          {/* Search & Filters */}
+          <div className="grid grid-cols-1 gap-3 rounded-xl border border-[#0F2942]/[0.08] bg-white p-4 shadow-[0_1px_2px_rgba(15,41,66,0.04)] sm:grid-cols-2 lg:grid-cols-5">
+            <div className="relative lg:col-span-2">
+              <Search
+                className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-[#5C738A]"
+                strokeWidth={1.5}
+              />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search applicant, phone, ID, PAN, or city"
+                aria-label="Search customer applications"
+                className="h-10 w-full rounded-lg border border-[#0F2942]/[0.12] bg-[#FAFBFD] pl-9 pr-3 text-[13px] text-[#0F2942] focus:border-[#0284C7] focus:bg-white focus:outline-none"
+              />
+            </div>
+
+            <select
+              aria-label="Filter by loan category"
+              value={categoryFilter}
+              onChange={(e) =>
+                setCategoryFilter(e.target.value as "all" | LoanCategorySlug)
+              }
+              className="h-10 rounded-lg border border-[#0F2942]/[0.12] bg-[#FAFBFD] px-3 text-[13px] font-medium text-[#0F2942]"
+            >
+              <option value="all">All loan types</option>
+              <option value="personal">Personal Loan</option>
+              <option value="business">Business Loan</option>
+              <option value="home">Home Loan</option>
+              <option value="mortgage">Mortgage Loan</option>
+              <option value="car">Car Loan</option>
+            </select>
+
+            <select
+              aria-label="Filter by source"
+              value={sourceFilter}
+              onChange={(e) =>
+                setSourceFilter(e.target.value as "all" | ApplicationSource)
+              }
+              className="h-10 rounded-lg border border-[#0F2942]/[0.12] bg-[#FAFBFD] px-3 text-[13px] font-medium text-[#0F2942]"
+            >
+              <option value="all">All sources</option>
+              <option value="online">Online apply</option>
+              <option value="agent_entry">Agent entry</option>
+            </select>
+
+            <select
+              aria-label="Filter by pipeline status"
+              value={statusFilter}
+              onChange={(e) =>
+                setStatusFilter(e.target.value as "all" | ApplicationStatus)
+              }
+              className="h-10 rounded-lg border border-[#0F2942]/[0.12] bg-[#FAFBFD] px-3 text-[13px] font-medium text-[#0F2942]"
+            >
+              <option value="all">All statuses</option>
+              <option value="submitted">Submitted</option>
+              <option value="kyc_verified">KYC Verified</option>
+              <option value="under_review">Under Review</option>
+              <option value="sanctioned">Sanctioned</option>
+              <option value="disbursed">Disbursed</option>
+              <option value="rejected">Declined</option>
+            </select>
+          </div>
+
+          {/* Customer Applications Table */}
+          <div className="overflow-hidden rounded-xl border border-[#0F2942]/[0.08] bg-white shadow-[0_1px_2px_rgba(15,41,66,0.04)]">
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[840px] border-collapse text-left text-[13px]">
+                <thead className="border-b border-[#0F2942]/[0.08] bg-[#FAFBFD] text-[12px] font-medium text-[#5C738A]">
+                  <tr>
+                    <th className="px-5 py-3.5 font-medium">Application & source</th>
+                    <th className="px-5 py-3.5 font-medium">Customer & KYC</th>
+                    <th className="px-5 py-3.5 font-medium">Loan & Smart EMI</th>
+                    <th className="px-5 py-3.5 font-medium">Income & eligibility</th>
+                    <th className="px-5 py-3.5 font-medium">Status</th>
+                    <th className="px-5 py-3.5 text-right font-medium">
+                      Dossier & docs
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#0F2942]/[0.06]">
+                  {filteredApps.map((app) => {
+                    const docCount = fetchCustomerVaultDocs(app.customerPhone).length;
+                    const isSelected = selectedAppId === app.id;
+                    return (
+                      <tr
+                        key={app.id}
+                        className={`transition-colors duration-150 ${
+                          isSelected
+                            ? "bg-[#EEF6FC]/60"
+                            : "hover:bg-[#FAFBFD]"
+                        }`}
+                      >
+                        <td className="px-5 py-4 align-top">
+                          <p className="font-mono text-[12px] font-medium text-[#0284C7]">
+                            {app.applicationNo}
+                          </p>
+                          <div className="mt-1.5">
+                            <SourceBadge source={app.source} />
+                          </div>
+                        </td>
+                        <td className="px-5 py-4 align-top">
+                          <p className="text-[14px] font-medium text-[#0F2942]">
+                            {app.customerName}
+                          </p>
+                          <p className="text-[12px] text-[#5C738A] tabular-nums">
+                            {app.customerPhone} • {app.city}
+                          </p>
+                          <p className="mt-0.5 font-mono text-[11px] text-[#5C738A]">
+                            PAN {app.panMasked} • KYC {app.kycVerifiedScore}%
+                          </p>
+                        </td>
+                        <td className="px-5 py-4 align-top tabular-nums">
+                          <p className="font-medium text-[#0F2942]">
+                            {t.loanNames[app.loanCategory]}
+                          </p>
+                          <p className="text-[13px] font-medium text-[#0F2942]">
+                            {formatINR(app.requestedAmount)}
+                          </p>
+                          <p className="text-[12px] text-[#5C738A]">
+                            EMI {formatINR(app.estimatedEmi)}/mo @ {app.interestRate}%
+                          </p>
+                        </td>
+                        <td className="px-5 py-4 align-top tabular-nums">
+                          <p className="text-[12px] text-[#334E68]">
+                            Inc {formatINR(app.monthlyIncome)}/mo
+                          </p>
+                          <p className="text-[12px] font-medium text-[#0284C7]">
+                            Cap {formatINR(app.eligibleAmount)}
+                          </p>
+                        </td>
+                        <td className="px-5 py-4 align-top">
+                          <StatusBadge status={app.status} />
+                          <p className="mt-1.5 text-[12px] text-[#5C738A]">
+                            {app.assignedAgentName}
+                          </p>
+                        </td>
+                        <td className="px-5 py-4 text-right align-top">
                           <button
                             type="button"
-                            onClick={() => setActiveTab("fill_up")}
-                            className="font-bold text-[#0284C7] underline"
+                            onClick={() => openInspector(app)}
+                            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#0F2942]/[0.12] bg-white px-3 text-[12px] font-medium text-[#0F2942] transition-colors duration-150 hover:border-[#0284C7]/40 hover:bg-[#F5F8FC]"
                           >
-                            Create a new Agent Entry
+                            <FolderSync className="h-3.5 w-3.5 text-[#0284C7]" strokeWidth={1.5} />
+                            <span className="tabular-nums">
+                              Inspect ({Math.max(app.documentIds.length, docCount)})
+                            </span>
                           </button>
-                          .
                         </td>
                       </tr>
-                    )}
-                  </tbody>
-                </table>
-              </div>
+                    );
+                  })}
+                  {filteredApps.length === 0 && (
+                    <tr>
+                      <td
+                        colSpan={6}
+                        className="px-5 py-12 text-center text-[14px] text-[#5C738A]"
+                      >
+                        No customer records match your filters.{" "}
+                        <button
+                          type="button"
+                          onClick={() => setActiveTab("fill_up")}
+                          className="font-medium text-[#0284C7] underline"
+                        >
+                          Create a new agent entry
+                        </button>
+                      </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
             </div>
           </div>
-        )}
-      </div>
+        </div>
+      )}
 
+      {/* Slide-Over Customer Dossier & Document Download Drawer */}
       {selectedApp && (
         <div
-          className="fixed inset-0 z-50 flex justify-end bg-[#0F2942]/45 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex justify-end bg-[#0F2942]/40 backdrop-blur-xs"
           role="dialog"
           aria-modal="true"
           aria-labelledby="inspector-title"
           onClick={() => setSelectedAppId(null)}
         >
           <div
-            className="flex h-full w-full max-w-2xl flex-col overflow-y-auto bg-white p-7 shadow-2xl"
+            className="flex h-full w-full max-w-2xl flex-col overflow-y-auto border-l border-[#0F2942]/[0.1] bg-white p-6 shadow-[0_16px_48px_rgba(15,41,66,0.16)] sm:p-8"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-start justify-between gap-4 border-b border-[#DCEBFA] pb-5">
+            <div className="flex items-start justify-between gap-4 border-b border-[#0F2942]/[0.08] pb-5">
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-sm font-bold text-[#0284C7]">
+                  <span className="font-mono text-[13px] font-medium text-[#0284C7]">
                     {selectedApp.applicationNo}
                   </span>
                   <SourceBadge source={selectedApp.source} />
                   <StatusBadge status={selectedApp.status} />
                 </div>
-                <h2 id="inspector-title" className="mt-1.5 text-2xl font-bold text-[#0F2942]">
+                <h2
+                  id="inspector-title"
+                  className="mt-2 text-[22px] font-semibold tracking-[-0.015em] text-[#0F2942]"
+                >
                   {selectedApp.customerName}
                 </h2>
-                <p className="text-xs text-[#47637E]">
+                <p className="text-[13px] text-[#5C738A] tabular-nums">
                   {selectedApp.customerPhone} • {selectedApp.customerEmail} •{" "}
                   {selectedApp.city}
                 </p>
@@ -461,50 +650,50 @@ export default function AgentDashboardPage() {
                 type="button"
                 onClick={() => setSelectedAppId(null)}
                 aria-label="Close customer dossier"
-                className="rounded-lg border border-[#BAE6FD] p-2 text-[#0369A1] hover:bg-[#F0F7FF]"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#0F2942]/[0.12] text-[#334E68] transition-colors duration-150 hover:bg-[#F5F8FC]"
               >
-                <X className="h-4 w-4" />
+                <X className="h-4 w-4" strokeWidth={1.5} />
               </button>
             </div>
 
-            <div className="mt-6 grid grid-cols-2 gap-4 rounded-xl border border-[#DCEBFA] bg-[#F4F9FF] p-5 text-xs sm:grid-cols-3">
-              <div>
-                <span className="text-[#47637E]">PAN / Aadhaar</span>
-                <p className="mt-1 font-bold text-[#0F2942]">
+            <div className="mt-5 grid grid-cols-1 divide-y divide-[#0F2942]/[0.08] rounded-xl border border-[#0F2942]/[0.08] bg-[#FAFBFD] text-[13px] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+              <div className="p-4">
+                <span className="text-[12px] text-[#5C738A]">PAN / Aadhaar</span>
+                <p className="mt-1 font-mono font-medium text-[#0F2942]">
                   {selectedApp.panMasked}
                 </p>
-                <p className="text-[11px] text-[#47637E]">
+                <p className="font-mono text-[12px] text-[#5C738A]">
                   {selectedApp.aadhaarMasked}
                 </p>
               </div>
-              <div>
-                <span className="text-[#47637E]">Monthly Income</span>
-                <p className="mt-1 font-bold text-[#0F2942]">
+              <div className="p-4 tabular-nums">
+                <span className="text-[12px] text-[#5C738A]">Monthly income</span>
+                <p className="mt-1 font-semibold text-[#0F2942]">
                   {formatINR(selectedApp.monthlyIncome)}
                 </p>
-                <p className="text-[11px] text-[#47637E]">
+                <p className="text-[12px] text-[#5C738A]">
                   Existing EMI: {formatINR(selectedApp.existingEmi)}
                 </p>
               </div>
-              <div>
-                <span className="text-[#47637E]">Loan & Smart EMI</span>
-                <p className="mt-1 font-bold text-[#0284C7]">
+              <div className="p-4 tabular-nums">
+                <span className="text-[12px] text-[#5C738A]">Loan & Smart EMI</span>
+                <p className="mt-1 font-semibold text-[#0284C7]">
                   {formatINR(selectedApp.requestedAmount)}
                 </p>
-                <p className="text-[11px] text-[#47637E]">
+                <p className="text-[12px] text-[#5C738A]">
                   {formatINR(selectedApp.estimatedEmi)}/mo @ {selectedApp.interestRate}%
                 </p>
               </div>
             </div>
 
             <div className="mt-7 space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <h3 className="text-base font-bold text-[#0F2942]">
-                    Salary Receipts & KYC Vault ({selectedAppDocs.length})
+                  <h3 className="text-[15px] font-semibold text-[#0F2942]">
+                    Salary receipts & KYC vault ({selectedAppDocs.length})
                   </h3>
-                  <p className="text-xs text-[#47637E]">
-                    Auto-fetched across customer phone/PAN. Every download is audit-logged.
+                  <p className="text-[12px] text-[#5C738A]">
+                    Auto-fetched across customer mobile/PAN; every download is logged
                   </p>
                 </div>
                 <button
@@ -517,35 +706,39 @@ export default function AgentDashboardPage() {
                       `Employee downloaded full customer dossier (${selectedAppDocs.length} docs)`
                     );
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#0284C7] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#0369A1]"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#0284C7] px-3.5 text-[12px] font-medium text-white transition-[background-color,transform] duration-150 hover:bg-[#0369A1] active:scale-[0.98]"
                 >
-                  <Download className="h-3.5 w-3.5" />
-                  <span>Download Full Dossier</span>
+                  <Download className="h-3.5 w-3.5" strokeWidth={1.5} />
+                  <span>Download full dossier</span>
                 </button>
               </div>
 
-              <div className="space-y-3">
+              <div className="space-y-2.5">
                 {selectedAppDocs.map((doc) => (
                   <div
                     key={doc.id}
-                    className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#DCEBFA] p-4"
+                    className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#0F2942]/[0.08] bg-[#FAFBFD] p-4"
                   >
                     <div className="flex min-w-0 items-start gap-3">
-                      <FileText className="mt-0.5 h-4 w-4 shrink-0 text-[#0284C7]" />
+                      <FileText className="mt-0.5 h-4 w-4 shrink-0 text-[#0284C7]" strokeWidth={1.5} />
                       <div className="min-w-0">
-                        <p className="truncate text-xs font-bold text-[#0F2942]">
+                        <p className="truncate text-[13px] font-medium text-[#0F2942]">
                           {doc.fileName}
                         </p>
-                        <p className="text-[11px] text-[#47637E]">
-                          {doc.docType.replace("_", " ").toUpperCase()} •{" "}
+                        <p className="text-[12px] text-[#5C738A] tabular-nums">
+                          {DOC_TYPE_LABELS[doc.docType]} •{" "}
                           {Math.max(1, Math.round(doc.fileSizeBytes / 1024))} KB
                         </p>
                         {doc.salaryMeta && (
-                          <div className="mt-2 rounded-lg bg-[#E0F2FE] px-3 py-1.5 text-[11px] text-[#0369A1]">
-                            <strong>{doc.salaryMeta.employerName}</strong> (
-                            {doc.salaryMeta.payMonth}) • Gross{" "}
+                          <div className="mt-2 rounded-lg border border-[#0F2942]/[0.08] bg-white px-3 py-1.5 text-[12px] text-[#334E68] tabular-nums">
+                            <strong className="font-medium text-[#0F2942]">
+                              {doc.salaryMeta.employerName}
+                            </strong>{" "}
+                            ({doc.salaryMeta.payMonth}) • Gross{" "}
                             {formatINR(doc.salaryMeta.grossSalary)} • Net{" "}
-                            <strong>{formatINR(doc.salaryMeta.netSalary)}</strong>
+                            <strong className="font-semibold text-[#0284C7]">
+                              {formatINR(doc.salaryMeta.netSalary)}
+                            </strong>
                           </div>
                         )}
                       </div>
@@ -561,31 +754,31 @@ export default function AgentDashboardPage() {
                           `Employee downloaded ${doc.fileName} (${doc.docType})`
                         );
                       }}
-                      className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[#BAE6FD] bg-white px-3.5 py-2 text-xs font-bold text-[#0369A1] hover:bg-[#F0F7FF]"
+                      className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-[#0F2942]/[0.12] bg-white px-3 text-[12px] font-medium text-[#0F2942] transition-colors duration-150 hover:bg-[#F5F8FC]"
                     >
-                      <Download className="h-3.5 w-3.5 text-[#0284C7]" />
+                      <Download className="h-3.5 w-3.5 text-[#5C738A]" strokeWidth={1.5} />
                       <span>Download</span>
                     </button>
                   </div>
                 ))}
                 {selectedAppDocs.length === 0 && (
-                  <p className="rounded-xl border border-dashed border-[#BAE6FD] p-5 text-center text-xs text-[#47637E]">
-                    No documents uploaded for this customer yet.
+                  <p className="rounded-xl border border-dashed border-[#0F2942]/[0.16] p-5 text-center text-[13px] text-[#5C738A]">
+                    No documents uploaded for this customer yet
                   </p>
                 )}
               </div>
             </div>
 
-            <div className="mt-7 space-y-3.5 rounded-xl border border-[#DCEBFA] bg-[#F4F9FF] p-5">
-              <h3 className="text-sm font-bold text-[#0F2942]">
-                Update Application Status & Verification Notes
+            <div className="mt-7 space-y-3 rounded-xl border border-[#0F2942]/[0.08] bg-[#FAFBFD] p-5">
+              <h3 className="text-[14px] font-semibold text-[#0F2942]">
+                Update status & verification notes
               </h3>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <select
                   aria-label="Update application status"
                   value={editStatus}
                   onChange={(e) => setEditStatus(e.target.value as ApplicationStatus)}
-                  className="rounded-xl border border-[#BAE6FD] bg-white px-3.5 py-2.5 text-xs font-semibold text-[#0F2942]"
+                  className="h-10 rounded-lg border border-[#0F2942]/[0.12] bg-white px-3 text-[13px] font-medium text-[#0F2942]"
                 >
                   <option value="submitted">Submitted</option>
                   <option value="kyc_verified">KYC Verified</option>
@@ -598,10 +791,10 @@ export default function AgentDashboardPage() {
                 <button
                   type="button"
                   onClick={handleSaveStatus}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#0284C7] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#0369A1]"
+                  className="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg bg-[#0284C7] px-4 text-[13px] font-medium text-white transition-[background-color,transform] duration-150 hover:bg-[#0369A1] active:scale-[0.98]"
                 >
-                  <CheckCircle2 className="h-4 w-4" />
-                  <span>Save Update</span>
+                  <CheckCircle2 className="h-4 w-4" strokeWidth={1.5} />
+                  <span>Save update</span>
                 </button>
               </div>
               <textarea
@@ -609,15 +802,15 @@ export default function AgentDashboardPage() {
                 value={editNotes}
                 onChange={(e) => setEditNotes(e.target.value)}
                 aria-label="Agent verification notes"
-                className="w-full rounded-xl border border-[#BAE6FD] bg-white px-3.5 py-2.5 text-xs text-[#0F2942]"
+                className="w-full rounded-lg border border-[#0F2942]/[0.12] bg-white px-3.5 py-2.5 text-[13px] text-[#0F2942] focus:border-[#0284C7] focus:outline-none"
               />
               {saveToast && (
-                <p className="text-xs font-bold text-[#0369A1]">{saveToast}</p>
+                <p className="text-[12px] font-medium text-[#0284C7]">{saveToast}</p>
               )}
             </div>
           </div>
         </div>
       )}
-    </div>
+    </PortalShell>
   );
 }

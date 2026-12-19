@@ -2,7 +2,6 @@
 
 import React, { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
-import { ShieldCheck } from "lucide-react";
 import { LoanApplicationForm } from "@/components/LoanApplicationForm";
 import { useLanguage } from "@/lib/i18n";
 import type { EmploymentType, LoanCategorySlug } from "@/lib/types";
@@ -47,24 +46,23 @@ export default function ApplyPage() {
   const { t } = useLanguage();
 
   return (
-    <div className="bg-gradient-to-b from-[#F0F7FF] via-white to-white">
-      <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:px-10">
-        <div className="mb-10 max-w-3xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#BAE6FD] bg-white px-4 py-1.5 text-xs font-bold text-[#0369A1] shadow-xs">
-            <ShieldCheck className="h-4 w-4 text-[#0284C7]" />
-            <span>{t.applyPage.badge}</span>
-          </div>
-          <h1 className="mt-4 text-3xl font-bold tracking-tight text-[#0F2942] sm:text-4xl">
+    <div className="min-h-[calc(100vh-64px)] bg-[#F5F8FC]">
+      <div className="mx-auto max-w-[1440px] px-5 py-12 sm:px-8 sm:py-16">
+        <div className="mb-8 max-w-3xl">
+          <p className="text-[13px] font-medium text-[#0284C7]">
+            {t.applyPage.badge}
+          </p>
+          <h1 className="mt-2 text-[28px] font-semibold leading-tight tracking-[-0.02em] text-[#0F2942] sm:text-[36px]">
             {t.applyPage.title}
           </h1>
-          <p className="mt-2.5 text-base leading-relaxed text-[#47637E]">
+          <p className="mt-2 text-[15px] leading-relaxed text-[#334E68]">
             {t.applyPage.subtitle}
           </p>
         </div>
 
         <Suspense
           fallback={
-            <div className="h-96 animate-pulse rounded-2xl border border-[#DCEBFA] bg-white" />
+            <div className="h-96 rounded-2xl border border-[#0F2942]/[0.08] bg-white" />
           }
         >
           <ApplyContent />

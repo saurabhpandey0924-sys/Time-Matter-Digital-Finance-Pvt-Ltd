@@ -183,9 +183,9 @@ const EN: TranslationDictionary = {
     language: "Language",
   },
   hero: {
-    trustPill: "Verified KYC Readiness • PAN, Aadhaar & Salary Vault",
+    trustPill: "PAN, Aadhaar & salary receipt KYC ready",
     headlineStart: "Trusted Financial Solutions,",
-    headlineAccent: "Built with Clarity & Care.",
+    headlineAccent: "Built with clarity and care",
     subtitle:
       "Time Matter Digital Finance Pvt. Ltd. offers transparent credit for Personal, Business, Home, Mortgage & Car Loans — backed by Smart EMI guidance and dedicated credit advisors.",
     exploreLabel: "Select a Loan Category",
@@ -248,7 +248,7 @@ const EN: TranslationDictionary = {
     panLabel: "PAN Card Number",
     aadhaarLabel: "Aadhaar Card (Optional Pre-Check)",
     salaryReadyLabel:
-      "Salary Receipt / Income Proof Ready (unlocks 100% KYC confidence)",
+      "Salary receipt or income proof ready (adds +30 KYC confidence)",
     smartEmiLabel: "Monthly Smart EMI",
     maxApplicableLabel: "Max Loan Applicable",
     principal: "Principal",
@@ -273,7 +273,7 @@ const EN: TranslationDictionary = {
       "Know your exact monthly EMI and applicable loan cap using PAN, Aadhaar, and income.",
     step2Title: "Upload or Fetch KYC",
     step2Body:
-      "Attach salary receipts once and reuse them seamlessly across new loan applications.",
+      "Attach salary receipts once and reuse them across future loan applications.",
     step3Title: "Structured Disbursal",
     step3Body:
       "Dedicated credit specialists verify your file and guide sanction transparently.",
@@ -326,7 +326,7 @@ const EN: TranslationDictionary = {
   portals: {
     loginTitle: "Time Matter Portal Sign In",
     loginSub: "Select your role to access Customer, Agent, or Admin workspaces",
-    customerWelcome: "Welcome",
+    customerWelcome: "Portfolio",
     agentTitle: "Customer Loan Dashboard & Document Vault",
     agentSub:
       "Inspect online customer applications, enter walk-in client data, and download verified KYC & salary receipts.",
@@ -355,7 +355,7 @@ const HI: TranslationDictionary = {
   hero: {
     trustPill: "सत्यापित केवाईसी • पैन, आधार व सैलरी वॉल्ट",
     headlineStart: "विश्वसनीय डिजिटल लोन सेवाएं,",
-    headlineAccent: "स्पष्टता और भरोसे के साथ।",
+    headlineAccent: "स्पष्टता और भरोसे के साथ",
     subtitle:
       "टाइम मैटर डिजिटल फाइनेंस प्रा. लि. पर्सनल, बिज़नेस, होम, मॉर्गेज और कार लोन के लिए पारदर्शी ब्याज दरें, स्मार्ट ईएमआई गणना और समर्पित एजेंट सहायता प्रदान करता है।",
     exploreLabel: "लोन श्रेणी चुनें",
@@ -524,7 +524,7 @@ const MR: TranslationDictionary = {
   hero: {
     trustPill: "सत्यापित केवायसी • पॅन, आधार व सॅलरी व्हॉल्ट",
     headlineStart: "विश्वासार्ह डिजिटल कर्ज सेवा,",
-    headlineAccent: "पारदर्शकता आणि अचूकतेसह.",
+    headlineAccent: "पारदर्शकता आणि अचूकतेसह",
     subtitle:
       "टाइम मॅटर डिजिटल फायनान्स प्रा. लि. पर्सनल, बिझनेस, होम, मॉर्गेज आणि कार कर्जासाठी स्मार्ट ईएमआय मार्गदर्शन व समर्पित एजंट मदत देते.",
     exploreLabel: "कर्जाचा प्रकार निवडा",
@@ -689,7 +689,7 @@ const GU: TranslationDictionary = {
   hero: {
     trustPill: "ચકાસાયેલ KYC • PAN, આધાર અને સેલેરી વોલ્ટ",
     headlineStart: "વિશ્વસનીય ડિજિટલ લોન સેવાઓ,",
-    headlineAccent: "પારદર્શિતા અને ભરોસા સાથે.",
+    headlineAccent: "પારદર્શિતા અને ભરોસા સાથે",
     subtitle:
       "ટાઇમ મેટર ડિજિટલ ફાઇનાન્સ પ્રા. લિ. પર્સનલ, બિઝનેસ, હોમ, મોર્ગેજ અને કાર લોન માટે સ્માર્ટ EMI ગણતરી અને એજન્ટ સહાય પૂરી પાડે છે.",
     exploreLabel: "લોન પ્રકાર પસંદ કરો",
@@ -854,7 +854,7 @@ const TA: TranslationDictionary = {
   hero: {
     trustPill: "சரிபார்க்கப்பட்ட KYC • PAN, ஆதார் & சம்பள ரசீது",
     headlineStart: "நம்பகமான டிஜிட்டல் கடன் சேவைகள்,",
-    headlineAccent: "தெளிவும் நம்பிக்கையும் நிறைந்தது.",
+    headlineAccent: "தெளிவும் நம்பிக்கையும்",
     subtitle:
       "டைம் மேட்டர் டிஜிட்டல் ஃபைனான்ஸ் பிரைவேட் லிமிடெட் தனிநபர், வணிகம், வீடு, அடமானம் மற்றும் கார் கடன்களுக்கு ஸ்மார்ட் EMI வழிகாட்டலுடன் சேவை வழங்குகிறது.",
     exploreLabel: "கடன் வகையைத் தேர்ந்தெடுக்கவும்",
@@ -1019,7 +1019,7 @@ const TE: TranslationDictionary = {
   hero: {
     trustPill: "ధృవీకరించబడిన KYC • PAN, ఆధార్ & శాలరీ వాల్ట్",
     headlineStart: "విశ్వసనీయ డిజిటల్ రుణ సేవలు,",
-    headlineAccent: "పారదర్శకత మరియు నమ్మకంతో.",
+    headlineAccent: "పారదర్శకత మరియు నమ్మకంతో",
     subtitle:
       "టైమ్ మ్యాటర్ డిజిటల్ ఫైనాన్స్ ప్రై. లి. పర్సనల్, బిజినెస్, హోమ్, మార్ట్‌గేజ్ మరియు కార్ లోన్‌ల కోసం స్మార్ట్ EMI గైడెన్స్ మరియు ఏజెంట్ సహాయాన్ని అందిస్తుంది.",
     exploreLabel: "రుణ రకాన్ని ఎంచుకోండి",
